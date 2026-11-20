@@ -975,11 +975,153 @@ input,select,textarea{border-radius:6px}
 })();
 </script>
 
+
+<style id="crm2-skin">
+/* ===== 포켓 CRM 2.0 디자인 가이드 적용 (예시) — 주색 #0955F9 · 바탕 #F3F6FA · 흰 패널 13px · Pretendard + Poppins 숫자 · 자간 -3% ===== */
+:root,:root[data-theme="dark"]{
+  --ground:#F3F6FA; --surface:#FFFFFF; --surface-2:#F8F9FA; --sunk:#F4F4F4;
+  --ink:#040404; --ink-2:#5D5D5D; --mute:#8E8E8E; --line:#EDF0F3; --line-2:#E4E9EE;
+  --rail:#FFFFFF; --rail-fg:#000000; --rail-mute:rgba(0,0,0,.5); --rail-line:#EDF0F3;
+  --accent:#0955F9; --accent-ink:#FFFFFF; --accent-soft:#F2F7FF; --accent-line:#C9DBFF; --brand-ink:#0955F9; --tint-2:#E5F0FF;
+  --late:#FF6868; --late-ink:#FFFFFF; --late-soft:#FFF1F1;
+  --today:#C76A0E; --today-bg:#FFF4E8; --today-soft:#FFF4E8;
+  --g-tm:#0955F9; --g-tm-soft:#E5F0FF; --g-rsv:#174B75; --g-rsv-soft:#CEE5FA;
+  --g-visit:#18543A; --g-visit-soft:#D8E6DC; --g-order:#202020; --g-order-soft:#EFEFEF;
+  --g-end:#868686; --g-end-soft:#F4F4F4; --say:#F2F7FF; --say-line:#C9DBFF;
+  --shadow:0 7px 8px rgba(0,0,0,.07),0 0 0 1px #EDF0F3;
+  --kr:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --num:'Poppins','Pretendard',sans-serif; --railw:244px;
+  --sh-primary:0 4px 7px rgba(64,130,255,.30);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#F3F6FA; --surface:#FFFFFF; --surface-2:#F8F9FA; --sunk:#F4F4F4;
+  --ink:#040404; --ink-2:#5D5D5D; --mute:#8E8E8E; --line:#EDF0F3; --line-2:#E4E9EE;
+  --rail:#FFFFFF; --rail-fg:#000000; --rail-mute:rgba(0,0,0,.5); --rail-line:#EDF0F3;
+  --accent:#0955F9; --accent-soft:#F2F7FF; --accent-line:#C9DBFF; --brand-ink:#0955F9; --tint-2:#E5F0FF;
+  --late:#FF6868; --late-soft:#FFF1F1; --today:#C76A0E; --today-bg:#FFF4E8; --today-soft:#FFF4E8;
+  --g-tm:#0955F9; --g-tm-soft:#E5F0FF; --g-rsv:#174B75; --g-rsv-soft:#CEE5FA; --g-visit:#18543A; --g-visit-soft:#D8E6DC;
+  --g-order:#202020; --g-order-soft:#EFEFEF; --g-end:#868686; --g-end-soft:#F4F4F4; --say:#F2F7FF; --say-line:#C9DBFF;
+}}
+html,body{background:#F3F6FA}
+body{letter-spacing:-0.03em;-webkit-font-smoothing:antialiased;color:#040404}
+.num,.en{font-family:var(--num);letter-spacing:0}
+::selection{background:#C9DBFF}
+*{scrollbar-width:thin;scrollbar-color:#d0d0d0 transparent}
+
+/* --- 왼쪽 메뉴 244px --- */
+.app{background:#F3F6FA}
+.rail{background:#fff;border-right:1px solid #EDF0F3;padding:0 0 12px}
+.brand{height:77px;padding:0 19px;margin:0 0 4px;gap:10px;border-bottom:1px solid #EDF0F3}
+.brand .mk{width:36px;height:36px;border-radius:11px;background:#fff;box-shadow:0 2px 8px rgba(9,85,249,.12),inset 0 0 0 1px #EFEFEF;display:flex;align-items:center;justify-content:center;gap:3px;flex:none}
+.brand .mk i{display:block;width:6px;height:18px;border-radius:4px;background:#0955F9}
+.brand .mk i+i{width:11px;height:11px;border-radius:50%;margin-top:7px;background:#4182FF}
+.brand .bt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand .bt b{font:500 15px 'Poppins','Pretendard',sans-serif;letter-spacing:0;color:#000}
+.brand .bt b{white-space:nowrap;display:block}
+.brand .bt b span{display:inline;font-weight:600;color:#0955F9}
+.brand .bt small{font-size:11px;font-weight:500;color:#A5A5A5;letter-spacing:-.02em}
+.nav{padding:20px 13px 16px;gap:4px}
+.nav small{display:flex;align-items:center;height:22px;margin:14px 13px 6px;padding:0 9px;align-self:flex-start;border-radius:5px;background:#E5F0FF;color:#4082FF;font-size:12px;font-weight:600}
+.nav small:first-child{margin-top:4px}
+.nav button{height:48px;padding:0 13px;gap:12px;border-radius:10px;font-size:15px;font-weight:500;color:rgba(0,0,0,.5);transition:background .14s cubic-bezier(.2,.7,.2,1),color .14s}
+.nav button svg{width:20px;height:20px;stroke-width:1.7;color:#B2B2B2}
+.nav button:hover{background:#F8F9FA;color:rgba(0,0,0,.8)}
+.nav button:hover svg{color:#8E8E8E}
+.nav button[aria-current="page"]{background:#F4F6FA;color:#000;font-weight:600}
+.nav button[aria-current="page"] svg{color:#0955F9}
+.nav .badge i{border-radius:100px;font:700 11px/18px 'Pretendard',sans-serif;letter-spacing:0;min-width:20px;padding:0 6px;background:#FF6868;color:#fff}
+.rail-foot{border-top:1px solid #EFEFEF;padding:14px 19px 0}
+.rail-foot select{border-radius:5px;border-color:#EBEBEB;height:38px}
+.rail-foot .ghost{border-radius:5px;border:1px solid #C9DBFF;color:#0955F9;background:#fff;font-weight:600;height:38px}
+.rail-foot .ghost:hover{background:#F2F7FF}
+
+/* --- 상단 바 77px --- */
+.top{min-height:77px;padding-block:0;background:#fff;border-bottom:1px solid #EDF0F3;gap:14px;padding-right:43px;padding-left:30px}
+.top h1{font-size:22px;font-weight:700;color:#000;letter-spacing:-.03em}
+.top .sub{font-size:14px;color:#9A9A9A;padding-left:12px;border-left:1px solid #EBEBEB;line-height:1.1}
+.top .sub:empty{display:none}
+.search input{height:40px;border-radius:100px;background:#F8F9FA;border:1px solid #EDF0F3;padding:0 16px 0 36px}
+.search input:hover{background:#fff;border-color:#9FBFFF}
+.search input:focus{background:#fff;border-color:#0955F9;box-shadow:0 0 0 3px #E5F0FF;outline:0}
+.top-new{height:36px;border-radius:100px!important;padding:0 16px!important}
+
+/* --- 본문 --- */
+.views{padding:30px 43px 88px 30px}
+.panel{background:#fff;border:0;border-radius:13px;overflow:hidden}
+.panel>header{padding:18px 24px;border-bottom:1px solid #EFEFEF}
+.panel>header h2{font-size:18px;font-weight:700}
+.panel .pad{padding:18px 24px}
+.stats{gap:16px;background:none;border:0;margin-bottom:20px}
+.stat{background:#fff;border-radius:13px;padding:18px 22px;gap:4px}
+.stat b,.stat strong{font-family:var(--num);font-weight:600;letter-spacing:0}
+.card{border-radius:10px}
+.banner{border-radius:10px}
+
+/* --- 버튼·입력·칩 --- */
+.btn{height:38px;padding:0 16px;border-radius:5px;font-size:14px;font-weight:600;border-color:#EBEBEB;background:#fff;color:#202020;transition:background .14s,border-color .14s,box-shadow .14s}
+.btn:hover{background:#F4F4F4;border-color:#EBEBEB}
+.btn:active{transform:translateY(1px)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.btn.lg{height:44px;padding:0 20px;font-size:15px}
+.btn.primary{background:#185FFA;border-color:#185FFA;color:#fff;box-shadow:0 4px 7px rgba(64,130,255,.30)}
+.btn.primary:hover{background:#0955F9;border-color:#0955F9;filter:none}
+input,select,textarea{border-radius:5px}
+.inp,input[type=text],input[type=tel],input[type=date],input[type=time],input[type=number],select,textarea{border-color:#EBEBEB}
+input:focus,select:focus,textarea:focus{border-color:#0955F9!important;box-shadow:0 0 0 3px #E5F0FF;outline:0}
+.chip,.st,.tag{border-radius:5px!important;font-weight:600;letter-spacing:-.02em}
+.linkbtn{color:#0955F9;font-weight:600}
+.seg{background:#F4F4F4;border-radius:5px;padding:3px;border:0}
+.seg button{border-radius:4px;border:0}
+.seg button[aria-pressed="true"],.seg button.on,.seg button[aria-current]{background:#fff;color:#0955F9;box-shadow:0 7px 11px rgba(0,0,0,.07)}
+.tabs{border-bottom:1px solid #EFEFEF}
+.tab{font-size:16px;font-weight:600;color:#A0A0A0}
+.tab[aria-selected="true"],.tab.on,.tab[aria-current]{color:#000;border-color:#000}
+
+/* --- 표 (v2 표 규칙: 머리글 #F8F9FA·#ADB5BE) --- */
+.tablewrap{border:0;border-radius:13px;background:#fff}
+table.list th{background:#F8F9FA;color:#ADB5BE;font-size:13px;font-weight:500;padding:12px 14px;border-bottom:1px solid #E4E9EE}
+table.list td{padding:13px 14px;border-bottom:1px solid #EDF0F3;font-size:14px}
+table.list tbody tr:hover td{background:#F2F7FF}
+table.list tr.is-late td:first-child{box-shadow:inset 3px 0 0 #FF6868}
+
+
+/* --- 캘린더: 흰 카드 + 왼쪽 색 띠 예약 카드(CRM 2.0 일정 화면) --- */
+.calwrap{background:#fff;border:1px solid #EFEFEF!important;border-radius:10px;overflow:hidden}
+.cal th{background:#F8F9FA;font-weight:600;border-color:#EFEFEF!important}
+.cal td{border-color:#EFEFEF!important}
+.bk{background:#fff!important;border:1px solid #EBEBEB!important;border-left:4px solid var(--c,#0955F9)!important;border-radius:7px!important;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:box-shadow .14s,transform .14s}
+.bk:hover{box-shadow:0 3px 7px rgba(0,0,0,.09);transform:translateY(-1px)}
+.bk.visit{--c:#11A84B}.bk.rsv,.bk.book{--c:#0955F9}.bk.noshow,.bk.miss{--c:#FF6868}
+.tablewrap{border-top:0!important;box-shadow:none}
+table.list{border-top:0}
+
+/* --- 서랍·모달·알림 --- */
+.drawer{border-radius:20px 0 0 20px!important;box-shadow:-30px 0 33px rgba(0,0,0,.05);border-left:0}
+#modal>*{border-radius:20px!important;box-shadow:0 24px 34px rgba(0,0,0,.07)}
+.search-res{border-radius:10px!important;box-shadow:0 7px 8px rgba(0,0,0,.07);border-color:#EDF0F3}
+.toast{border-radius:10px;background:#1F1F1F}
+
+/* --- 광고 성과(.adv) 토큰 맞춤 --- */
+.adv,:root:not([data-theme="light"]) .adv{--base:#fff;--brand:#0955F9;--link:#0955F9;--blue50:#F2F7FF;--blue100:#C9DBFF;--ok:#46D573;--bad:#FF6868;
+  --t1:#040404;--t2:#5D5D5D;--t3:#8E8E8E;--b1:#EDF0F3;--b2:#EDF0F3;--b3:#C9DBFF;--bg1:#F8F9FA;--bg2:#F4F4F4;--bg3:#EFEFEF;
+  --f:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+.adv{background:transparent!important}
+.adv .card{border:0;border-radius:13px;background:#fff}
+.adv .mock{border-radius:10px;background:#fff;border:1px dashed #C9DBFF}
+.adv .box{border-radius:10px;border-color:#EBEBEB}
+.adv .box.end{background:#F2F7FF}
+.adv .box .v,.adv .kpi .v{font-family:'Poppins','Pretendard',sans-serif;letter-spacing:0}
+.adv .sec-h h2{font-size:18px;font-weight:700}
+.adv .num{font-family:'Poppins','Pretendard',sans-serif;letter-spacing:0}
+.adv .pop{border-radius:10px;box-shadow:0 7px 28px rgba(0,0,0,.18);border:0}
+@media (max-width:900px){.views{padding:16px 12px 88px}.top{padding-inline:16px;min-height:60px}.brand{height:64px}}
+</style>
 </head>
 <body>
 <div class="app">
   <aside class="rail" aria-label="메뉴">
-    <div class="brand"><i>U</i><b>UND 관리</b></div>
+    <div class="brand"><span class="mk"><i></i><i></i></span><span class="bt"><b>UND <span>CRM</span></b><small>남양주 쇼룸</small></span></div>
     <nav class="nav" id="nav"></nav>
     <div class="rail-foot">
       <label><span>작업자(나)</span><select id="op" aria-label="작업자"></select></label>
