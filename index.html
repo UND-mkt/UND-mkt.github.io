@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /* 작업대 — 왼쪽 먹색 레일(메뉴·저장 상태) · 가운데 작업면(오늘·고객·캘린더·통화·문자·매뉴얼·설정) · 오른쪽 고객 카드 서랍 */
 :root{
@@ -76,35 +77,35 @@ a{color:var(--accent)}
 .app{display:grid;grid-template-columns:var(--railw) minmax(0,1fr);min-height:100%}
 .rail{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--rail);color:var(--rail-fg);padding:20px 0 16px;padding-left:env(safe-area-inset-left,0px);overflow-y:auto}
 .brand{padding:0 20px 18px;border-bottom:1px solid var(--rail-line)}
-.brand b{display:block;font-family:var(--num);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1}
+.brand b{display:block;font-family:var(--num);font-weight:600;font-size:22px;letter-spacing:-.02em;line-height:1}
 .brand span{display:block;margin-top:7px;font-size:12px;color:var(--rail-mute)}
 .nav{display:flex;flex-direction:column;padding:12px 10px;gap:2px}
-.nav button{display:flex;align-items:center;gap:11px;width:100%;padding:9px 10px;border:0;background:none;color:var(--rail-mute);font-size:14px;font-weight:700;text-align:left;cursor:pointer;border-radius:2px}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;padding:9px 10px;border:0;background:none;color:var(--rail-mute);font-size:14px;font-weight:600;text-align:left;cursor:pointer;border-radius:6px}
 .nav button svg{flex:none;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
 .nav button:hover{color:var(--rail-fg);background:var(--surface-2)}
 .nav button[aria-current="page"]{color:var(--brand-ink);background:var(--accent-soft)}
 .nav .badge{margin-left:auto;display:flex;gap:4px}
-.nav .badge i{font-style:normal;font-family:var(--num);font-size:11px;font-weight:700;min-width:20px;text-align:center;padding:1px 5px;border-radius:2px;background:var(--sunk);color:var(--rail-fg)}
+.nav .badge i{font-style:normal;font-family:var(--num);font-size:11px;font-weight:600;min-width:20px;text-align:center;padding:1px 5px;border-radius:6px;background:var(--sunk);color:var(--rail-fg)}
 .nav .badge i.late{background:var(--late);color:var(--late-ink)}
 .nav .badge i.today{background:var(--today-bg);color:var(--today)}
 .rail-foot{margin-top:auto;padding:14px 20px 0;border-top:1px solid var(--rail-line);display:flex;flex-direction:column;gap:10px;font-size:12px;color:var(--rail-mute)}
 .rail-foot label{display:flex;flex-direction:column;gap:4px}
-.rail-foot select{background:transparent;border:1px solid var(--rail-line);color:var(--rail-fg);padding:6px 8px;border-radius:2px}
+.rail-foot select{background:transparent;border:1px solid var(--rail-line);color:var(--rail-fg);padding:6px 8px;border-radius:6px}
 .rail-foot select option{color:var(--ink);background:var(--surface)}
 .mode{display:flex;gap:8px;align-items:flex-start;line-height:1.45}
 .mode .dot{flex:none;width:8px;height:8px;border-radius:50%;margin-top:5px;background:var(--rail-mute)}
 .mode.shared .dot{background:#12A150}.mode.local .dot{background:#F5A524}.mode.demo .dot{background:var(--accent)}.mode.readonly .dot{background:#E5484D}
-.mode b{color:var(--rail-fg);font-weight:700}
-.rail-foot .ghost{background:none;border:1px solid var(--rail-line);color:var(--rail-fg);padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;border-radius:2px;text-align:left}
+.mode b{color:var(--rail-fg);font-weight:600}
+.rail-foot .ghost{background:none;border:1px solid var(--rail-line);color:var(--rail-fg);padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer;border-radius:6px;text-align:left}
 .rail-foot .ghost:hover{border-color:var(--rail-mute)}
 
 .main{min-width:0;display:flex;flex-direction:column}
 @media (min-width: 901px){.app{background:linear-gradient(90deg,var(--rail) var(--railw),transparent var(--railw))}}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:12px;padding-block:12px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));background:var(--ground);border-bottom:1px solid var(--line)}
-.top h1{font-size:20px;font-weight:800;white-space:nowrap}
+.top h1{font-size:20px;font-weight:600;white-space:nowrap}
 .top .sub{color:var(--mute);font-size:13px;white-space:nowrap}
 .search{position:relative;margin-left:auto;flex:0 1 320px;min-width:0}
-.search input{width:100%;padding:8px 12px 8px 34px;border:1px solid var(--line-2);background:var(--surface);border-radius:2px}
+.search input{width:100%;padding:8px 12px 8px 34px;border:1px solid var(--line-2);background:var(--surface);border-radius:6px}
 .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--mute);fill:none;stroke-width:1.8}
 .search-res{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:40;max-height:340px;overflow:auto}
 .search-res button{display:flex;gap:10px;align-items:center;width:100%;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
@@ -117,7 +118,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .banner .btn{margin-left:auto}
 
 /* ---------- buttons · chips · inputs ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:700;font-size:13px;line-height:1.3;cursor:pointer;border-radius:2px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:600;font-size:13px;line-height:1.3;cursor:pointer;border-radius:6px;white-space:nowrap}
 .btn:hover{border-color:var(--ink-2)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.primary:hover{filter:brightness(1.08)}
@@ -126,43 +127,43 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn.sm{padding:5px 9px;font-size:12px}
 .btn.lg{padding:11px 16px;font-size:14px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
-.btn .code{font-family:var(--num);font-weight:800}
-.linkbtn{border:0;background:none;color:var(--accent);font-weight:700;cursor:pointer;padding:0;font-size:13px}
-.chip{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:2px;font-size:12px;font-weight:700;line-height:1.6;white-space:nowrap;border:1px solid transparent}
+.btn .code{font-family:var(--num);font-weight:600}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;padding:0;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:600;line-height:1.6;white-space:nowrap;border:1px solid transparent}
 .chip.late{background:var(--late);color:var(--late-ink)}
 .chip.today{background:var(--today-bg);color:var(--today)}
 .chip.plan{background:var(--sunk);color:var(--mute)}
 .chip.new{background:var(--accent);color:var(--accent-ink)}
 .tline{display:block;font-size:12px;color:var(--mute);font-family:var(--num);white-space:nowrap}
-.tline .k{font-family:inherit;font-weight:700;margin-right:4px;color:var(--ink,inherit)}
-.st{display:inline-flex;align-items:center;gap:5px;padding:1px 7px;border-radius:2px;font-size:12px;font-weight:700;white-space:nowrap;line-height:1.6}
-.st .n{font-family:var(--num);font-weight:800;opacity:.75}
+.tline .k{font-family:inherit;font-weight:600;margin-right:4px;color:var(--ink,inherit)}
+.st{display:inline-flex;align-items:center;gap:5px;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap;line-height:1.6}
+.st .n{font-family:var(--num);font-weight:600;opacity:.75}
 .st.tm{background:var(--g-tm-soft);color:var(--g-tm)}.st.rsv{background:var(--g-rsv-soft);color:var(--g-rsv)}
 .st.visit{background:var(--g-visit-soft);color:var(--g-visit)}.st.order{background:var(--g-order-soft);color:var(--g-order)}
 .st.end{background:var(--g-end-soft);color:var(--g-end)}
-.code-b{display:inline-flex;align-items:center;justify-content:center;min-width:30px;padding:1px 5px;background:var(--ink);color:var(--ground);font-family:var(--num);font-weight:800;font-size:12px;border-radius:2px}
+.code-b{display:inline-flex;align-items:center;justify-content:center;min-width:30px;padding:1px 5px;background:var(--ink);color:var(--ground);font-family:var(--num);font-weight:600;font-size:12px;border-radius:6px}
 .code-b.ad{background:var(--late);color:var(--late-ink)}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
-.field>span{font-size:12px;font-weight:700;color:var(--ink-2)}
-.field input,.field select,.field textarea,.inp{width:100%;padding:8px 10px;border:1px solid var(--line-2);background:var(--surface);border-radius:2px;min-width:0}
+.field>span{font-size:12px;font-weight:600;color:var(--ink-2)}
+.field input,.field select,.field textarea,.inp{width:100%;padding:8px 10px;border:1px solid var(--line-2);background:var(--surface);border-radius:6px;min-width:0}
 .field textarea{resize:vertical;min-height:72px;line-height:1.55}
 .field input:focus,.field select:focus,.field textarea:focus,.inp:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
-.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:2px;overflow:hidden;flex-wrap:wrap}
-.seg button{border:0;border-right:1px solid var(--line-2);background:var(--surface);padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink-2)}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;border-right:1px solid var(--line-2);background:var(--surface);padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-2)}
 .seg button:last-child{border-right:0}
 .pad>.seg,.field>.seg{align-self:flex-start}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
 .muted{color:var(--mute)}
 .small{font-size:12px}
 .hint{font-size:12px;color:var(--mute);line-height:1.5}
-.warn-t{color:var(--late);font-weight:700}
+.warn-t{color:var(--late);font-weight:600}
 
 /* ---------- panels ---------- */
 .panel{background:var(--surface);border:1px solid var(--line)}
 .panel>header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.panel>header h2{font-size:15px;font-weight:800}
+.panel>header h2{font-size:15px;font-weight:600}
 .panel>header .r{margin-left:auto;display:flex;gap:8px;align-items:center}
 .panel .pad{padding:14px 16px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
@@ -171,25 +172,25 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* ---------- 오늘 ---------- */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:18px}
 .stat{background:var(--surface);padding:12px 16px;display:flex;flex-direction:column;gap:2px}
-.stat b{font-family:var(--num);font-size:30px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
-.stat span{font-size:12px;color:var(--mute);font-weight:700}
+.stat b{font-family:var(--num);font-size:30px;font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--mute);font-weight:600}
 .stat.late b{color:var(--late)}.stat.today b{color:var(--today)}
 .task{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
 .task:last-child{border-bottom:0}
 .task .who{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;min-width:0}
 .task .who b{font-size:15px}
 .task .who .num{color:var(--mute);font-size:12px}
-.task .what{grid-column:2;font-weight:700;color:var(--ink);min-width:0}
-.task .what .d{font-family:var(--num);color:var(--late);font-weight:700;font-size:12px;margin-left:6px}
+.task .what{grid-column:2;font-weight:600;color:var(--ink);min-width:0}
+.task .what .d{font-family:var(--num);color:var(--late);font-weight:600;font-size:12px;margin-left:6px}
 .task .go{grid-column:3;grid-row:1 / span 2;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .task .fl{grid-row:1 / span 2;align-self:start;padding-top:2px}
 .task.is-late{background:linear-gradient(90deg,var(--late-soft),transparent 60%)}
-.task-group{padding:8px 16px;font-size:12px;font-weight:800;color:var(--mute);background:var(--surface-2);border-bottom:1px solid var(--line);letter-spacing:.02em}
+.task-group{padding:8px 16px;font-size:12px;font-weight:600;color:var(--mute);background:var(--surface-2);border-bottom:1px solid var(--line);letter-spacing:.02em}
 .empty-state{padding:28px 20px;text-align:center;color:var(--mute);display:flex;flex-direction:column;gap:10px;align-items:center}
 .empty-state b{color:var(--ink);font-size:15px}
 .visit-row{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
 .visit-row:hover{background:var(--surface-2)}
-.visit-row .t{font-family:var(--num);font-weight:800;font-size:15px}
+.visit-row .t{font-family:var(--num);font-weight:600;font-size:15px}
 .funnel{display:flex;flex-direction:column;gap:8px}
 .funnel .row{display:grid;grid-template-columns:44px minmax(0,1fr) 36px;gap:8px;align-items:center;font-size:12px}
 .funnel .bar{height:10px;background:var(--sunk);position:relative}
@@ -206,14 +207,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .toolbar select.inp{width:auto}
 .tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}
 table.list{width:100%;border-collapse:collapse;min-width:960px}
-table.list th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-size:12px;color:var(--ink-2);font-weight:800;padding:9px 12px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+table.list th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-size:12px;color:var(--ink-2);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--line-2);white-space:nowrap}
 table.list td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
 table.list tr{cursor:pointer}
 table.list tbody tr:hover td{background:var(--surface-2)}
 table.list tr.is-late td:first-child{box-shadow:inset 3px 0 0 var(--late)}
 table.list .nm b{display:block}
 table.list .inat{white-space:nowrap}
-table.list .inat b{display:block;font-weight:700}
+table.list .inat b{display:block;font-weight:600}
 table.list .inat .tm{color:var(--mute);font-size:12px;margin-right:6px}
 table.list .nm .num{color:var(--mute);font-size:12px}
 .cards{display:none}
@@ -224,11 +225,11 @@ table.list .nm .num{color:var(--mute);font-size:12px}
 .ccard .l2{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .ccard .l3{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center;font-size:12px;padding-top:8px;border-top:1px dashed var(--line)}
 .ccard .fld{display:inline-flex;gap:4px;align-items:center;min-width:0}
-.ccard .fld>.k{color:var(--mute);font-weight:700;white-space:nowrap}
+.ccard .fld>.k{color:var(--mute);font-weight:600;white-space:nowrap}
 
 /* ---------- 목록에서 바로 고치기 — 진행상태 고르기 · 날짜 · 시간 · 담당 ---------- */
-.stw{position:relative;display:inline-flex;align-items:center;padding:0;border-radius:2px;max-width:100%;vertical-align:middle}
-.stw select{-webkit-appearance:none;appearance:none;border:0;background:transparent;color:inherit;font-family:var(--kr);font-size:12px;font-weight:700;line-height:1.6;letter-spacing:-.01em;padding:2px 22px 2px 7px;cursor:pointer;max-width:100%;border-radius:2px}
+.stw{position:relative;display:inline-flex;align-items:center;padding:0;border-radius:6px;max-width:100%;vertical-align:middle}
+.stw select{-webkit-appearance:none;appearance:none;border:0;background:transparent;color:inherit;font-family:var(--kr);font-size:12px;font-weight:600;line-height:1.6;letter-spacing:-.01em;padding:2px 22px 2px 7px;cursor:pointer;max-width:100%;border-radius:6px}
 .stw::after{content:"";position:absolute;right:8px;top:50%;width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none;opacity:.75}
 .stw:hover{box-shadow:inset 0 0 0 1px currentColor}
 .stw:focus-within{box-shadow:0 0 0 2px var(--accent)}
@@ -237,7 +238,7 @@ table.list .nm .num{color:var(--mute);font-size:12px}
 .stw:has(select:disabled)::after{display:none}
 .stw:has(select:disabled):hover{box-shadow:none}
 .stw select option,.stw select optgroup{color:var(--ink);background:var(--surface);font-weight:500}
-.inl{font-family:var(--num);font-size:13px;letter-spacing:0;color:var(--ink);border:1px solid transparent;background:transparent;padding:3px 4px;border-radius:2px;min-width:0;max-width:100%;line-height:1.4}
+.inl{font-family:var(--num);font-size:13px;letter-spacing:0;color:var(--ink);border:1px solid transparent;background:transparent;padding:3px 4px;border-radius:6px;min-width:0;max-width:100%;line-height:1.4}
 select.inl{font-family:var(--kr);cursor:pointer;padding-right:2px}
 .inl:hover:not(:disabled){border-color:var(--line-2);background:var(--surface)}
 .inl:focus{border-color:var(--accent);background:var(--surface);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
@@ -257,25 +258,25 @@ tr.flash td,.ccard.flash{animation:flashrow 1.8s ease-out}
 
 /* ---------- 캘린더 ---------- */
 .calbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.calbar h2{font-size:16px;font-weight:800;margin:0 6px}
+.calbar h2{font-size:16px;font-weight:600;margin:0 6px}
 .calwrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
 table.cal{border-collapse:collapse;width:100%;min-width:900px;table-layout:fixed}
 table.cal th,table.cal td{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 table.cal th:last-child,table.cal td:last-child{border-right:0}
-table.cal thead th{padding:9px 8px;font-size:13px;font-weight:800;background:var(--surface-2);text-align:center}
-table.cal thead th .num{display:block;font-size:11px;color:var(--mute);font-weight:700}
+table.cal thead th{padding:9px 8px;font-size:13px;font-weight:600;background:var(--surface-2);text-align:center}
+table.cal thead th .num{display:block;font-size:11px;color:var(--mute);font-weight:600}
 table.cal thead th.is-today{background:var(--accent-soft);color:var(--accent)}
 table.cal thead th.is-hol{color:var(--late)}
-table.cal tbody th{width:70px;padding:8px;font-family:var(--num);font-weight:800;font-size:14px;background:var(--surface-2);text-align:center;vertical-align:top}
+table.cal tbody th{width:70px;padding:8px;font-family:var(--num);font-weight:600;font-size:14px;background:var(--surface-2);text-align:center;vertical-align:top}
 table.cal tbody th small{display:block;font-family:var(--kr);font-size:11px;color:var(--mute);font-weight:500}
 table.cal td{height:64px;padding:4px;vertical-align:top}
 table.cal td.is-past{background:var(--surface-2)}
 table.cal td.is-closed{background:repeating-linear-gradient(135deg,var(--surface-2) 0 6px,var(--sunk) 6px 12px)}
 table.cal td.is-hol{background:var(--late-soft)}
 table.cal td.is-over{box-shadow:inset 0 0 0 2px var(--late)}
-.slotadd{width:100%;height:100%;min-height:54px;border:1px dashed transparent;background:none;color:var(--mute);font-size:12px;cursor:pointer;border-radius:2px}
+.slotadd{width:100%;height:100%;min-height:54px;border:1px dashed transparent;background:none;color:var(--mute);font-size:12px;cursor:pointer;border-radius:6px}
 .slotadd:hover,.slotadd:focus-visible{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
-.bk{display:flex;flex-direction:column;gap:1px;width:100%;padding:5px 7px;margin-bottom:3px;border:0;border-left:3px solid var(--g-rsv);background:var(--g-rsv-soft);text-align:left;cursor:pointer;font-size:12px;line-height:1.35;border-radius:0 2px 2px 0;color:var(--ink)}
+.bk{display:flex;flex-direction:column;gap:1px;width:100%;padding:5px 7px;margin-bottom:3px;border:0;border-left:3px solid var(--g-rsv);background:var(--g-rsv-soft);text-align:left;cursor:pointer;font-size:12px;line-height:1.35;border-radius:0 6px 6px 0;color:var(--ink)}
 .bk b{font-size:13px}
 .bk[data-drag]{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
 .bk-ghost{position:fixed;z-index:9999;pointer-events:none;opacity:.9;box-shadow:0 6px 18px rgba(0,0,0,.25);margin:0}
@@ -299,41 +300,41 @@ table.cal td.drop-no{outline:2px dashed var(--late);outline-offset:-3px}
 .step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .step>:not(.k){grid-column:2;min-width:0}
 .step:last-of-type{border-bottom:0}
-.step .k{grid-column:1;grid-row:1 / span 6;font-family:var(--num);font-weight:800;font-size:20px;color:var(--accent);line-height:1.2}
-.step h3{font-size:14px;font-weight:800;display:flex;gap:8px;align-items:baseline}
-.step h3 .num{color:var(--mute);font-size:12px;font-weight:700}
+.step .k{grid-column:1;grid-row:1 / span 6;font-family:var(--num);font-weight:600;font-size:20px;color:var(--accent);line-height:1.2}
+.step h3{font-size:14px;font-weight:600;display:flex;gap:8px;align-items:baseline}
+.step h3 .num{color:var(--mute);font-size:12px;font-weight:600}
 .say{padding:10px 12px;background:var(--say);border-left:3px solid var(--accent);font-size:15px;line-height:1.7;color:var(--ink)}
-.say mark{background:none;color:var(--accent);font-weight:800}
+.say mark{background:none;color:var(--accent);font-weight:600}
 .tip{font-size:12.5px;color:var(--ink-2)}
-.tip mark{background:none;color:var(--accent);font-weight:700}
+.tip mark{background:none;color:var(--accent);font-weight:600}
 .slotpick{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}
-.slotpick button{padding:8px 12px;border:1px solid var(--line-2);background:var(--surface);cursor:pointer;font-weight:700;border-radius:2px;text-align:left;line-height:1.35}
+.slotpick button{padding:8px 12px;border:1px solid var(--line-2);background:var(--surface);cursor:pointer;font-weight:600;border-radius:6px;text-align:left;line-height:1.35}
 .slotpick button small{display:block;color:var(--mute);font-weight:500;font-size:11px}
 .slotpick button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
 .results{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.results button{padding:10px 6px;border:1px solid var(--line-2);background:var(--surface);font-weight:800;cursor:pointer;border-radius:2px;font-size:13px}
+.results button{padding:10px 6px;border:1px solid var(--line-2);background:var(--surface);font-weight:600;cursor:pointer;border-radius:6px;font-size:13px}
 .results button.conn{border-color:var(--g-tm-soft);background:var(--g-tm-soft);color:var(--g-tm)}
 .results button.ok{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .results button.na{background:var(--sunk);color:var(--ink-2)}
 .results button.void{color:var(--late);border-color:var(--late-soft)}
 .results button:hover{filter:brightness(.96)}
 .timer{display:flex;align-items:center;gap:10px}
-.timer .num{font-size:22px;font-weight:800}
+.timer .num{font-size:22px;font-weight:600}
 .qa-item{padding:10px 14px;border-bottom:1px solid var(--line)}
 .qa-item:last-child{border-bottom:0}
 .qa-item b{display:block;font-size:13px}
 .qa-item p{font-size:13.5px;margin-top:2px}
 .qa-item .m{font-size:12px;color:var(--mute);margin-top:3px}
-.ref h3{font-size:15px;font-weight:800;padding:14px 16px 10px}
+.ref h3{font-size:15px;font-weight:600;padding:14px 16px 10px}
 .ref .rows{border-top:1px solid var(--line)}
 .ref .r3{display:grid;grid-template-columns:160px minmax(0,1.3fr) minmax(0,1fr);gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px}
 .ref .r2{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px}
-.ref .r3>b,.ref .r2>b{font-weight:800}
+.ref .r3>b,.ref .r2>b{font-weight:600}
 .ref .sayline{color:var(--ink);background:var(--say);padding:4px 8px;border-left:2px solid var(--accent)}
 details.fold{background:var(--surface);border:1px solid var(--line)}
-details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:800;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
 details.fold>summary::-webkit-details-marker{display:none}
-details.fold>summary::before{content:"+";font-family:var(--num);font-weight:800;color:var(--accent);width:12px}
+details.fold>summary::before{content:"+";font-family:var(--num);font-weight:600;color:var(--accent);width:12px}
 details.fold[open]>summary::before{content:"–"}
 details.fold>summary .muted{font-weight:500;font-size:12px}
 
@@ -344,7 +345,7 @@ details.fold>summary .muted{font-weight:500;font-size:12px}
 .smscard header b{font-size:14px}
 .smscard .when{padding:8px 12px 0;font-size:12px;color:var(--ink-2)}
 .smscard .body{margin:8px 12px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--line);white-space:pre-wrap;font-size:13px;line-height:1.65;flex:1}
-.smscard .body mark,.composer mark{background:var(--today-soft);color:var(--today);font-weight:800;padding:0 2px}
+.smscard .body mark,.composer mark{background:var(--today-soft);color:var(--today);font-weight:600;padding:0 2px}
 .smscard footer{display:flex;gap:8px;align-items:center;padding:0 12px 12px;flex-wrap:wrap}
 .smscard footer .by{font-size:12px;color:var(--mute);margin-right:auto}
 .smscard.is-now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
@@ -352,7 +353,7 @@ details.fold>summary .muted{font-weight:500;font-size:12px}
 /* ---------- 매뉴얼 ---------- */
 .man{max-width:980px;display:flex;flex-direction:column;gap:16px}
 .man .sec{background:var(--surface);border:1px solid var(--line)}
-.man .sec h2{font-size:16px;font-weight:800;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+.man .sec h2{font-size:16px;font-weight:600;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
 .man .sec h2 .num{color:var(--accent);font-size:13px}
 
 /* ---------- 설정 ---------- */
@@ -361,7 +362,7 @@ details.fold>summary .muted{font-weight:500;font-size:12px}
 .slotset{display:grid;grid-template-columns:70px 1fr 1fr;gap:6px 10px;align-items:center;font-size:13px}
 .slotset b{font-family:var(--num)}
 .taglist{display:flex;flex-wrap:wrap;gap:6px}
-.taglist span{display:inline-flex;gap:6px;align-items:center;padding:3px 4px 3px 9px;border:1px solid var(--line-2);border-radius:2px;font-size:13px}
+.taglist span{display:inline-flex;gap:6px;align-items:center;padding:3px 4px 3px 9px;border:1px solid var(--line-2);border-radius:6px;font-size:13px}
 .taglist button{border:0;background:none;cursor:pointer;color:var(--mute);font-size:14px;line-height:1;padding:0 4px}
 .hol-list{max-height:220px;overflow:auto;border:1px solid var(--line)}
 .hol-list div{display:grid;grid-template-columns:110px 1fr 28px;gap:8px;padding:5px 10px;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
@@ -374,52 +375,52 @@ details.fold>summary .muted{font-weight:500;font-size:12px}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);z-index:60;background:var(--ground);border-left:1px solid var(--line-2);box-shadow:var(--shadow);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .dr-head{padding:14px 18px 12px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .dr-head .l1{display:flex;gap:10px;align-items:center}
-.dr-head h2{font-size:20px;font-weight:800;min-width:0;overflow-wrap:anywhere}
+.dr-head h2{font-size:20px;font-weight:600;min-width:0;overflow-wrap:anywhere}
 .dr-head .x{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--ink-2);padding:4px 6px}
 .dr-head .l2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
 .dr-body{flex:1;overflow-y:auto;padding:14px 18px 40px;display:flex;flex-direction:column;gap:14px}
 .next{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent)}
 .next.late{border-top-color:var(--late)}.next.today{border-top-color:var(--today-bg)}.next.done{border-top-color:var(--g-end)}
 .next .pad{display:flex;flex-direction:column;gap:10px}
-.next .lab{font-size:12px;font-weight:800;color:var(--mute);display:flex;gap:8px;align-items:center}
-.next .act{font-size:16px;font-weight:800}
+.next .lab{font-size:12px;font-weight:600;color:var(--mute);display:flex;gap:8px;align-items:center}
+.next .act{font-size:16px;font-weight:600}
 .next .btns{display:flex;gap:6px;flex-wrap:wrap}
 .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .quick .btn{padding:9px 4px}
 .dsec{background:var(--surface);border:1px solid var(--line)}
-.dsec>h3{font-size:13px;font-weight:800;padding:10px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dsec>h3{font-size:13px;font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
 .dsec>h3 .r{margin-left:auto;display:flex;gap:6px}
 .dsec .pad{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 10px;font-size:13px;align-items:center}
-.kv>span{color:var(--mute);font-size:12px;font-weight:700}
+.kv>span{color:var(--mute);font-size:12px;font-weight:600}
 .tl{display:flex;flex-direction:column}
 .tl-item{display:grid;grid-template-columns:92px minmax(0,1fr) 22px;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:13px;align-items:start}
 .tl-item:last-child{border-bottom:0}
 .tl-item time{font-family:var(--num);font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 .tl-item .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:14px;line-height:1;padding:2px}
 .tl-item .x:hover{color:var(--late)}
-.tl-kind{font-weight:800;margin-right:4px}
+.tl-kind{font-weight:600;margin-right:4px}
 
 /* ---------- 모달 ---------- */
 .modal-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:max(32px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));background:rgba(10,9,8,.42);overflow-y:auto}
 .modal{width:min(640px,100%);background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow);display:flex;flex-direction:column}
 .modal.wide{width:min(980px,100%)}
 .modal>header{display:flex;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
-.modal>header h2{font-size:17px;font-weight:800}
+.modal>header h2{font-size:17px;font-weight:600}
 .modal>header .x{margin-left:auto;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink-2);line-height:1;padding:2px 6px}
 .modal .mb{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
 .modal>footer{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);background:var(--surface-2)}
-.composer textarea{width:100%;min-height:230px;padding:12px;border:1px solid var(--line-2);background:var(--surface-2);line-height:1.65;font-size:14px;border-radius:2px;resize:vertical}
+.composer textarea{width:100%;min-height:230px;padding:12px;border:1px solid var(--line-2);background:var(--surface-2);line-height:1.65;font-size:14px;border-radius:6px;resize:vertical}
 .composer .preview{white-space:pre-wrap;padding:10px 12px;border:1px dashed var(--line-2);font-size:13px;line-height:1.6;max-height:140px;overflow:auto}
 .missing{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px}
 .weekpick{display:flex;flex-direction:column;gap:8px}
 .weekpick .wd{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center}
 .weekpick .wd>b{font-size:13px}
 .weekpick .ts{display:flex;gap:4px;flex-wrap:wrap}
-.weekpick .ts button{padding:5px 8px;border:1px solid var(--line-2);background:var(--surface);font-family:var(--num);font-weight:700;font-size:12px;cursor:pointer;border-radius:2px}
+.weekpick .ts button{padding:5px 8px;border:1px solid var(--line-2);background:var(--surface);font-family:var(--num);font-weight:600;font-size:12px;cursor:pointer;border-radius:6px}
 .weekpick .ts button[disabled]{text-decoration:line-through;opacity:.4;cursor:not-allowed}
 .weekpick .ts button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.toast{position:fixed;left:50%;bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 76px));transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--ground);padding:10px 16px;font-weight:700;font-size:13px;box-shadow:var(--shadow);border-radius:2px;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 76px));transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--ground);padding:10px 16px;font-weight:600;font-size:13px;box-shadow:var(--shadow);border-radius:6px;max-width:calc(100% - 32px)}
 .tabbar{display:none}
 
 /* ---------- 편집 — 목록마다 수정 · 삭제 · 순서, 끝에 추가 ---------- */
@@ -428,12 +429,12 @@ details.fold>summary .muted{font-weight:500;font-size:12px}
 .banner.edit-on{border-color:var(--accent);background:var(--accent-soft)}
 .banner.edit-on .btn{margin-left:auto}
 .edc{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end;align-self:start;justify-self:end;margin-left:auto}
-.edc .btn{padding:3px 8px;font-size:12px;font-weight:700}
+.edc .btn{padding:3px 8px;font-size:12px;font-weight:600}
 .edc .btn.mv{padding:3px 7px;font-family:var(--num);min-width:26px}
 .btn.del{color:var(--late)}
 .btn.del:hover{border-color:var(--late)}
 .edadd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-top:1px dashed var(--line-2);background:var(--surface-2)}
-.edmark{margin-left:6px;font-weight:700}
+.edmark{margin-left:6px;font-weight:600}
 .qa-item .qh{display:flex;gap:8px;align-items:flex-start}
 .qa-item .qh b{flex:1;min-width:0}
 .step h3 .edc{margin-left:auto}
@@ -443,7 +444,7 @@ details.fold>summary .muted{font-weight:500;font-size:12px}
 .man .sec h2 .edc{margin-left:auto}
 .man .sec h2{align-items:center;flex-wrap:wrap}
 .vchips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
-.vchips button{border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;padding:2px 7px;border-radius:2px;cursor:pointer}
+.vchips button{border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;cursor:pointer}
 .vchips button:hover{border-color:var(--accent)}
 .modal .field textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .ovr-list>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px 12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
@@ -458,7 +459,7 @@ details.fold>summary .muted{font-weight:500;font-size:12px}
 .alog th{text-align:left;font-size:12px;color:var(--ink-2);padding:7px 10px;border-bottom:1px solid var(--line-2);background:var(--surface-2)}
 .alog td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .alog td.at{white-space:nowrap;font-family:var(--num);color:var(--ink-2)}
-.op{display:inline-block;padding:1px 7px;border-radius:2px;font-size:12px;font-weight:700;white-space:nowrap}
+.op{display:inline-block;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
 .op.c{background:var(--g-visit-soft);color:var(--g-visit)}.op.u{background:var(--g-rsv-soft);color:var(--g-rsv)}.op.d{background:var(--late-soft);color:var(--late)}
 .wpfar .ts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .wpfar-ts{display:contents}
@@ -482,20 +483,20 @@ details.fold>summary .muted{min-width:0}
 .imp .fold .pad{display:flex;flex-direction:column;gap:12px}
 .imp-prev{max-height:340px;overflow:auto;border:1px solid var(--line)}
 table.prev{width:100%;border-collapse:collapse;font-size:12.5px;min-width:660px}
-table.prev th{position:sticky;top:0;z-index:1;background:var(--surface-2);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line-2);white-space:nowrap;font-weight:800;color:var(--ink-2)}
+table.prev th{position:sticky;top:0;z-index:1;background:var(--surface-2);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line-2);white-space:nowrap;font-weight:600;color:var(--ink-2)}
 table.prev td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 table.prev td.num{white-space:nowrap}
 table.prev tr.off td{color:var(--mute)}
 table.prev td.memo{white-space:pre-line;max-width:280px;color:var(--ink-2)}
 table.prev tr.off td.memo{color:var(--mute)}
-.pill{display:inline-block;padding:0 6px;border-radius:2px;font-size:11.5px;font-weight:800;white-space:nowrap;line-height:1.7}
+.pill{display:inline-block;padding:0 6px;border-radius:6px;font-size:11.5px;font-weight:600;white-space:nowrap;line-height:1.7}
 .pill.new{background:var(--accent-soft);color:var(--accent)}
 .pill.skip{background:var(--sunk);color:var(--mute)}
 .pill.warn{background:var(--today-soft);color:var(--today)}
 .sub{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--line);background:var(--surface-2)}
 .imp-hist>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
 .imp-hist>div:last-child{border-bottom:0}
-.fchip{display:inline-flex;gap:4px;align-items:center;padding:3px 4px 3px 9px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;border-radius:2px}
+.fchip{display:inline-flex;gap:4px;align-items:center;padding:3px 4px 3px 9px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;border-radius:6px}
 .fchip button{border:0;background:none;color:inherit;cursor:pointer;font-size:15px;line-height:1;padding:0 4px}
 .slotset{grid-template-columns:70px 1fr 1fr 28px}
 .slotset .x,.taglist i{border:0;background:none;color:var(--mute);cursor:pointer;font-size:15px;line-height:1;padding:2px 4px;font-style:normal}
@@ -512,7 +513,7 @@ table.prev tr.off td.memo{color:var(--mute)}
   .app{grid-template-columns:minmax(0,1fr)}
   .rail{display:none}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--rail);padding:6px max(16px,env(safe-area-inset-right,0px)) max(6px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--rail-line)}
-  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--rail-mute);font-size:11px;font-weight:700;padding:6px 0;cursor:pointer;position:relative}
+  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--rail-mute);font-size:11px;font-weight:600;padding:6px 0;cursor:pointer;position:relative}
   .tabbar button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}
   .tabbar button[aria-current="page"]{color:var(--rail-fg)}
   .tabbar .dotn{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;padding:0 4px;font-family:var(--num);font-size:10px;background:var(--late);color:var(--late-ink);border-radius:8px}
@@ -555,22 +556,285 @@ table.prev tr.off td.memo{color:var(--mute)}
 /* ===== 포켓컴퍼니 종합 디자인 가이드 v1.0 적용 (웹 문서 채널) ===== */
 body{font-size:15px;line-height:1.65;letter-spacing:-.005em}
 .rail{border-right:1px solid var(--rail-line)}
-.brand b{font-family:var(--kr);font-weight:800;letter-spacing:-.03em}
+.brand b{font-family:var(--kr);font-weight:600;letter-spacing:-.03em}
 .nav button{border-radius:8px;font-weight:600}
 .nav .badge i{border-radius:99px}
 .rail-foot select,.rail-foot .ghost{border-radius:8px}
 .btn,.inp,select.inp,textarea.inp,.rail-foot .ghost{border-radius:8px}
-.panel,.impstrip,.task,.ccard,.calwrap,.tablewrap,.modal .box,#modal>div,.drawer section{border-radius:12px}
+.panel,.impstrip,.task,.ccard,.calwrap,.tablewrap,.modal .box,#modal>div,.drawer section{border-radius:8px}
 .chip,.st,.op,.fchip{border-radius:6px}
 .bk{border-radius:6px}
 .seg{border-radius:8px;overflow:hidden}
-h1{font-weight:800;letter-spacing:-.03em}
-h2{font-weight:700;letter-spacing:-.02em}
-h3{font-weight:700}
-table.list th,.alog th{font-size:13px;font-weight:700;color:var(--ink);background:var(--surface);border-bottom:1px solid var(--line-2)}
+h1{font-weight:600;letter-spacing:-.03em}
+h2{font-weight:600;letter-spacing:-.02em}
+h3{font-weight:600}
+table.list th,.alog th{font-size:13px;font-weight:600;color:var(--ink);background:var(--surface);border-bottom:1px solid var(--line-2)}
 table.list thead tr,.alog thead tr{border-top:2px solid var(--ink)}
 table.list td,.alog td{border-bottom:1px solid var(--line)}
 .num{font-family:var(--num)}
+
+/* ---------- 그리팅(Doodlin) 가이드 리스킨 2026-11-20 — 흰 바탕·1px 선·포인트 #1890FF·모서리 4/6/8·굵기 600 ---------- */
+:root{
+  --ground:#FFFFFF; --surface:#FFFFFF; --surface-2:#FAFAFA; --sunk:#F5F5F5;
+  --ink:#262626; --ink-2:#434343; --mute:#737373; --line:#EDEDED; --line-2:#D9D9D9;
+  --rail:#FAFAFA; --rail-fg:#262626; --rail-mute:#666666; --rail-line:#E3E3E3;
+  --accent:#1890FF; --accent-ink:#FFFFFF; --accent-soft:#ECF9FF; --accent-line:#BFE9FF; --brand-ink:#1890FF; --tint-2:#D5E7F7;
+  --late:#FF4D4F; --late-ink:#FFFFFF; --late-soft:#F8E1E3;
+  --today:#6B4A36; --today-bg:#F6EBD9; --today-soft:#F6EBD9;
+  --g-tm:#32587C; --g-tm-soft:#D5E7F7; --g-rsv:#1D4F80; --g-rsv-soft:#BFE9FF;
+  --g-visit:#2F5C40; --g-visit-soft:#DCEFE2; --g-order:#262626; --g-order-soft:#F0F0F0;
+  --g-end:#737373; --g-end-soft:#FAFAFA; --say:#ECF9FF; --say-line:#BFE9FF;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 10px rgba(0,0,0,.05),0 6px 14px rgba(0,0,0,.14);
+  --kr:Pretendard,"Pretendard Variable",-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --num:var(--kr); --railw:232px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#171717; --surface:#171717; --surface-2:#1F1F1F; --sunk:#262626;
+  --ink:#E0E0E0; --ink-2:#BDBDBD; --mute:#8C8C8C; --line:#262626; --line-2:#383838;
+  --rail:#1B1B1B; --rail-fg:#E0E0E0; --rail-mute:#9E9E9E; --rail-line:#2B2B2B;
+  --accent:#0C8CE9; --accent-ink:#FFFFFF; --accent-soft:#052F4E; --accent-line:#063F69; --brand-ink:#44A9F2; --tint-2:#063F69;
+  --late:#D74D54; --late-soft:#4A3036; --today:#EBD9CC; --today-bg:#4A3A2F; --today-soft:#4A3A2F;
+  --g-tm:#CADBEB; --g-tm-soft:#334D65; --g-rsv:#CADBEB; --g-rsv-soft:#063F69; --g-visit:#CFE6D6; --g-visit-soft:#2E4A38;
+  --g-order:#E0E0E0; --g-order-soft:#262626; --g-end:#8C8C8C; --g-end-soft:#1F1F1F; --say:#052F4E; --say-line:#063F69;
+}}
+:root[data-theme="dark"]{
+  --ground:#171717; --surface:#171717; --surface-2:#1F1F1F; --sunk:#262626;
+  --ink:#E0E0E0; --ink-2:#BDBDBD; --mute:#8C8C8C; --line:#262626; --line-2:#383838;
+  --rail:#1B1B1B; --rail-fg:#E0E0E0; --rail-mute:#9E9E9E; --rail-line:#2B2B2B;
+  --accent:#0C8CE9; --accent-ink:#FFFFFF; --accent-soft:#052F4E; --accent-line:#063F69; --brand-ink:#44A9F2; --tint-2:#063F69;
+  --late:#D74D54; --late-soft:#4A3036; --today:#EBD9CC; --today-bg:#4A3A2F; --today-soft:#4A3A2F;
+  --g-tm:#CADBEB; --g-tm-soft:#334D65; --g-rsv:#CADBEB; --g-rsv-soft:#063F69; --g-visit:#CFE6D6; --g-visit-soft:#2E4A38;
+  --g-order:#E0E0E0; --g-order-soft:#262626; --g-end:#8C8C8C; --g-end-soft:#1F1F1F; --say:#052F4E; --say-line:#063F69;
+}
+body{letter-spacing:0}
+h1,h2,h3,h4{letter-spacing:-.01em}
+.rail{border-right:1px solid var(--rail-line);padding:16px 0 16px}
+@media (min-width: 901px){.app{background:none}}
+.brand{display:flex;align-items:center;gap:8px;height:40px;padding:0 20px;margin-bottom:8px;border-bottom:0}
+.brand i{width:24px;height:24px;border-radius:6px;background:var(--accent);color:#fff;font:600 12px/24px var(--kr);text-align:center;font-style:normal;flex:none}
+.brand b{display:inline;font-family:var(--kr);font-weight:600;font-size:16px;letter-spacing:0;line-height:1}
+.nav{padding:4px 12px;gap:2px}
+.nav small{display:block;font-size:12px;color:var(--mute);padding:16px 8px 4px;font-weight:400}
+.nav button{gap:8px;height:32px;padding:0 8px;font-weight:600;color:var(--rail-mute);border-radius:6px;transition:background .1s cubic-bezier(.31,.27,.15,.99)}
+.nav button svg{width:16px;height:16px;stroke-width:1.6}
+.nav button:hover{background:rgba(0,0,0,.04)}
+.nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.nav .badge i{border-radius:4px;font-weight:600}
+.top{min-height:56px;padding-block:8px;background:var(--surface);border-bottom:1px solid var(--line)}
+.top h1{font-size:18px;font-weight:600}
+.views{padding-block:24px 80px}
+.btn{border-radius:6px;font-weight:600;font-size:14px;padding:6px 12px;border-color:var(--line-2)}
+.btn.sm{padding:4px 8px;font-size:12px}
+.btn.lg{padding:9px 16px}
+.btn:hover{border-color:var(--line-2);background:rgba(0,0,0,.04)}
+.btn.primary:hover{background:var(--accent);filter:brightness(1.08)}
+input,select,textarea{border-radius:6px}
+.search input{border-radius:6px;height:32px;padding-block:0}
+.rail-foot select,.rail-foot .ghost{border-radius:6px}
+.rail-foot .ghost{font-weight:600}
+.chip,.st,.tag{border-radius:4px!important;font-weight:600}
+.banner{border-radius:8px}
+.search-res,.drawer,#modal>*{border-radius:8px}
+.nav button,.btn,.chip,.st,.linkbtn{font-weight:600}
+
+/* ---------- 광고 성과 (그리팅 가이드, .adv 범위) ---------- */
+.adv{--base:#fff; --gray600:#2E2E2E;
+  --t1:rgba(0,0,0,.85); --t2:rgba(0,0,0,.6); --t3:rgba(0,0,0,.45); --dis:rgba(0,0,0,.25);
+  --b1:rgba(0,0,0,.06); --b2:rgba(0,0,0,.11); --b3:rgba(0,0,0,.18);
+  --bg1:rgba(0,0,0,.02); --bg2:rgba(0,0,0,.04); --bg3:rgba(0,0,0,.06); --bg4:rgba(0,0,0,.11);
+  --brand:#1890FF; --link:#096DD9; --blue50:#ECF9FF; --blue100:#BFE9FF;
+  --ok:#33C41D; --warn:#F4A60B; --bad:#FF4D4F;
+  --okT:#2F5C40; --okF:#DCEFE2; --midT:#6B4A36; --midF:#F6EBD9; --badT:#8A2E36; --badF:#F8E1E3;
+  --mb100:#D5E7F7; --mb800:#32587C;
+  --mg100:#DCEFE2; --mg800:#2F5C40;
+  --mo100:#F3E6DC; --mo800:#6B4A36;
+  --mr100:#F3E1E4; --mr800:#6E3A44;
+  --ease:cubic-bezier(.31,.27,.15,.99);
+  --f:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .adv{
+  --base:#171717;
+  --t1:rgba(255,255,255,.85); --t2:rgba(255,255,255,.6); --t3:rgba(255,255,255,.45); --dis:rgba(255,255,255,.25);
+  --b1:rgba(255,255,255,.06); --b2:rgba(255,255,255,.11); --b3:rgba(255,255,255,.18);
+  --bg1:rgba(255,255,255,.02); --bg2:rgba(255,255,255,.04); --bg3:rgba(255,255,255,.06); --bg4:rgba(255,255,255,.11);
+  --brand:#0C8CE9; --link:#44A9F2; --blue50:#052F4E; --blue100:#063F69;
+  --ok:#57A947; --warn:#D5A12C; --bad:#D74D54;
+  --okT:#CFE6D6; --okF:#2E4A38; --midT:#EBD9CC; --midF:#4A3A2F; --badT:#EBD3D8; --badF:#4A3036;
+  --mb100:#334D65; --mb800:#CADBEB; --mg100:#2E4A38; --mg800:#CFE6D6;
+  --mo100:#4A3A2F; --mo800:#EBD9CC; --mr100:#4A3036; --mr800:#EBD3D8;
+}}
+:root[data-theme="dark"] .adv{
+  --base:#171717;
+  --t1:rgba(255,255,255,.85); --t2:rgba(255,255,255,.6); --t3:rgba(255,255,255,.45); --dis:rgba(255,255,255,.25);
+  --b1:rgba(255,255,255,.06); --b2:rgba(255,255,255,.11); --b3:rgba(255,255,255,.18);
+  --bg1:rgba(255,255,255,.02); --bg2:rgba(255,255,255,.04); --bg3:rgba(255,255,255,.06); --bg4:rgba(255,255,255,.11);
+  --brand:#0C8CE9; --link:#44A9F2; --blue50:#052F4E; --blue100:#063F69;
+  --ok:#57A947; --warn:#D5A12C; --bad:#D74D54;
+  --okT:#CFE6D6; --okF:#2E4A38; --midT:#EBD9CC; --midF:#4A3A2F; --badT:#EBD3D8; --badF:#4A3036;
+  --mb100:#334D65; --mb800:#CADBEB; --mg100:#2E4A38; --mg800:#CFE6D6;
+  --mo100:#4A3A2F; --mo800:#EBD9CC; --mr100:#4A3036; --mr800:#EBD3D8;
+}
+.adv,.adv *{box-sizing:border-box;margin:0;padding:0}
+.adv{font-family:var(--f);background:var(--base);color:var(--t1);font-size:14px;line-height:22.4px}
+.adv .num{font-variant-numeric:tabular-nums}
+.adv .tabs{display:flex;gap:4px;height:56px;align-items:center}
+.adv .tab{height:28px;padding:0 8px;border-radius:6px;font-weight:600;color:var(--t3);cursor:pointer;display:flex;align-items:center;transition:background .1s var(--ease)}
+.adv .tab:hover{background:var(--bg2)}
+.adv .tab.on{color:var(--t1);background:var(--bg3)}
+.adv .meta{font-size:12px;color:var(--t3)}
+.adv .tag{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 6px;border-radius:4px;border:1px solid transparent;font-size:14px;line-height:21px;background:var(--bg3);color:var(--t2);white-space:nowrap}
+.adv .tag.s{height:22px;font-size:12px}
+.adv .tag.blue{background:var(--mb100);color:var(--mb800)}
+.adv .tag.green{background:var(--mg100);color:var(--mg800)}
+.adv .tag.orange{background:var(--mo100);color:var(--mo800)}
+.adv .tag.red{background:var(--mr100);color:var(--mr800)}
+.adv .jd{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 7px;border-radius:4px;font-weight:600;font-size:12px;white-space:nowrap}
+.adv .jd:before{content:"";width:6px;height:6px;border-radius:50%;flex:none}
+.adv .jd.ok{background:var(--okF);color:var(--okT)}
+.adv .jd.ok:before{background:var(--ok)}
+.adv .jd.mid{background:var(--midF);color:var(--midT)}
+.adv .jd.mid:before{background:var(--warn)}
+.adv .jd.bad{background:var(--badF);color:var(--badT)}
+.adv .jd.bad:before{background:var(--bad)}
+.adv{display:flex;flex-direction:column;gap:24px;min-width:0}
+.adv .mock{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:4px;background:var(--bg2);color:var(--t2)}
+.adv .mock b{color:var(--t1);font-weight:600}
+.adv .sec-h{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.adv .sec-h h2{font-size:16px;line-height:22.4px;font-weight:600}
+.adv .sec-h p{font-size:13px;color:var(--t3)}
+.adv .sec-h .lgd{margin-left:auto;display:flex;gap:8px}
+.adv .card{border:1px solid var(--b2);border-radius:8px;background:var(--base)}
+.adv .flow-wrap{overflow-x:auto}
+.adv .flow{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:28px;row-gap:12px;padding:24px;min-width:980px}
+.adv .box{grid-column:span 2;grid-row:1;position:relative;border-radius:8px;border:1px solid var(--b2);padding:16px 18px;min-width:0}
+.adv .box:nth-child(1){grid-column:1/3}
+.adv .box:nth-child(2){grid-column:3/5}
+.adv .box:nth-child(3){grid-column:5/7}
+.adv .box:nth-child(4){grid-column:7/9}
+.adv .box:nth-child(5){grid-column:9/11}
+.adv .box .stp{font-size:12px;line-height:18px;font-weight:600;color:var(--t3)}
+.adv .box .n{font-size:15px;line-height:21px;font-weight:600;margin-top:2px;white-space:nowrap}
+.adv .box .v{font-size:34px;line-height:42px;font-weight:600;letter-spacing:-.02em;margin-top:12px;white-space:nowrap}
+.adv .box .v small{font-size:15px;color:var(--t3);font-weight:400;margin-left:3px;letter-spacing:0}
+.adv .box:not(:nth-child(5)):after{content:"";position:absolute;right:-21px;top:50%;width:14px;height:14px;margin-top:-7px;
+  background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='M5 2.5 9.5 7 5 11.5'/%3E%3C/svg%3E")}
+.adv .box.end{background:var(--blue50);border-color:transparent}
+.adv .box.end .v{color:var(--brand)}
+.adv .cv{grid-row:2;border-radius:8px;background:var(--bg2);padding:12px 16px;display:flex;flex-direction:column;gap:2px;position:relative;min-width:0}
+.adv .cv:before{content:"";position:absolute;left:50%;top:-12px;width:1px;height:12px;background:var(--b3)}
+.adv .cv:nth-child(6){grid-column:2/4}
+.adv .cv:nth-child(7){grid-column:4/6}
+.adv .cv:nth-child(8){grid-column:6/8}
+.adv .cv:nth-child(9){grid-column:8/10}
+.adv .cv .k{font-size:12px;line-height:18px;color:var(--t3);font-weight:600}
+.adv .cv .r{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.adv .cv .r b{font-size:22px;line-height:30px;font-weight:600}
+.adv .cv .r span{font-size:13px;color:var(--t2)}
+.adv .cv .g{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--t3);margin-top:2px}
+.adv .cv .g em{font-style:normal;font-weight:600;display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.adv .cv .g em:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.adv .cv.ok .g em{color:var(--ok)}
+.adv .cv.mid .g em{color:var(--warn)}
+.adv .cv.bad .g em{color:var(--bad)}
+.adv .cv.bad{background:var(--badF);box-shadow:inset 0 0 0 1px var(--bad)}
+.adv .cv.bad:before{background:var(--bad)}
+.adv .cv.bad .r b{color:var(--bad)}
+.adv .flow-ft{border-top:1px solid var(--b2);padding:14px 24px;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--t2)}
+.adv .flow-ft b{color:var(--t1);font-weight:600}
+.adv .flow-ft .tag{flex:none}
+.adv .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.adv .kpi{padding:16px 20px}
+.adv .kpi .l{font-size:14px;color:var(--t2);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.adv .kpi .v{font-size:28px;line-height:39.2px;font-weight:600;margin:6px 0 2px;letter-spacing:-.01em}
+.adv .kpi .v small{font-size:16px;color:var(--t3);font-weight:400;margin-left:2px}
+.adv .kpi .s{font-size:13px;color:var(--t2)}
+.adv .kpi .s b{color:var(--t1);font-weight:600}
+.adv .bar{height:6px;border-radius:4px;background:var(--bg3);margin:10px 0 6px;overflow:hidden}
+.adv .bar i{display:block;height:100%;background:var(--brand);border-radius:4px}
+.adv .tw{overflow-x:auto}
+.adv table{width:100%;border-collapse:collapse;min-width:980px}
+.adv th{height:40px;text-align:left;font-size:13px;font-weight:600;color:var(--t2);background:var(--bg1);border-bottom:1px solid var(--b2);padding:0 12px;white-space:nowrap}
+.adv th.r,.adv td.r{text-align:right}
+.adv td{height:48px;border-bottom:1px solid var(--b1);padding:0 12px;white-space:nowrap}
+.adv tbody tr.row{cursor:pointer;transition:background .1s var(--ease)}
+.adv tbody tr.row:hover{background:var(--bg2)}
+.adv tr.grp td{height:36px;background:var(--base);border-bottom:1px solid var(--b2);padding-top:12px}
+.adv tr.grp .gt{display:flex;align-items:center;gap:8px;font-weight:600}
+.adv tr.grp .gt em{font-style:normal;color:var(--t3);font-weight:400;font-size:13px}
+.adv .ch{display:flex;align-items:center;gap:8px;font-weight:600}
+.adv .ch i{width:8px;height:8px;border-radius:2px;flex:none}
+.adv .eff{font-weight:600}
+.adv .eff small{display:block;font-size:11px;color:var(--t3);font-weight:400;line-height:14px}
+.adv .dim{color:var(--t3)}
+.adv tr.tot td{background:var(--bg1);font-weight:600;border-bottom:none}
+.adv .tbl-ft{padding:10px 16px;font-size:12px;color:var(--t3);border-top:1px solid var(--b2)}
+.adv .sbar{display:flex;align-items:center;gap:8px}
+.adv .sbar .bar{width:64px;margin:0}
+.adv .sync{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t3)}
+.adv .sync i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.adv .sync b{color:var(--t1);font-weight:600}
+.adv .sync span{margin-left:6px;padding-left:8px;border-left:1px solid var(--b2)}
+.adv .upd{font-size:12px;color:var(--t3);line-height:16px}
+.adv .upd b{display:block;color:var(--t1);font-weight:600;font-size:13px;line-height:18px}
+.adv .upd.old span{color:var(--warn);font-weight:600}
+.adv .tc{padding:22px 24px 18px}
+.adv .tc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.adv .tc-h .t{font-size:16px;font-weight:600}
+.adv .tc-h .d{font-size:13px;color:var(--t3);margin-top:2px}
+.adv .leg{display:flex;gap:32px}
+.adv .lgi{display:flex;flex-direction:column;gap:2px;min-width:140px}
+.adv .lgi .nm{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2)}
+.adv .lgi .nm i{width:14px;height:3px;border-radius:2px}
+.adv .lgi .vv{display:flex;align-items:baseline;gap:6px}
+.adv .lgi .vv b{font-size:26px;line-height:34px;font-weight:600;letter-spacing:-.01em}
+.adv .lgi .vv small{font-size:13px;color:var(--t3)}
+.adv .lgi .cg{font-size:12px;font-weight:600}
+.adv .lgi .cg.up{color:var(--ok)}
+.adv .lgi .cg.dn{color:var(--bad)}
+.adv .lgi .cg.fl{color:var(--t3)}
+.adv .chartbox{position:relative;margin-top:18px}
+.adv .chartbox svg{display:block;width:100%;height:280px}
+.adv .chartbox .ax{font:11px var(--f);fill:var(--t3)}
+.adv .hov{position:absolute;top:0;left:0;pointer-events:none;background:var(--base);border:1px solid var(--b2);border-radius:8px;padding:10px 12px;font-size:12px;line-height:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 10px rgba(0,0,0,.05),0 6px 14px rgba(0,0,0,.12);opacity:0;transition:opacity .1s var(--ease);min-width:160px}
+.adv .hov .dt{font-weight:600;margin-bottom:4px}
+.adv .hov .rw{display:flex;justify-content:space-between;gap:16px;color:var(--t2)}
+.adv .hov .rw b{color:var(--t1);font-weight:600}
+.adv .hov .rw i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.adv [data-pop]{cursor:pointer;transition:background .1s var(--ease),box-shadow .1s var(--ease)}
+.adv .box[data-pop]:hover,.adv .kpi[data-pop]:hover{box-shadow:inset 0 0 0 1px var(--b3)}
+.adv .cv[data-pop]:hover{filter:brightness(.98)}
+.adv .pop-on.box,.adv .pop-on.kpi,.adv .pop-on.cv{box-shadow:inset 0 0 0 1.5px var(--brand)!important}
+.adv tr.pop-on{background:var(--blue50)!important}
+.adv .hint{font-size:12px;color:var(--t3);margin-left:auto}
+.adv .pop{position:fixed;z-index:30;width:340px;max-height:calc(100vh - 24px);overflow:auto;background:var(--base);border:1px solid var(--b2);border-radius:8px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 10px rgba(0,0,0,.05),0 6px 14px rgba(0,0,0,.16);padding:16px 18px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s var(--ease),transform .15s var(--ease),visibility .15s}
+.adv .pop.on{opacity:1;visibility:visible;transform:none}
+.adv .pp-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.adv .pp-t{font-size:13px;font-weight:600;color:var(--t2)}
+.adv .pp-v{font-size:22px;line-height:30px;font-weight:600;margin-top:2px}
+.adv .pp-x{width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:var(--t3);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.adv .pp-x:hover{background:var(--bg2);color:var(--t1)}
+.adv .pp-calc{margin-top:10px;padding:8px 10px;border-radius:4px;background:var(--bg2);font-size:12px;line-height:18px;color:var(--t2);display:flex;flex-wrap:wrap;gap:4px 8px}
+.adv .pp-calc span{color:var(--t3);font-weight:600}
+.adv .pp-calc em{font-style:normal;font-weight:600;color:var(--t1);width:100%}
+.adv .pp-sub{font-size:12px;font-weight:600;color:var(--t3);margin:14px 0 6px}
+.adv .pp-rows{display:flex;flex-direction:column;gap:6px}
+.adv .pp-r{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:10px;align-items:center;font-size:13px}
+.adv .pp-r .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adv .pp-r .b{height:6px;border-radius:4px;background:var(--bg3);overflow:hidden}
+.adv .pp-r .b i{display:block;height:100%;border-radius:4px;background:var(--brand)}
+.adv .pp-r .v{font-weight:600;text-align:right;min-width:56px}
+.adv .pp-r .v small{font-weight:400;color:var(--t3);margin-left:2px;font-size:11px}
+.adv .pp-wk{width:100%;min-width:0;border-collapse:collapse;font-size:12px}
+.adv .pp-wk th{height:28px;background:var(--bg1);font-size:12px;padding:0 8px;border-bottom:1px solid var(--b2)}
+.adv .pp-wk td{height:30px;padding:0 8px;border-bottom:1px solid var(--b1)}
+.adv .pp-note{margin-top:12px;font-size:12px;line-height:18px;color:var(--t2)}
+.adv .pp-src{margin-top:10px;padding-top:10px;border-top:1px solid var(--b1);font-size:11px;color:var(--t3);display:flex;align-items:center;gap:6px}
+.adv .pp-src i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.adv .bar2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.adv .bar2 .meta{margin-left:auto}
+.adv .tabs{display:flex;gap:4px}.adv .tab{height:28px;padding:0 10px;border-radius:6px;font-weight:600;color:var(--t3);cursor:pointer;display:flex;align-items:center}.adv .tab:hover{background:var(--bg2)}.adv .tab.on{color:var(--t1);background:var(--bg3)}
+.adv-host{position:static}
+@media (max-width:1100px){.adv .kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.adv .kpis{grid-template-columns:1fr}.adv .sync span{display:none}.adv .hint{display:none}}
 </style>
 <!-- UND Supabase 연결: window.claude.use('db'|'user'|'downloads') 를 Supabase로 대체 + 직원 로그인 -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
@@ -715,7 +979,7 @@ table.list td,.alog td{border-bottom:1px solid var(--line)}
 <body>
 <div class="app">
   <aside class="rail" aria-label="메뉴">
-    <div class="brand"><b>UND 예약관리</b><span>남양주 쇼룸 · 리드 → 예약 → 방문</span></div>
+    <div class="brand"><i>U</i><b>UND 관리</b></div>
     <nav class="nav" id="nav"></nav>
     <div class="rail-foot">
       <label><span>작업자(나)</span><select id="op" aria-label="작업자"></select></label>
@@ -738,6 +1002,153 @@ table.list td,.alog td{border-bottom:1px solid var(--line)}
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="drop" id="drop" hidden><div><b>Meta 잠재 고객 파일을 놓으세요</b><span>CSV · 엑셀(xlsx · xls) — 새 고객만 더하고, 이미 있는 고객은 건너뜁니다</span></div></div>
 <nav class="tabbar" id="tabbar" aria-label="메뉴"></nav>
+<script>
+/* ── 광고 성과 대시보드 (VIEW.ads) — 숫자는 목업. 연동 시 window.UND_DAILY · window.UND_POP 만 교체 ── */
+window.UND_DAILY = (function(){
+  var dates=[], organic=[], visits=[], start=new Date(2026,10,20);
+  var seed=7; function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
+  for(var i=0;i<30;i++){
+    var d=new Date(start); d.setDate(start.getDate()+i); dates.push(d);
+    var wk=(d.getDay()===0||d.getDay()===6)?1.2:1, ad=i>=11?1:0;
+    organic.push(Math.round((9+i*0.35+ad*3)*wk+rnd()*5));
+    visits.push(Math.round((22+ad*(30+i*1.1))*wk+rnd()*14));
+  }
+  return {dates:dates, events:[{date:new Date(2026,11,1),label:'12월 광고 시작'}],
+    series:[
+      {key:'visits', name:'홈페이지 방문자', unit:'명', color:'#1890FF', data:visits, area:true},
+      {key:'organic', name:'자연검색 유입', unit:'명', color:'#35AAAA', data:organic}
+    ]};
+})();
+window.UND_POP = {
+  'f-impr':{t:'광고 노출 수',v:'339,900회',sub:'매체별 노출',rows:[['인플루언서 릴스',180000],['META 트래픽',61000],['당근',42000],['구글 리타겟·유튜브',30000],['META 리드',25000],['구글 검색',1900]],unit:'회',note:'네이버 검색 노출 8,400회는 별도 예산이라 제외',src:'META·구글 API 자동 / 당근·인플루언서 수동 · 12/19 09:00'},
+  'f-visit':{t:'홈페이지 방문자',v:'1,147명',sub:'어디서 들어왔나',rows:[['META 트래픽',470],['당근',380],['인플루언서 릴스',210],['구글 검색',62],['구글 리타겟',25]],unit:'명',note:'네이버 검색 유입 95명 별도 · 광고 아닌 자연검색 유입은 아래 그래프',src:'GA4 · UTM 기준 · 12/19 09:00'},
+  'f-rt':{t:'리타겟팅 조회수',v:'30,000회',sub:'누구에게 다시 보여줬나',rows:[['홈페이지 방문 후 이탈',14000],['제품 상세 본 사람',10000],['예약 직전 이탈',6000]],unit:'회',note:'구글 디스플레이 21,000회 · 유튜브 9,000회',src:'구글애즈 API · 12/19 09:00'},
+  'f-lead':{t:'상담 신청',v:'17건',sub:'어디서 신청했나',rows:[['META 신청서',10],['홈페이지 · META 트래픽',3],['홈페이지 · 인플루언서',2],['홈페이지 · 구글 검색',1],['홈페이지 · 구글 리타겟',1]],unit:'건',note:'TM 연락 완료 15건 · 미연락 2건',src:'CRM 고객 목록 · 실시간'},
+  'f-show':{t:'쇼룸 방문',v:'9건',sub:'어느 매체 고객이 왔나',rows:[['META 리드',3],['META 트래픽',2],['인플루언서 릴스',2],['당근',1],['구글 검색',1]],unit:'건',note:'남양주 쇼룸 6 · 무극 갤러리 3 · 예약 후 노쇼 2건',src:'CRM 예약 캘린더 · 실시간'},
+  'c-1':{t:'노출 → 방문',v:'1,000회당 3.4명',calc:'1,147명 ÷ 339,900회 × 1,000',goal:'목표 2.6명 · 달성',sub:'매체별 (1,000회당 방문)',rows:[['당근',9.0],['META 트래픽',7.7],['인플루언서 릴스',1.2],['구글 리타겟',0.8]],unit:'명',dec:1,note:'인플루언서는 노출 대비 방문이 낮지만 인지용이라 정상 범위'},
+  'c-2':{t:'방문 → 리타겟팅',v:'1명당 26번',calc:'30,000회 ÷ 1,147명',goal:'목표 20~30번 · 적정',sub:'대상별 1명당 재노출',rows:[['예약 직전 이탈',38],['제품 상세 본 사람',27],['홈페이지 방문 후 이탈',22]],unit:'번',note:'30번을 넘으면 같은 사람에게 너무 자주 보여 피로도가 생김'},
+  'c-3':{t:'리타겟팅 → 신청',v:'1만 회당 5.7건',calc:'17건 ÷ 30,000회 × 10,000',goal:'목표 7건 · 미달',sub:'대상별 1만 회당 신청',rows:[['예약 직전 이탈',11.7],['제품 상세 본 사람',5.0],['홈페이지 방문 후 이탈',2.9]],unit:'건',dec:1,note:'예약 직전 이탈 대상만 목표 이상 → 나머지 대상 예산 줄이기'},
+  'c-4':{t:'신청 → 쇼룸 방문',v:'2명 중 1명 (53%)',calc:'9건 ÷ 17건',goal:'목표 3명 중 1명 · 달성',sub:'신청 경로별 방문율',rows:[['META 신청서',30],['홈페이지 신청',86]],unit:'%',note:'홈페이지에서 직접 신청한 고객이 방문으로 훨씬 잘 이어짐'},
+  'k-spend':{t:'쓴 광고비',v:'1,120,000원',sub:'매체별 집행',rows:[['인플루언서 릴스',500000],['META 트래픽',170000],['당근',160000],['META 리드',160000],['구글 리타겟',80000],['구글 검색',50000]],unit:'원',note:'예비비 50,000원 미사용 · 네이버 210,000원 별도',src:'매체 API·수동 입력 · 12/19 09:00'},
+  'k-lead':{t:'상담 신청',v:'17건',sub:'주차별',rows:[['12/1~12/7',4],['12/8~12/14',7],['12/15~12/19',6]],unit:'건',note:'신청 1건 65,900원 · 목표 10만 원 이하',src:'CRM · 실시간'},
+  'k-show':{t:'쇼룸 방문',v:'9건',sub:'쇼룸별',rows:[['남양주 쇼룸',6],['무극 갤러리 (강남)',3]],unit:'건',note:'예약 11건 중 9건 방문 · 노쇼 2건',src:'CRM 예약 캘린더 · 실시간'},
+  'k-deal':{t:'계약',v:'3건',sub:'어느 매체 고객인가',rows:[['META 리드',2],['인플루언서 릴스',1]],unit:'건',note:'방문 9건 중 3건 계약 · 상담 중 2건',src:'CRM 계약 상태 · 실시간'},
+  'r-inf':{t:'인플루언서 릴스',v:'500,000원',sub:'콘텐츠별 조회',rows:[['뭉슈 · 12/6 업로드',180000],['초이네 · 12/20 업로드 예정',0]],unit:'회',wk:[['12/1~7',0,'-'],['12/8~14',152000,'1'],['12/15~19',28000,'1']],note:'저장 2,140 · 프로필 방문 1,830 · 전용 링크 클릭 210',src:'수동 입력 (인사이트 캡처) · 12/16'},
+  'r-dg':{t:'당근',v:'160,000원',sub:'소재별 클릭',rows:[['방문 혜택 쿠폰형',230],['쇼룸 사진형',150]],unit:'회',wk:[['12/1~7',120,'0'],['12/8~14',160,'0'],['12/15~19',100,'0']],note:'반경: 남양주·구리·하남 · 신청 0건, 방문 1건',src:'수동 입력 · 12/18'},
+  'r-mt':{t:'META 트래픽',v:'170,000원',sub:'소재별 유입',rows:[['가죽 클로즈업 영상',260],['쇼룸 전경 캐러셀',150],['신혼 거실 이미지',60]],unit:'명',wk:[['12/1~7',120,'1'],['12/8~14',190,'1'],['12/15~19',160,'1']],note:'클릭률 0.77% · 1명당 362원',src:'META API · 12/19 09:00'},
+  'r-gs':{t:'구글 검색',v:'50,000원',sub:'키워드별 클릭',rows:[['UND 가구',24],['유엔디 소파',18],['남양주 소파 매장',12],['가죽소파 쇼룸',8]],unit:'회',wk:[['12/1~7',18,'0'],['12/8~14',24,'1'],['12/15~19',20,'0']],note:'브랜드 검색 → 예약 페이지 바로 연결',src:'구글애즈 API · 12/19 09:00'},
+  'r-nv':{t:'네이버 검색 (기존)',v:'210,000원',sub:'키워드별 클릭',rows:[['남양주가구단지',41],['UND가구',28],['가죽소파',16],['소파매장',10]],unit:'회',wk:[['12/1~7',30,'1'],['12/8~14',35,'1'],['12/15~19',30,'0']],note:'1명당 2,210원 · 일반 키워드 단가가 높음',src:'네이버 검색광고 API · 12/19 09:00'},
+  'r-ml':{t:'META 리드',v:'160,000원',sub:'소재별 신청',rows:[['쇼룸 방문 혜택',6],['가죽 비교 카드',3],['신혼 패키지',1]],unit:'건',wk:[['12/1~7',2,'0'],['12/8~14',5,'2'],['12/15~19',3,'1']],note:'신청 1건 16,000원 · 신청서 구매 시기 "3개월 내" 7건',src:'META API · 12/19 09:00'},
+  'r-gr':{t:'구글 리타겟·유튜브',v:'80,000원',sub:'대상별 신청',rows:[['예약 직전 이탈',1],['제품 상세 본 사람',0],['홈페이지 방문 후 이탈',0]],unit:'건',wk:[['12/1~7',0,'0'],['12/8~14',1,'0'],['12/15~19',0,'0']],note:'노출 30,000회 · 클릭 25 · 신청 1건 80,000원',src:'구글애즈 API · 12/19 09:00'}
+};
+window.UNDAdv = (function(){
+  var HTML = "<div class=\"adv\"><div class=\"bar2\"><div class=\"tabs\"><div class=\"tab\">이번 주<\/div><div class=\"tab on\">이번 달<\/div><div class=\"tab\">지난달<\/div><div class=\"tab\">기간 선택<\/div><\/div><span class=\"meta num\">12월 1일 ~ 12월 19일 · 오늘 오전 9:00 갱신<\/span><\/div><div class=\"mock\"><span class=\"tag s red\">목업<\/span><span><b>숫자는 모두 예시입니다.<\/b> 화면 구성과 판단 기준 확인용이며, 실제 연결 시 CRM·광고 API 값으로 바뀝니다.<\/span><\/div>\n\n      <!-- ① 전환 흐름 (큰 맥락) -->\n      <section>\n        <div class=\"sec-h\"><h2>고객 흐름 · 전환율 체크<\/h2><p>광고 노출부터 쇼룸 방문까지, 단계마다 목표와 비교<\/p><span class=\"hint\">항목을 누르면 세부 데이터<\/span>\n          <\/div>\n        <div class=\"card\">\n          <div class=\"flow-wrap\">\n          <div class=\"flow\">\n            <div class=\"box\" data-pop=\"f-impr\"><div class=\"stp\">STEP 1 · 인지<\/div><div class=\"n\">광고 노출 수<\/div><div class=\"v num\">34만<small>회<\/small><\/div><\/div>\n            <div class=\"box\" data-pop=\"f-visit\"><div class=\"stp\">STEP 2 · 관심<\/div><div class=\"n\">홈페이지 방문자<\/div><div class=\"v num\">1,147<small>명<\/small><\/div><\/div>\n            <div class=\"box\" data-pop=\"f-rt\"><div class=\"stp\">STEP 3 · 고려<\/div><div class=\"n\">리타겟팅 조회수<\/div><div class=\"v num\">3만<small>회<\/small><\/div><\/div>\n            <div class=\"box\" data-pop=\"f-lead\"><div class=\"stp\">STEP 4 · 전환<\/div><div class=\"n\">상담 신청<\/div><div class=\"v num\">17<small>건<\/small><\/div><\/div>\n            <div class=\"box end\" data-pop=\"f-show\"><div class=\"stp\">STEP 5 · 방문<\/div><div class=\"n\">쇼룸 방문<\/div><div class=\"v num\">9<small>건<\/small><\/div><\/div>\n            <div class=\"cv ok\" data-pop=\"c-1\"><div class=\"k\">노출 → 방문<\/div><div class=\"r\"><b class=\"num\">3.4명<\/b><span>노출 1,000회당<\/span><\/div><div class=\"g num\">목표 2.6명<em>달성<\/em><\/div><\/div>\n            <div class=\"cv mid\" data-pop=\"c-2\"><div class=\"k\">방문 → 리타겟팅<\/div><div class=\"r\"><b class=\"num\">26번<\/b><span>방문자 1명당<\/span><\/div><div class=\"g num\">목표 20~30번<em>적정<\/em><\/div><\/div>\n            <div class=\"cv bad\" data-pop=\"c-3\"><div class=\"k\">리타겟팅 → 신청<\/div><div class=\"r\"><b class=\"num\">5.7건<\/b><span>1만 회당<\/span><\/div><div class=\"g num\">목표 7건<em>미달<\/em><\/div><\/div>\n            <div class=\"cv ok\" data-pop=\"c-4\"><div class=\"k\">신청 → 쇼룸 방문<\/div><div class=\"r\"><b>2명 중 1명<\/b><\/div><div class=\"g\">목표 3명 중 1명<em>달성<\/em><\/div><\/div>\n          <\/div>\n          <\/div>\n          <div class=\"flow-ft\"><span class=\"tag s red\">막힌 구간<\/span><span><b>리타겟팅 → 상담 신청.<\/b> 다시 보여주는 횟수는 충분하지만 신청으로 이어지지 않습니다. 리타겟팅 광고에 방문 혜택을 넣어 바꿉니다.<\/span><\/div>\n        <\/div>\n      <\/section>\n\n      <!-- ② KPI -->\n      <section>\n        <div class=\"sec-h\"><h2>이번 달 한눈에<\/h2><p>12월 광고 예산 2,000,000원 기준 · 네이버 기존 광고 별도<\/p><\/div>\n        <div class=\"kpis\">\n          <div class=\"card kpi\" data-pop=\"k-spend\">\n            <div class=\"l\">쓴 광고비<span class=\"jd mid\">계획대로<\/span><\/div>\n            <div class=\"v num\">1,120,000<small>원<\/small><\/div>\n            <div class=\"bar\"><i style=\"width:56%\"><\/i><\/div>\n            <div class=\"s num\">2,000,000원 중 <b>56%<\/b> · 오늘까지 계획 61%<\/div>\n          <\/div>\n          <div class=\"card kpi\" data-pop=\"k-lead\">\n            <div class=\"l\">상담 신청<span class=\"jd ok\">목표 이상<\/span><\/div>\n            <div class=\"v num\">17<small>건<\/small><\/div>\n            <div class=\"s num\">신청 1건에 <b>65,900원<\/b> · 목표 10만 원 이하<\/div>\n            <div class=\"s dim\">메타 신청서 10 · 홈페이지 7<\/div>\n          <\/div>\n          <div class=\"card kpi\" data-pop=\"k-show\">\n            <div class=\"l\">쇼룸 방문<span class=\"jd ok\">목표 이상<\/span><\/div>\n            <div class=\"v num\">9<small>건<\/small><\/div>\n            <div class=\"s num\">신청한 사람 <b>2명 중 1명<\/b>이 방문<\/div>\n            <div class=\"s dim num\">방문 1건에 124,400원<\/div>\n          <\/div>\n          <div class=\"card kpi\" data-pop=\"k-deal\">\n            <div class=\"l\">계약<span class=\"jd mid\">목표 수준<\/span><\/div>\n            <div class=\"v num\">3<small>건<\/small><\/div>\n            <div class=\"s num\">방문한 사람 <b>3명 중 1명<\/b>이 계약<\/div>\n            <div class=\"s dim\">계약 1건에 373,300원<\/div>\n          <\/div>\n        <\/div>\n      <\/section>\n\n      <!-- ③ channel table -->\n      <section>\n        <div class=\"sec-h\"><h2>매체별 성적표<\/h2><p>매체마다 맡은 단계의 일을 잘하고 있는지로 판단합니다<\/p><div class=\"sync\"><i><\/i>마지막 갱신 <b class=\"num\">12월 19일 오전 9:00<\/b><span>광고 매체 매일 오전 9시 자동 · 당근·인플루언서 수동 입력<\/span><\/div><\/div>\n        <div class=\"card\">\n          <div class=\"tw\">\n          <table>\n            <thead><tr>\n              <th>매체<\/th><th>쓴 돈 / 예산<\/th><th class=\"r\">본 사람<\/th><th class=\"r\">들어온 사람<\/th><th class=\"r\">상담 신청<\/th><th class=\"r\">쇼룸 방문<\/th><th class=\"r\">이 단계 효율<\/th><th>판정<\/th><th>데이터 기준<\/th>\n            <\/tr><\/thead>\n            <tbody>\n              <tr class=\"grp\"><td colspan=\"9\"><div class=\"gt\">01 넓게 노출<span class=\"tag s blue\">인지<\/span><em>기준 · 1,000명에게 보이는 데 드는 돈 (목표 3,500원 이하)<\/em><\/div><\/td><\/tr>\n              <tr class=\"row\" data-pop=\"r-inf\">\n                <td><div class=\"ch\"><i style=\"background:#917FBC\"><\/i>인플루언서 릴스<\/div><\/td>\n                <td><div class=\"sbar num\"><div class=\"bar\"><i style=\"width:50%\"><\/i><\/div>500,000 / 1,000,000<\/div><\/td>\n                <td class=\"r num\">180,000<\/td><td class=\"r num\">210<\/td><td class=\"r num\">2<\/td><td class=\"r num\">2<\/td>\n                <td class=\"r num eff\">2,800원<small>1,000명당<\/small><\/td>\n                <td><span class=\"jd ok\">목표 이상<\/span><\/td>\n                <td><div class=\"upd old\"><b>12/16<\/b>수동 입력 · <span>3일 전<\/span><\/div><\/td>\n              <\/tr>\n              <tr class=\"row\" data-pop=\"r-dg\">\n                <td><div class=\"ch\"><i style=\"background:#B78D73\"><\/i>당근<\/div><\/td>\n                <td><div class=\"sbar num\"><div class=\"bar\"><i style=\"width:64%\"><\/i><\/div>160,000 / 250,000<\/div><\/td>\n                <td class=\"r num\">42,000<\/td><td class=\"r num\">380<\/td><td class=\"r num\">0<\/td><td class=\"r num\">1<\/td>\n                <td class=\"r num eff\">3,800원<small>1,000명당<\/small><\/td>\n                <td><span class=\"jd mid\">목표 수준<\/span><\/td>\n                <td><div class=\"upd\"><b>12/18<\/b>수동 입력 · 1일 전<\/div><\/td>\n              <\/tr>\n\n              <tr class=\"grp\"><td colspan=\"9\"><div class=\"gt\">02 홈페이지 유입<span class=\"tag s blue\">관심<\/span><em>기준 · 1명 데려오는 데 드는 돈 (목표 800원 이하)<\/em><\/div><\/td><\/tr>\n              <tr class=\"row\" data-pop=\"r-mt\">\n                <td><div class=\"ch\"><i style=\"background:#6097CA\"><\/i>META 트래픽<\/div><\/td>\n                <td><div class=\"sbar num\"><div class=\"bar\"><i style=\"width:68%\"><\/i><\/div>170,000 / 250,000<\/div><\/td>\n                <td class=\"r num\">61,000<\/td><td class=\"r num\">470<\/td><td class=\"r num\">3<\/td><td class=\"r num\">2<\/td>\n                <td class=\"r num eff\">362원<small>1명당<\/small><\/td>\n                <td><span class=\"jd ok\">목표 이상<\/span><\/td>\n                <td><div class=\"upd\"><b>12/19 09:00<\/b>자동<\/div><\/td>\n              <\/tr>\n              <tr class=\"row\" data-pop=\"r-gs\">\n                <td><div class=\"ch\"><i style=\"background:#70B187\"><\/i>구글 검색<\/div><\/td>\n                <td><div class=\"sbar num\"><div class=\"bar\"><i style=\"width:63%\"><\/i><\/div>50,000 / 80,000<\/div><\/td>\n                <td class=\"r num\">1,900<\/td><td class=\"r num\">62<\/td><td class=\"r num\">1<\/td><td class=\"r num\">1<\/td>\n                <td class=\"r num eff\">806원<small>1명당<\/small><\/td>\n                <td><span class=\"jd mid\">목표 수준<\/span><\/td>\n                <td><div class=\"upd\"><b>12/19 09:00<\/b>자동<\/div><\/td>\n              <\/tr>\n              <tr class=\"row\" data-pop=\"r-nv\">\n                <td><div class=\"ch\"><i style=\"background:#7F955E\"><\/i>네이버 검색 <span class=\"tag s\">별도 예산<\/span><\/div><\/td>\n                <td class=\"dim num\">210,000 · 기존 운영<\/td>\n                <td class=\"r num\">8,400<\/td><td class=\"r num\">95<\/td><td class=\"r num\">2<\/td><td class=\"r num\">2<\/td>\n                <td class=\"r num eff\">2,210원<small>1명당<\/small><\/td>\n                <td><span class=\"jd bad\">목표 미달<\/span><\/td>\n                <td><div class=\"upd\"><b>12/19 09:00<\/b>자동<\/div><\/td>\n              <\/tr>\n\n              <tr class=\"grp\"><td colspan=\"9\"><div class=\"gt\">03 따라가며 재노출 · 상담 신청 수집<span class=\"tag s blue\">고려 → 전환<\/span><em>기준 · 상담 신청 1건에 드는 돈 (목표 30,000원 이하)<\/em><\/div><\/td><\/tr>\n              <tr class=\"row\" data-pop=\"r-ml\">\n                <td><div class=\"ch\"><i style=\"background:#1890FF\"><\/i>META 리드<\/div><\/td>\n                <td><div class=\"sbar num\"><div class=\"bar\"><i style=\"width:64%\"><\/i><\/div>160,000 / 250,000<\/div><\/td>\n                <td class=\"r num\">25,000<\/td><td class=\"r dim\">신청서<\/td><td class=\"r num\">10<\/td><td class=\"r num\">3<\/td>\n                <td class=\"r num eff\">16,000원<small>신청 1건<\/small><\/td>\n                <td><span class=\"jd ok\">목표 이상<\/span><\/td>\n                <td><div class=\"upd\"><b>12/19 09:00<\/b>자동<\/div><\/td>\n              <\/tr>\n              <tr class=\"row\" data-pop=\"r-gr\">\n                <td><div class=\"ch\"><i style=\"background:#66B1BC\"><\/i>구글 리타겟 · 유튜브<\/div><\/td>\n                <td><div class=\"sbar num\"><div class=\"bar\"><i style=\"width:67%\"><\/i><\/div>80,000 / 120,000<\/div><\/td>\n                <td class=\"r num\">30,000<\/td><td class=\"r num\">25<\/td><td class=\"r num\">1<\/td><td class=\"r num\">0<\/td>\n                <td class=\"r num eff\">80,000원<small>신청 1건<\/small><\/td>\n                <td><span class=\"jd bad\">목표 미달<\/span><\/td>\n                <td><div class=\"upd\"><b>12/19 09:00<\/b>자동<\/div><\/td>\n              <\/tr>\n\n              <tr class=\"tot\">\n                <td>200만 원 예산 합계<\/td><td class=\"num\">1,120,000 / 2,000,000<\/td>\n                <td class=\"r num\">339,900<\/td><td class=\"r num\">1,147<\/td><td class=\"r num\">17<\/td><td class=\"r num\">9<\/td>\n                <td class=\"r num\">65,900원<small class=\"dim\" style=\"display:block;font-size:11px;font-weight:400;line-height:14px\">신청 1건<\/small><\/td><td><\/td>\n              <td><\/td><\/tr>\n            <\/tbody>\n          <\/table>\n          <\/div>\n          <div class=\"tbl-ft\">데이터 기준 · 자동 = 그날 오전 9시 수집(전날까지 실적), 수동 = 담당자 입력일 · 3일 넘으면 주황 · 판정 기준 · 목표 이상: 단계 목표보다 싸게 일함 / 목표 수준: 목표 ±10% / 목표 미달: 목표보다 비쌈 · 행을 누르면 주간 추이와 해당 매체로 들어온 고객 목록이 펼쳐집니다<\/div>\n        <\/div>\n      <\/section>\n\n      <!-- ⑥ 일별 추이 -->\n      <section>\n        <div class=\"card tc\">\n          <div class=\"tc-h\">\n            <div><div class=\"t\">UND를 직접 찾아오는 사람이 늘고 있나<\/div><div class=\"d\">최근 30일 · 하루 단위 · 숫자는 최근 7일 하루 평균<\/div><\/div>\n            <div class=\"leg\" id=\"adv-leg\"><\/div>\n          <\/div>\n          <div class=\"chartbox\" id=\"adv-chartbox\"><svg id=\"adv-trend\"><\/svg><div class=\"hov\" id=\"adv-hov\"><\/div><\/div>\n        <\/div>\n      <\/section><\/div>";
+  var DAYS=['일','월','화','수','목','금','토'];
+  function md(d){return (d.getMonth()+1)+'/'+d.getDate()}
+  function mean(a,f,t){var s=0;for(var i=f;i<t;i++)s+=a[i];return s/(t-f)}
+  function curve(p){
+    var d='M'+p[0][0]+','+p[0][1];
+    for(var i=0;i<p.length-1;i++){var p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2,t=.18;
+      d+=' C'+(p1[0]+(p2[0]-p0[0])*t).toFixed(1)+','+(p1[1]+(p2[1]-p0[1])*t).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])*t).toFixed(1)+','+(p2[1]-(p3[1]-p1[1])*t).toFixed(1)+' '+p2[0]+','+p2[1];}
+    return d;
+  }
+  function legend(){
+    var D=window.UND_DAILY, el=document.getElementById('adv-leg'); if(!el)return;
+    el.innerHTML=D.series.map(function(s){
+      var n=s.data.length,l=mean(s.data,n-7,n),p=mean(s.data,n-14,n-7),c=(l/p-1)*100;
+      var cls=c>=10?'up':c<=-10?'dn':'fl', word=c>=10?'오르는 중':c<=-10?'내려가는 중':'비슷함';
+      return '<div class="lgi"><div class="nm"><i style="background:'+s.color+'"></i>'+s.name+'</div><div class="vv"><b class="num">'+Math.round(l)+'</b><small>명 / 일</small></div><div class="cg '+cls+' num">'+(c>=0?'▲ ':'▼ ')+Math.abs(c).toFixed(0)+'% · '+word+'</div></div>';
+    }).join('');
+  }
+  function chart(){
+    var D=window.UND_DAILY, svg=document.getElementById('adv-trend'), box=document.getElementById('adv-chartbox'), hov=document.getElementById('adv-hov');
+    if(!svg||!box||!box.clientWidth)return;
+    var W=box.clientWidth,H=280,pl=36,pr=16,pt=16,pb=28,n=D.dates.length;
+    var mx=0;D.series.forEach(function(s){mx=Math.max(mx,Math.max.apply(null,s.data))});
+    var step=mx>100?50:mx>40?20:10, max=Math.ceil(mx*1.1/step)*step;
+    var x=function(i){return pl+(W-pl-pr)*i/(n-1)}, y=function(v){return pt+(H-pt-pb)*(1-v/max)};
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var g='<defs>'+D.series.map(function(s){return '<linearGradient id="advgr-'+s.key+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+s.color+'" stop-opacity=".16"/><stop offset="1" stop-color="'+s.color+'" stop-opacity="0"/></linearGradient>'}).join('')+'</defs>';
+    for(var v=0;v<=max;v+=step){g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--b2)"'+(v?' stroke-dasharray="2 4"':'')+'/><text class="ax" x="'+(pl-10)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>'}
+    for(var i=0;i<n-3;i+=7){g+='<text class="ax" x="'+x(i)+'" y="'+(H-8)+'" text-anchor="'+(i?'middle':'start')+'">'+md(D.dates[i])+'</text>'}
+    g+='<text class="ax" x="'+x(n-1)+'" y="'+(H-8)+'" text-anchor="end">'+md(D.dates[n-1])+'</text>';
+    D.events.forEach(function(e){var i=-1;D.dates.forEach(function(d,k){if(d.toDateString()===e.date.toDateString())i=k});if(i<0)return;var xx=x(i);
+      g+='<line x1="'+xx+'" x2="'+xx+'" y1="'+(pt+18)+'" y2="'+(H-pb)+'" stroke="var(--b3)" stroke-dasharray="3 3"/>'
+       +'<rect x="'+(xx-46)+'" y="'+(pt-4)+'" width="92" height="20" rx="4" fill="var(--bg3)"/><text x="'+xx+'" y="'+(pt+10)+'" text-anchor="middle" font-size="11" font-weight="600" fill="var(--t2)" style="font-family:var(--f)">'+e.label+'</text>'});
+    D.series.forEach(function(s){
+      var p=s.data.map(function(v,i){return [+x(i).toFixed(1),+y(v).toFixed(1)]}), d=curve(p);
+      if(s.area)g+='<path d="'+d+' L'+x(n-1)+','+(H-pb)+' L'+x(0)+','+(H-pb)+' Z" fill="url(#advgr-'+s.key+')"/>';
+      g+='<path d="'+d+'" fill="none" stroke="'+s.color+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+      var l=p[n-1];g+='<circle cx="'+l[0]+'" cy="'+l[1]+'" r="4.5" fill="var(--base)" stroke="'+s.color+'" stroke-width="2.5"/>';
+    });
+    g+='<g class="hx" style="display:none"><line class="hl" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--b3)"/>'+D.series.map(function(s){return '<circle class="hd" r="5" fill="'+s.color+'" stroke="var(--base)" stroke-width="2"/>'}).join('')+'</g>';
+    g+='<rect class="hit" x="'+pl+'" y="0" width="'+(W-pl-pr)+'" height="'+H+'" fill="transparent"/>';
+    svg.innerHTML=g;
+    var hit=svg.querySelector('.hit'),hx=svg.querySelector('.hx'),hl=svg.querySelector('.hl'),hd=svg.querySelectorAll('.hd');
+    hit.addEventListener('mousemove',function(ev){
+      var r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((ev.clientX-r.left-pl)/(W-pl-pr)*(n-1)))),xx=x(i);
+      hx.style.display='';hl.setAttribute('x1',xx);hl.setAttribute('x2',xx);
+      D.series.forEach(function(s,k){hd[k].setAttribute('cx',xx);hd[k].setAttribute('cy',y(s.data[i]))});
+      hov.innerHTML='<div class="dt">'+md(D.dates[i])+' ('+DAYS[D.dates[i].getDay()]+')</div>'+D.series.map(function(s){return '<div class="rw"><span><i style="background:'+s.color+'"></i>'+s.name+'</span><b class="num">'+s.data[i]+s.unit+'</b></div>'}).join('');
+      var left=xx+16; if(left+hov.offsetWidth>W)left=xx-16-hov.offsetWidth;
+      hov.style.transform='translate('+left+'px,'+Math.max(0,y(D.series[0].data[i])-30)+'px)';hov.style.opacity=1;
+    });
+    hit.addEventListener('mouseleave',function(){hx.style.display='none';hov.style.opacity=0});
+  }
+
+  /* 미니 팝업 */
+  var pop=null, cur=null;
+  function fmt(v,dec){return dec?v.toFixed(dec):Math.round(v).toLocaleString()}
+  function popHtml(d){
+    var mx=Math.max.apply(null,d.rows.map(function(r){return r[1]}))||1;
+    var h='<div class="pp-h"><div><div class="pp-t">'+d.t+'</div><div class="pp-v num">'+d.v+'</div></div><button type="button" class="pp-x" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>';
+    if(d.calc)h+='<div class="pp-calc"><span>계산</span>'+d.calc+'<em>'+d.goal+'</em></div>';
+    h+='<div class="pp-sub">'+d.sub+'</div><div class="pp-rows">'+d.rows.map(function(r){
+      return '<div class="pp-r"><span class="l">'+r[0]+'</span><span class="b"><i style="width:'+Math.max(2,r[1]/mx*100)+'%"></i></span><span class="v num">'+fmt(r[1],d.dec)+'<small>'+d.unit+'</small></span></div>'}).join('')+'</div>';
+    if(d.wk)h+='<div class="pp-sub">주차별</div><table class="pp-wk"><tr><th>기간</th><th class="r">'+(d.sub.replace(/.*별 /,''))+'</th><th class="r">방문</th></tr>'+d.wk.map(function(w){return '<tr><td>'+w[0]+'</td><td class="r num">'+(typeof w[1]==='number'?w[1].toLocaleString():w[1])+'</td><td class="r num">'+w[2]+'</td></tr>'}).join('')+'</table>';
+    if(d.note)h+='<div class="pp-note">'+d.note+'</div>';
+    if(d.src)h+='<div class="pp-src"><i></i>'+d.src+'</div>';
+    return h;
+  }
+  function place(el){
+    var r=el.getBoundingClientRect(), pw=pop.offsetWidth, ph=pop.offsetHeight, m=8;
+    var left=r.left+r.width/2-pw/2; left=Math.max(12,Math.min(left,innerWidth-pw-12));
+    var top=r.bottom+m; if(top+ph>innerHeight-12) top=Math.max(12,r.top-ph-m);
+    pop.style.left=left+'px'; pop.style.top=top+'px';
+  }
+  function open(el){
+    var d=(window.UND_POP||{})[el.getAttribute('data-pop')]; if(!d)return;
+    if(cur===el){close();return}
+    if(cur)cur.classList.remove('pop-on');
+    cur=el; el.classList.add('pop-on');
+    pop.innerHTML=popHtml(d); pop.classList.add('on'); place(el);
+    pop.querySelector('.pp-x').onclick=close;
+  }
+  function close(){if(!pop)return;pop.classList.remove('on'); if(cur)cur.classList.remove('pop-on'); cur=null}
+  var wired=false;
+  function wire(){
+    if(wired)return; wired=true;
+    var host=document.createElement('div'); host.className='adv adv-host';
+    host.innerHTML='<div class="pop" id="adv-pop" role="dialog"></div>'; document.body.appendChild(host);
+    pop=host.firstChild;
+    document.addEventListener('click',function(e){
+      var el=e.target.closest&&e.target.closest('[data-pop]');
+      if(el&&el.closest('.adv')){open(el);return}
+      if(!e.target.closest||!e.target.closest('#adv-pop'))close();
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+    window.addEventListener('scroll',function(){if(cur){if(document.body.contains(cur))place(cur);else close();}},true);
+    var t; window.addEventListener('resize',function(){if(cur)place(cur);clearTimeout(t);t=setTimeout(chart,120)});
+  }
+  function mount(view){
+    wire(); close();
+    view.innerHTML=HTML; legend();
+    requestAnimationFrame(chart);
+  }
+  return {mount:mount, close:close, render:chart};
+})();
+</script>
+
 <script type="application/json" id="und-content">{"address":"경기 남양주시 수동면 남가로 1477","sms":[{"code":"A1","stage":"A","name":"접수 확인 — 업무시간","when":"리드 유입 즉시(평일 09–18시 유입)","kind":"정보성","channel":"문자(회신 받음)","cond":"개인정보 동의 고객 전원","body":"[UND 남양주 쇼룸] {고객명}님, 쇼룸 방문 예약 신청이 접수되었습니다.\n곧 전화드려 방문 날짜와 시간을 함께 정하겠습니다. 전화드릴 번호는 {대표번호}입니다.\n쇼룸은 평일 오전 9시부터 오후 5시까지 열고, 주말에는 쉽니다.\n통화가 어려우시면 편한 평일 날짜와 시간을 이 번호로 남겨 주세요."},{"code":"A2","stage":"A","name":"접수 확인 — 업무시간 외·주말","when":"평일 18시 이후·주말·공휴일 유입 즉시(20시~다음 날 8시 유입은 8시 30분 예약 발송)","kind":"정보성","channel":"문자(회신 받음)","cond":"개인정보 동의 고객 전원","body":"[UND 남양주 쇼룸] {고객명}님, 쇼룸 방문 예약 신청이 접수되었습니다.\n지금은 상담 시간이 아니어서 평일 오전에 먼저 전화드리겠습니다. 전화드릴 번호는 {대표번호}입니다.\n쇼룸은 평일 오전 9시부터 오후 5시까지 엽니다.\n편한 평일 날짜와 시간을 먼저 남겨 주시면 그 시간에 맞춰 연락드리겠습니다."},{"code":"B1","stage":"B","name":"부재 1회차","when":"연속 부재 1번째 콜 직후","kind":"정보성","channel":"문자(회신 받음)","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 쇼룸 방문 예약 신청 건으로 방금 전화드렸는데 연결이 되지 않았습니다. 전화드린 번호는 {대표번호}입니다.\n편하신 시간을 남겨 주시면 그때 다시 전화드리겠습니다.\n통화가 어려우시면 원하시는 평일 날짜와 시간만 보내 주셔도 예약을 잡아 드립니다."},{"code":"B2","stage":"B","name":"부재 2회차","when":"연속 부재 2번째 콜(다음 영업일, 다른 시간대) 직후","kind":"정보성","channel":"문자(회신 받음)","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 쇼룸 방문 예약 건으로 다시 전화드렸는데 연결되지 않았습니다.\n방문하실 날짜와 시간을 알려 주시면 앉아 보실 소파를 미리 골라 두겠습니다.\n- 운영: 평일 오전 9시~오후 5시(주말 휴무)\n- 위치: 경기 남양주시 수동면 남가로 1477(소파 공장 옆 쇼룸)\n- 소요: 처음 오시면 1시간 정도\n원하시는 날짜와 시간을 이 번호로 보내 주세요."},{"code":"B3","stage":"B","name":"부재 3회차 — 마지막","when":"연속 부재 3번째 콜(2영업일 뒤) 직후","kind":"정보성","channel":"문자(회신 받음)","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 쇼룸 방문 예약 건으로 여러 번 연락드렸지만 연결되지 않아 이 문자를 끝으로 전화는 더 드리지 않겠습니다.\n쇼룸은 예약 없이 오셔도 됩니다. 다만 평일에는 오신 순서대로 응대해 잠시 기다리실 수 있습니다.\n방문 날짜를 정하고 싶으실 때 이 번호로 문자 주시면 바로 잡아 드리겠습니다."},{"code":"C1","stage":"C","name":"예약 확정","when":"예약 통화를 마친 뒤 바로","kind":"정보성","channel":"문자(회신 받음)","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 방문 예약이 확정되었습니다.\n- 일시: {예약일} {예약시간}\n- 장소: 경기 남양주시 수동면 남가로 1477(소파 공장 옆 쇼룸)\n- 담당: {담당자}\n- 소요: 1시간 정도\n- 변경·문의: {대표번호}\n오시기 전에 챙기시면 좋은 것\n1. 거실 사진 2~3장과 소파가 놓일 벽의 길이\n2. 현관·엘리베이터 치수(문 폭과 높이, 엘리베이터 안쪽 대각선)\n3. 평소 앉는 자세와 하루에 소파에서 보내는 시간 한 줄 메모\n거실 사진을 이 번호로 먼저 보내 주시면 맞는 소파를 골라 두겠습니다."},{"code":"C2","stage":"C","name":"방문 전 리마인드","when":"방문 전 영업일 16시(월요일 예약은 금요일) — 이때 C3도 방문일 8시 30분 예약 발송으로 걸어 둠. 예약한 날이 바로 전 영업일이면 C2 생략","kind":"정보성","channel":"문자(회신 받음)","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, {예약일} {예약시간} 방문 예약을 다시 안내드립니다.\n- 주소: 경기 남양주시 수동면 남가로 1477\n편한 옷차림으로 오시면 기대거나 누워 보며 편하게 앉아 보실 수 있습니다.\n일정이 바뀌었다면 이 번호로 알려 주세요. 다른 날로 바로 옮겨 드리겠습니다."},{"code":"C3","stage":"C","name":"당일 오시는 길","when":"방문 당일 오전 8시 30분 — 전 영업일에 예약 발송으로 걸어 둠","kind":"정보성","channel":"문자 · 알림톡 가능","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 오늘 {예약시간}에 뵙겠습니다.\n- 주소: 경기 남양주시 수동면 남가로 1477\n- 지도: {지도링크}\n- 담당: {담당자} / 연락처: {대표번호}\n가구단지 거리 안이 아니라 수동면 소파 공장 한편에 있는 쇼룸입니다. 늦어지시면 위 번호로 알려 주세요."},{"code":"C4","stage":"C","name":"예약 변경 확정","when":"날짜·시간을 옮긴 통화 직후(재예약 포함)","kind":"정보성","channel":"문자 · 알림톡 가능","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 방문 예약을 아래 일정으로 옮겼습니다.\n- 일시: {예약일} {예약시간}\n장소와 준비하실 것은 처음 안내드린 문자와 같습니다. 그날 뵙겠습니다."},{"code":"C5","stage":"C","name":"예약 취소 확인","when":"취소 요청을 받은 직후","kind":"정보성","channel":"문자(회신 받음)","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 요청하신 대로 {예약일} 방문 예약을 취소했습니다.\n다시 오시고 싶으실 때 이 번호로 날짜만 보내 주시면 바로 잡아 드리겠습니다."},{"code":"C6","stage":"C","name":"노쇼","when":"예약 시간 +15분 확인 콜이 연결되지 않으면 +30분에(노쇼 당일)","kind":"정보성","channel":"문자(회신 받음)","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 오늘 {예약시간} 예약으로 기다리다 연락드렸습니다.\n일정이 생기셨다면 괜찮습니다. 편한 평일 날짜를 이 번호로 보내 주시면 다시 잡아 드리겠습니다."},{"code":"D1","stage":"D","name":"주문 내용 · 입금 안내","when":"주문서를 쓴 날(방문 당일 또는 나중에 계약한 날) · 입금 대기","kind":"정보성","channel":"문자 · 알림톡 가능","cond":"쇼룸에서 바로 결제했다면 D1 대신 E1","body":"[UND 남양주 쇼룸] {고객명}님, 주문해 주셔서 감사합니다.\n작성하신 주문 내용을 보내 드립니다.\n- 모델: {모델}\n- 가죽·색: {가죽색}\n- 금액: {결제금액}\n- 입금 계좌: {입금계좌}\n- 담당: {담당자}\n입금이 확인되면 담당자가 먼저 전화드려 배송 날짜를 함께 정하고, 그 날짜에 맞춰 제작을 시작합니다.\n상담 때 정한 내용과 다른 곳이 있으면 바로 알려 주세요."},{"code":"D2","stage":"D","name":"방문 감사 — 검토 중","when":"방문 당일, 상담을 마친 뒤(17시 30분 전)","kind":"정보성","channel":"문자(회신 받음)","cond":"구매 권유·혜택·가격 링크를 넣지 않습니다","body":"[UND 남양주 쇼룸] {고객명}님, 오늘 쇼룸에 와 주셔서 감사합니다.\n오늘 앉아 보신 소파를 적어 드립니다.\n- {모델} / {가죽색}\n결정은 집에 돌아가 거실을 다시 보신 뒤에 하셔도 늦지 않습니다. 크기나 가죽 정보처럼 다시 확인하고 싶은 것이 생기면 이 번호로 편하게 물어봐 주세요."},{"code":"D3","stage":"D","name":"팔로업 D+2 — 콜 부재 시","when":"방문 뒤 2영업일 팔로업 콜이 연결되지 않을 때(연락 허락 고객)","kind":"정보성","channel":"문자(회신 받음)","cond":"구매 권유·혜택 문구를 넣지 않습니다(넣으면 광고성)","body":"[UND 남양주 쇼룸] {고객명}님, {방문일}에 쇼룸에서 뵈었던 {담당자}입니다.\n집에서 거실을 다시 보시니 어떠셨는지 여쭤보려 연락드렸습니다.\n벽 길이나 현관 치수, 가죽 색처럼 다시 확인하고 싶은 것이 있으면 이 번호로 남겨 주세요. 확인해서 답해 드리겠습니다."},{"code":"D4","stage":"D","name":"추천 글 — D+7","when":"방문 뒤 7일(검토 중 · 연락 허락 고객)","kind":"광고성","channel":"문자(알림톡 불가)","cond":"광고 수신 동의 고객만 · 21시~8시 발송 금지 · 080 수신거부 필수 · 발행된 글만","body":"(광고) UND 남양주 쇼룸\n{고객명}님, 소파를 고르실 때 참고가 될 글을 보내 드립니다.\n{추천글}\n다시 앉아 보고 싶으시면 평일 오전 9시부터 오후 5시 사이에 들러 주세요. 문의 {대표번호}\n무료수신거부 {수신거부번호}"},{"code":"E1","stage":"E","name":"결제 완료","when":"입금·결제 확인 후 1시간 안","kind":"정보성","channel":"문자 · 알림톡 가능","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 결제가 확인되었습니다. 감사합니다.\n- 모델: {모델}\n- 가죽·색: {가죽색}\n- 결제 금액: {결제금액}\n- 담당: {담당자}\n영업일 하루 안에 담당자가 전화드려 배송 날짜를 함께 정하겠습니다. 날짜가 정해지면 그 날짜에 맞춰 원피를 고르고 재단을 시작합니다.\n받으시기까지 평균 15~20일(자사몰 기준)이 걸리며, 주문이 몰리는 때에는 며칠 더 걸릴 수 있습니다.\n취소·반품 조건: {취소규정}"},{"code":"E2","stage":"E","name":"배송 일정 확정","when":"배송일 조율 해피콜 직후","kind":"정보성","channel":"문자 · 알림톡 가능","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 통화로 정한 배송 일정을 보내 드립니다.\n- 배송·설치: {배송일} {배송시간대}\n- 주소: {배송주소}\n배송 전에 확인해 주세요\n1. 아파트라면 관리사무소에 엘리베이터 사용 예약\n2. 소파가 지나갈 길과 놓일 자리 비워 두기\n3. 받으시는 날 댁에 계실 분과 연락받으실 번호\n현관이나 엘리베이터로 들어가기 어려우면 사다리차를 쓰게 되며, 이 비용은 따로입니다.\n받으신 날 포장을 벗긴 뒤 소파를 한 바퀴 둘러보시고, 마음에 걸리는 점은 사진과 함께 바로 알려 주세요. 배송 후 7일이 지나면 반품과 교환이 어렵습니다."},{"code":"E3","stage":"E","name":"제작 시작(선택)","when":"공장에서 재단 시작을 알려 줄 때만","kind":"정보성","channel":"문자 · 알림톡 가능","cond":"공장 확인 없이 보내지 않습니다","body":"[UND 남양주 쇼룸] {고객명}님, 주문하신 {모델}의 원피를 골라 재단을 시작했습니다.\n봉제와 조립, 출고 전 검사를 거쳐 정해 둔 {배송일}에 맞춰 보내 드리겠습니다."},{"code":"E4","stage":"E","name":"배송 전날","when":"배송 전 영업일 오후","kind":"정보성","channel":"문자 · 알림톡 가능","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, {배송일} {배송시간대}에 소파를 배송·설치합니다.\n소파가 지나갈 길과 놓일 자리를 한 번 더 비워 두세요. 일정에 변동이 생기면 미리 알려 주세요. 문의 {대표번호}"},{"code":"E5","stage":"E","name":"설치 다음 날 — 첫 석 달 안내","when":"설치 다음 영업일(해피콜과 함께)","kind":"정보성","channel":"문자 · 알림톡 가능","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 새 소파와 보낸 첫날은 어떠셨는지요.\n첫 석 달 동안 알아 두시면 좋은 것을 적어 드립니다.\n- 냄새: 가죽 냄새는 환기로 옅어집니다. 첫 주에는 창을 자주 열어 주세요.\n- 먼지: 부드러운 마른 천으로 결을 따라 가볍게 쓸어 주세요.\n- 쏟았을 때: 문지르지 말고 마른 천을 대어 천에 스며들게 해 주세요. 물티슈·세제·알코올 소독제는 쓰지 않으시는 편이 좋습니다.\n- 자리: 한 달쯤 지내 보면 햇빛과 난방 바람이 닿는 자리가 보입니다. 그때 자리를 한 번 더 봐 주세요.\n마음에 걸리는 점이 있으면 사진과 함께 바로 알려 주세요. 배송 후 7일이 지나면 반품과 교환이 어렵습니다. 문의 {대표번호}"},{"code":"E6","stage":"E","name":"한 달 안부","when":"설치 30일 뒤","kind":"정보성","channel":"문자 · 알림톡 가능","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 소파를 들이신 지 한 달이 되었습니다.\n설치한 날 정한 자리는 대개 그날의 거실을 보고 정한 자리입니다. 해가 기우는 늦은 오후나 난방을 켜는 저녁의 거실도 한 번 보시고, 햇빛과 난방 바람이 오래 닿는다면 자리를 조금 옮겨 보세요.\n쓰시면서 궁금한 점은 언제든 물어봐 주세요. 문의 {대표번호}"},{"code":"E7","stage":"E","name":"석 달 안부","when":"설치 90일 뒤","kind":"정보성","channel":"문자 · 알림톡 가능","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 소파를 들이신 지 석 달이 되었습니다.\n이맘때면 자주 앉는 자리에 주름과 윤이 생기기 시작합니다. 가죽이 그 집의 손길에 길드는 모습입니다.\n관리는 지금처럼 마른 천으로 가볍게 쓸어 주시면 충분합니다. 가죽 전용 제품을 쓰고 싶으시면 쓰시는 라인의 마감에 맞는지 먼저 물어봐 주세요."},{"code":"F1","stage":"F","name":"1:1 상담 전환 — 방문이 어려울 때","when":"거리·주말 문제로 방문이 어렵다는 통화 직후","kind":"정보성","channel":"문자(회신 받음)","cond":"고객이 요청한 상담에 대한 안내","body":"[UND 남양주 쇼룸] {고객명}님, 통화 감사합니다.\n방문이 어려우시면 아래 세 가지를 이 번호로 보내 주세요. 맞는 크기와 라인을 함께 좁혀 답해 드리겠습니다.\n1. 창과 문, 난방기 위치가 보이는 거실 사진 2~3장\n2. 소파가 놓일 벽의 길이\n3. 주로 앉는 인원과 평소 자세\n모델별 크기와 가격은 자사몰({자사몰})에도 나와 있습니다."},{"code":"F2","stage":"F","name":"예약 보류 — 날짜 미정","when":"관심은 있으나 날짜를 못 정한 통화 직후","kind":"정보성","channel":"문자(회신 받음)","cond":"—","body":"[UND 남양주 쇼룸] {고객명}님, 통화 감사합니다. 말씀하신 대로 일정이 정해질 즈음 다시 연락드리겠습니다.\n- 운영: 평일 오전 9시~오후 5시(주말 휴무)\n- 위치: 경기 남양주시 수동면 남가로 1477(소파 공장 옆 쇼룸)\n날짜가 먼저 정해지면 이 번호로 보내 주세요. 그 시간으로 잡아 드리겠습니다."},{"code":"F3","stage":"F","name":"수신거부 처리 결과","when":"광고성 문자 수신거부 요청을 처리한 즉시(늦어도 14일 안)","kind":"정보성","channel":"문자 · 알림톡 가능","cond":"법정 통지 — 요청일·처리 결과를 넣습니다","body":"[UND 남양주 쇼룸] {요청일}에 요청하신 광고성 정보(문자) 수신거부를 {처리일}에 처리했습니다.\n앞으로 광고성 문자는 보내지 않고, 예약과 주문에 관한 안내만 필요할 때 드리겠습니다."},{"code":"G1","stage":"G","name":"월 1회 소식 — 장기 관리","when":"매월 첫 영업일 — 장기 관리·부재 종료 고객 중 광고 수신 동의 고객","kind":"광고성","channel":"문자(알림톡 불가)","cond":"광고 수신 동의 고객만 · 21시~8시 발송 금지 · 080 수신거부 필수 · 발행된 글만","body":"(광고) UND 남양주 쇼룸\n{고객명}님, 이번 달 UND 공식 블로그에 올린 글을 보내 드립니다.\n{추천글}\n소파를 다시 보고 싶으실 때 평일 오전 9시부터 오후 5시 사이에 남양주 쇼룸에 들러 주세요. 문의 {대표번호}\n무료수신거부 {수신거부번호}"},{"code":"G2","stage":"G","name":"광고 수신 동의 확인 — 2년마다","when":"광고 동의일(접수일)로부터 2년이 되기 전 — 30일 전부터 「오늘」 화면에 대상 수가 뜹니다","kind":"정보성","channel":"문자 · 알림톡 가능","cond":"법정 안내 — 광고 문구를 넣지 않습니다","body":"[UND 남양주 쇼룸] {고객명}님은 {동의일}에 UND의 광고성 정보(문자) 수신에 동의하셨습니다.\n계속 받으시려면 따로 하실 일은 없습니다. 그만 받으시려면 아래 번호로 전화해 주세요.\n무료수신거부 {수신거부번호}"}],"stages":{"A":"접수","B":"부재","C":"예약","D":"방문 후","E":"결제·배송","F":"상황별","G":"장기·동의"},"variables":["고객명","대표번호","예약일","예약시간","담당자","지도링크","자사몰","모델","가죽색","결제금액","입금계좌","취소규정","배송일","배송시간대","배송주소","방문일","추천글","동의일","요청일","처리일","수신거부번호"],"callResults":[{"v":"예약확정","kind":"conn","st":"08 예약 확정","next":"날짜·시간 고르기 → C1"},{"v":"예약보류","kind":"conn","st":"06 예약 보류","next":"F2 → 다시 연락할 날"},{"v":"콜백요청","kind":"conn","st":"05 콜백 예정","next":"다시 연락할 일시"},{"v":"1:1상담","kind":"conn","st":"07 1:1 상담","next":"F1 사진 요청"},{"v":"관심없음","kind":"conn","st":"90 이탈","next":"끝 — 사유 메모"},{"v":"부재","kind":"na","st":"02–04 부재","next":"회차대로 B1 · B2 · B3"},{"v":"통화중·거절","kind":"na","st":"02–04 부재","next":"회차대로 B1 · B2 · B3"},{"v":"결번·오류","kind":"void","st":"99 무효","next":"끝 — 리드 품질로 보고"},{"v":"오신청","kind":"void","st":"99 무효","next":"사과 → 고객 삭제"}],"lists":{"src":["Meta 리드폼","네이버 블로그","자사몰 문의","전화 문의","워크인","코스트코 문의","지인 소개","기타"],"party":["1명","2명","3명","4명 이상"],"close":["이탈","무효","장기관리"],"dslot":["오전","오후","시간 협의"]},"script":[{"step":"인사·확인","sec":"10초","kind":"","say":"안녕하세요, 남양주 유엔디 소파 쇼룸 {상담원}입니다. {고객명}님이시죠? 인스타그램에서 쇼룸 방문 예약 신청해 주셔서 날짜 잡아 드리려고 연락드렸어요. 1분이면 돼요.","tip":"「통화 괜찮으세요?」는 묻지 않고 바로 다음 단계로. 바쁘다 → 「몇 시쯤 다시 전화드리면 될까요?」 → 콜백요청"},{"step":"날짜 두 개","sec":"20초","kind":"slots","say":"쇼룸이 평일에만 열어서요. {제안1}이나 {제안2} 중에 언제가 편하세요?","tip":"캘린더의 빈 시간 두 개(서로 다른 날 · 오전 하나 오후 하나)를 도우미가 골라 둡니다. 「아무 때나요」 → 「그럼 가장 빠른 {제안1}에 잡아 드릴게요.」"},{"step":"인원·복창","sec":"15초","kind":"party","say":"몇 분이 같이 오세요? … 그럼 {고른날} {인원말} 오시는 걸로 잡아 둘게요.","tip":"혼자 오신다면: 「소파를 같이 쓰실 분과 오시면 나란히 앉아 보고 한 번에 정하시기 좋아요.」"},{"step":"문자 안내·끝","sec":"15초","kind":"","say":"주소랑 오시는 길은 문자로 바로 보내 드릴게요. 거실 사진이랑 소파 놓일 벽 길이도 보내 주시면 앉아 보실 소파를 미리 골라 둘게요. 그날 뵙겠습니다.","tip":"끊고 바로 결과 「예약확정」 → 예약이 캘린더에 들어가고 C1 문자가 열립니다."}],"rules4":[["들어온 날 안에","첫 콜은 리드가 들어온 날 안에. 빨리 걸수록 잘 받습니다. 밤·주말 리드는 다음 영업일 오전에."],["시간은 두 개","「언제가 편하세요?」 대신 두 시간을 내고 고르게 합니다."],["질문엔 한 줄","답하고 같은 두 시간으로 돌아옵니다. 소파·가죽 설명은 쇼룸에서."],["끊고 바로 C1","날짜·시간·인원을 복창하고, 끊자마자 예약 확정 문자를 보냅니다."]],"dateRules":[["두 개는 다르게","서로 다른 날 · 오전 하나 오후 하나 · 가까운 날부터(날이 멀수록 일정이 바뀌기 쉽습니다)"],["열린 시간","캘린더에서 「닫힘」이 아닌 빈 칸 — 09:30 · 11:30 · 13:30 · 15:30(상담 2명 기준 안) · 16:00은 재방문"],["당일 예약","지금부터 2시간 뒤 시간부터"],["먼 고객","1시간 넘게 걸리면 11:30 이후 — 도우미의 「먼 고객」을 켜면 그렇게 고릅니다"],["고객이 먼저 말하면","비어 있으면 바로 확정 · 차 있으면 앞뒤 시간 하나"],["3주보다 먼 날","예약 대신 「예약보류」 → 다시 연락할 날에 그 주"]],"qa":[{"q":"가격이 얼마예요?","a":"모델과 가죽에 따라 300만 원대부터 500만 원대까지예요. 차이가 어디서 나는지는 쇼룸에서 직접 보여 드릴게요.","memo":"정확한 금액을 지어내지 않습니다 · 자사몰 링크는 고객이 원할 때만","tags":"가격 얼마 비용 금액 견적"},{"q":"할인이나 이벤트 있어요?","a":"할인이나 이벤트는 따로 하지 않아요.","memo":"사은품·「오늘만」 약속 금지","tags":"할인 이벤트 사은품 행사 세일"},{"q":"주말에 가도 돼요?","a":"쇼룸은 평일 오전 9시부터 오후 5시까지만 열어요. 평일 아침 9시 반이나 오후 3시 반은 어떠세요?","memo":"그래도 평일이 안 되면 1:1 사진 상담(F1)","tags":"주말 토요일 일요일 공휴일 운영 시간 영업"},{"q":"어디에 있어요?","a":"남양주 수동면, 소파 공장 바로 옆이에요. 가구단지 거리 안이 아니라서 주소를 문자로 보내 드릴게요.","memo":"주소는 C1·C3 문자로 갑니다","tags":"위치 주소 어디 가구단지 주차 오시는 길"},{"q":"거리가 멀어요.","a":"오시기 전에 거실 사진으로 후보를 좁혀 두면 한 번 오셔서 정하실 수 있게 준비해 둘게요.","memo":"9시 반은 피하고 11시 반 이후로 · 그래도 어려우면 1:1 사진 상담(F1)","tags":"멀어요 거리 지방 원거리"},{"q":"예약 안 하고 그냥 가도 돼요?","a":"네, 오셔도 돼요. 평일엔 오신 순서대로라 기다리실 수 있어요. 날짜를 정해 주시면 맞는 소파를 미리 골라 둘게요.","memo":"「먼저 봐 드려요」 「안 기다리세요」는 말하지 않습니다(대표 확인 전)","tags":"예약 없이 그냥 방문 순번 대기"},{"q":"진짜 가죽 맞아요?","a":"축종·원산지·가공한 나라·등급, 어느 면에 어떤 가죽을 썼는지까지 쇼룸에서 하나씩 확인해 드려요.","memo":"다른 가죽과 비교해 물으면 필수 문장: 「어느 가죽이 무조건 우월하다는 이야기가 아닙니다. 중요한 것은 제품의 용도에 맞는 가죽을 선택했는가입니다.」","tags":"진짜 가죽 천연 소가죽 인조 광고"},{"q":"통가죽이에요, 부분가죽이에요?","a":"모델마다 달라요. 앉는 면, 옆판, 뒷면에 어떤 소재를 썼는지 쇼룸에서 그대로 보여 드릴게요.","memo":"부분가죽을 나쁘다고 말하지 않습니다 — 알려 드리는 것이 기준","tags":"통가죽 부분가죽 소재"},{"q":"리클라이너 있어요?","a":"리클라이너는 따로 없고, 등받이가 움직여 기대는 각도가 바뀌는 스윙 라인이 있어요. 쇼룸에서 직접 보여 드릴게요.","memo":"보고 싶은 모델은 예약 메모에 — 전시 여부를 확인","tags":"리클라이너 스윙 등받이 전동"},{"q":"코너형이나 카우치도 있어요?","a":"지금은 카우치나 코너형은 없어요. 거실 폭에 맞는 크기를 쇼룸에서 같이 봐 드릴게요.","memo":"없는 제품을 있다고 하지 않습니다","tags":"코너 카우치 ㄱ자 모듈"},{"q":"주문하면 얼마나 걸려요?","a":"주문받고 만드는 소파라 자사몰 기준 평균 15~20일 걸려요. 몰릴 때는 며칠 더 걸릴 수 있어요.","memo":"이사 날짜가 있으면 「그 전에 받으시려면 이번 주나 다음 주에 앉아 보시면 좋아요」","tags":"배송 기간 제작 얼마나 언제 받아 이사 입주"},{"q":"가족이랑 상의해 볼게요.","a":"그럼 함께 오실 수 있는 날로 잡아 볼까요? 나란히 앉아 보시면 한 번에 정하기 좋아요.","memo":"예약할 때 인원에 기록","tags":"가족 남편 아내 상의 같이"},{"q":"그냥 구경만 하려고요.","a":"네, 편하게 앉아 보셔도 돼요. 오늘 정하지 않으셔도 괜찮아요.","memo":"더 권하지 않고 바로 날짜로","tags":"구경 그냥 보기만"},{"q":"코스트코에서 본 거랑 같은 거예요?","a":"보신 제품 이름을 알려 주시면 같은 소파인지 확인해서 알려 드릴게요.","memo":"공식 판매처는 자사몰 · 코스트코 · 남양주 쇼룸","tags":"코스트코 판매처 같은 제품 모델명"},{"q":"인터넷에 더 싸게 올라온 게 있던데요.","a":"자사몰, 코스트코, 남양주 쇼룸 말고 다른 곳의 판매 글은 공식 유통이 아니어서 배송이나 사후 관리를 약속드리기 어려워요.","memo":"다른 판매자를 깎아내리지 않고 사실만","tags":"인터넷 최저가 싸게 중고"},{"q":"지방인데 배송 돼요?","a":"주소를 알려 주시면 확인해서 알려 드릴게요. 도서산간 지역은 배송이 어려운 제품이 있어요.","memo":"가능 여부를 단정하지 않습니다","tags":"지방 배송 도서산간 제주"},{"q":"A/S나 보증은 어떻게 돼요?","a":"기간과 범위를 정확히 확인해서 문자로 답해 드릴게요.","memo":"메모에 남기고 다음 영업일까지 회신 · 「평생」 「무상」 약속 금지","tags":"AS A/S 보증 수리 사후"},{"q":"허리가 안 좋은데 어떤 게 좋아요?","a":"어떤 소파가 건강에 좋다고 말씀드리기는 어려워요. 평소 앉는 자세대로 여러 대 앉아 보시면서 맞는지 같이 봐 드릴게요.","memo":"건강·교정 효과 표현 금지","tags":"허리 건강 자세 디스크"},{"q":"가죽 냄새 많이 나요?","a":"새 가죽은 처음에 냄새가 있고 환기하면서 옅어져요. 며칠이라고 말씀드리기는 어려워요.","memo":"날짜를 단정하지 않습니다","tags":"냄새 새 가죽"},{"q":"크기를 맞춰서 만들 수 있어요?","a":"모델별로 정해진 크기에서 고르세요. 다른 크기가 필요하시면 가능한지 확인해서 알려 드릴게요.","memo":"확인 없이 맞춤 제작을 약속하지 않습니다","tags":"크기 맞춤 주문 제작 사이즈"}],"exits":[["지금 통화가 어렵다","몇 시쯤 다시 전화드리면 될까요?","","콜백요청 · 다시 연락할 일시"],["날짜를 아직 못 정한다","그럼 언제쯤 다시 연락드리면 될까요?","F2","예약보류 · 다시 연락할 날(비우면 3영업일 뒤)"],["3주보다 먼 날만 된다","그 주가 되면 먼저 연락드려 날짜를 잡아 드릴게요.","F2","예약보류 · 다시 연락할 날에 그 주"],["평일이 안 되거나 너무 멀다","거실 사진 두세 장이랑 벽 길이를 문자로 보내 주시면 맞는 크기와 라인을 먼저 좁혀 드릴게요.","F1","1:1상담"],["관심이 없다","알겠습니다. 시간 내 주셔서 감사합니다.","","관심없음"],["신청한 적이 없다","확인 없이 연락드려 죄송합니다. 남기신 정보는 바로 삭제해 둘게요.","","오신청 → 고객 삭제"]],"cadence":[["1회차 · 접수한 날","1차 통화 → 안 받으면 B1 · 2시간 뒤 한 번 더(17시 전 접수분, 문자 없음)","밤·주말 접수는 다음 영업일 오전에 1회차"],["2회차 · 다음 영업일","1회차와 다른 시간대 → 안 받으면 B2","오전이었으면 12:30–13:30, 오후였으면 10시 전후"],["3회차 · 2영업일 뒤","아직 안 걸어 본 시간대 → 안 받으면 B3 → 전화 멈춤","17:30–18:00도 좋음 · 그 뒤엔 고객이 연락할 때만"]],"reconnect":[["다시 건 통화가 연결됨","{고객명}님, 남양주 유엔디 소파 쇼룸입니다. 쇼룸 방문 예약 신청 건으로 다시 연락드렸어요.","날짜 두 개부터"],["고객이 전화해 옴","예약 신청 주신 {고객명}님이시죠? 날짜만 바로 잡아 드릴게요.","날짜 두 개부터 · 통화 결과 기록"],["「전화 주세요」 문자가 옴","문자 남겨 주셔서 연락드렸어요.","그날 안에 전화 · 날짜 두 개부터"],["콜백 약속 시각","말씀하신 시간이라 다시 연락드렸어요.","약속 시각을 넘기지 않음 · 안 받으면 부재 1회차부터"],["문자로 날짜를 보내 옴","","전화 없이 「예약 잡기」 → C1"]],"afterBooking":[["방문 전 영업일 16시","","C2를 보내고 C3를 방문일 8시 30분 예약 발송으로 걸어 둠 → 둘 다 「보냄으로 기록」 · 월요일 예약은 금요일 · 바로 전 영업일에 잡은 예약은 C3만"],["C2에 답이 없고 먼 고객 · 선택","{예약일} {예약시간}에 뵙기로 해서 확인차 연락드렸어요. 오시는 길 안내가 더 필요하실까요?","방문 전 영업일 17시 전후"],["옮기고 싶다","네, 언제로 옮겨 드릴까요?","날짜 두 개 → 복창 → 「예약 변경」 → C4 · 걸어 둔 옛 C3 취소"],["취소하고 싶다","네, 취소해 드릴게요. 혹시 다른 날로 옮겨 드릴까요?","다른 날은 한 번만 묻기 → 안 되면 방문 결과 「취소」 → C5 · 걸어 둔 C3 취소"],["노쇼 — 예약 +15분","{고객명}님, 남양주 유엔디 소파 쇼룸입니다. 오늘 {예약시간} 예약이셔서, 혹시 오시는 길이신가 해서 연락드렸어요.","오는 중이면 「천천히 오세요」 · 못 오면 날짜 두 개 → C4 · 안 받으면 방문 결과 「노쇼」 → +30분에 C6"],["노쇼 다음 영업일 · 한 번만","{예약일}에 일정이 생기셨던 것 같아 다시 연락드렸어요. 편한 날로 다시 잡아 드릴까요?","되면 「다시 예약」 → C4 · 안 되면 종료 「장기관리」"]],"followup":[["D+2 영업일 · 첫 팔로업","{고객명}님, 남양주 유엔디 소파 쇼룸입니다. {방문일}에 쇼룸에 다녀가셔서 연락드렸어요. 집에서 거실 다시 보시니 어떠셨어요?\n결정은 천천히 하셔도 돼요. 혹시 일주일쯤 뒤에 한 번 더 연락드려도 될까요?","듣는 것이 먼저 · 다시 앉아 보고 싶다 → 「다시 예약」 → C1 · 안 받으면 D3 · 통화했으면 「D+2 완료」"],["D+7","","D4 추천 글 — 광고 동의 고객만 · 발행된 글과 링크"],["D+14 · 마지막","혹시 아직 고민 중이시면 다시 앉아 보러 오셔도 좋아요. 앞으로 전화는 더 드리지 않을게요. 필요하실 때 이 번호로 연락 주세요.","「D+14 완료」 → 상담 결과(계약·이탈) 또는 종료 「장기관리」"]],"donts":[["「예약하시면 먼저 봐 드려요」 「안 기다리세요」","예약 고객 우선 응대는 대표 확인 전"],["할인·이벤트·사은품, 「오늘만」 「곧 품절」","할인 없음 · 압박하지 않는 것이 쇼룸 원칙"],["「일주일이면 와요」 「평생 A/S」 「크기 맞춰 드릴게요」","확정되지 않은 약속"],["「최고급」 「명품」, 다른 매장·다른 가죽 깎아내리기","확인할 수 있는 말만"],["가죽·구조에 대한 긴 설명","쇼룸에서 직접 보여 드림 · 통화는 1분"],["「왜 안 받으셨어요」처럼 들리는 말","다시 건 통화는 인사부터 가볍게"]],"howto":[["오늘","매일 아침 여기부터. 빨간 「지연」 → 노란 「오늘」 순서로, 줄마다 있는 버튼 하나로 처리합니다."],["고객","리드 한 명 = 카드 한 장. 통화·문자·예약을 기록하면 진행상태와 다음 할 일이 저절로 바뀝니다."],["캘린더","평일 × 예약 시간. 빈 칸을 누르면 바로 예약, 이름을 누르면 고객 카드가 열립니다."],["통화 도우미","60초 스크립트에 고객 이름과 가까운 빈 시간 두 개가 채워집니다. 결과 버튼 하나로 기록합니다."],["문자","27종이 고객 정보로 채워집니다. 복사해서 보내고 「보냄으로 기록」을 누릅니다."],["설정","대표번호 · 지도 링크 · 080 · 담당자 · 예약 시간 · 공휴일 · 추천 글 · 백업."]],"day":[["09:00","「오늘」의 빨간 지연부터 — 밤·주말에 들어온 리드 첫 통화"],["수시","새 리드는 접수한 날 안에 1차 통화 · 고객 문자 회신은 바로"],["16:00","다음 영업일 예약 — C2 보내고 C3 예약 발송(월요일 예약은 금요일)"],["예약 +15분","안 오면 확인 콜 → 안 받으면 +30분에 C6"],["17:00–18:00","오늘 한 통화·문자를 다 기록했는지 — 지연 0건으로 마감"]],"rules":[["일어난 일만","통화하면 결과 버튼, 문자를 보내면 「보냄으로 기록」. 진행상태 · 다음 할 일 · 날짜는 앱이 정합니다."],["부재 회차","같은 날 두 번째 부재는 회차로 세지 않습니다(기록은 해 두어도 됩니다). 통화가 한 번 연결되면 부재는 1회부터 다시 셉니다."],["예약을 옮기면","고객 카드나 캘린더에서 「예약 변경」 → C4. 노쇼·취소 뒤 다시 잡으면 「다시 예약」 — 방문 결과가 자동으로 비워집니다."],["워크인","「+ 새 리드」에서 유입경로 「워크인」 → 방문 결과 「방문」(방문일은 오늘)."],["멈출 때","더 연락하지 않을 때만 종료(이탈 · 무효 · 장기관리). 고객이 다시 연락하면 종료를 풉니다."],["오신청 · 삭제 요청","고객 카드 맨 아래 「고객 삭제」. 삭제 요청은 받은 날 처리합니다."]],"status":[{"code":"01","label":"신규","next":"1차 통화 — 접수한 날 안에(밤·주말 접수는 다음 영업일 오전)"},{"code":"02","label":"부재 1회","next":"B1 문자 → 다음 영업일 다른 시간대에 2차 통화"},{"code":"03","label":"부재 2회","next":"B2 문자 → 2영업일 뒤 3차 통화"},{"code":"04","label":"부재 종료","next":"B3 문자 → 전화 멈춤 · 광고 동의 고객만 월 1회 G1"},{"code":"05","label":"콜백 예정","next":"약속한 시간에 콜백"},{"code":"06","label":"예약 보류","next":"F2 문자 → 고객이 말한 날(없으면 3영업일 뒤) 다시 연락"},{"code":"07","label":"1:1 상담","next":"F1 문자 → 사진 오면 후보 회신 → 날짜 두 개"},{"code":"08","label":"예약 확정","next":"C1 → 전 영업일 16시 C2 + C3 예약 발송 → 방문 결과 입력"},{"code":"09","label":"예약 취소","next":"C5 → 다른 날 한 번 묻기 → 새 예약일 또는 종료"},{"code":"10","label":"노쇼","next":"+15분 확인 콜 → C6 → 다음 영업일 재예약 콜 한 번"},{"code":"11","label":"방문·검토중","next":"상담 결과 → D2 → D+2 팔로업 콜 → (광고 동의 고객) D+7 D4 → D+14 마지막 콜"},{"code":"12","label":"계약·입금 대기","next":"D1 주문·입금 안내 → 입금 확인되면 결제일"},{"code":"13","label":"결제 완료","next":"E1 → 배송일 해피콜 → 배송일"},{"code":"14","label":"배송·사후","next":"E2 → E4(전날) → E5(다음 날) → E6(30일) → E7(90일)"},{"code":"15","label":"사후관리 완료","next":"끝"},{"code":"90","label":"이탈","next":"끝 — 메모에 사유"},{"code":"95","label":"장기 관리","next":"광고 동의 고객만 월 1회 G1 · 고객이 연락하면 다시"},{"code":"99","label":"무효","next":"끝 — 오신청은 정보 삭제"}],"reserveRules":[["예약 확정","끊고 바로 C1. 사진이 오면 담당 상담사가 후보 2~3대를 골라 둡니다."],["전 영업일 16시","C2 리마인드 + C3를 방문일 8시 30분 예약 발송으로 걸어 둠 · 월요일 예약은 금요일 · 바로 전 영업일에 잡은 예약은 C3만"],["옮김 · 취소","옮김 → 날짜 두 개 → C4(걸어 둔 옛 C3 취소) · 취소 → 다른 날 한 번만 묻고 C5"],["노쇼","+15분 확인 콜 → 안 받으면 +30분 C6 → 다음 영업일 재예약 콜 한 번 → 안 되면 장기관리 · 노쇼 두 번이면 「예약 없이 편하실 때」"],["하지 않는 약속","「예약하면 먼저 봐 드려요」 「안 기다리세요」 — 예약 고객 우선 응대는 대표 확인 전"]],"visitSteps":[["1 거실의 크기와 생활 방식","10분","벽 길이 · 거실 사진 · 식구 수 · 누가 언제 앉는지 · 이사 날짜 · 현관·엘리베이터 치수"],["2 평소 집에서 앉는 자세","5분","「집에서처럼 앉아 보세요」 · 등 위쪽이 허전 → 등받이 높이, 무릎 뒤가 빠듯 → 좌면 깊이 · 건강 효과로 말하지 않음"],["3 서로 다른 착석감 비교","15–20분","서너 대를 차례로 → 마음에 남은 한 대로 돌아가 다시 · 함께 온 분과 나란히"],["4 가죽과 색상 직접 확인","10–15분","같은 샘플을 창가와 조명 아래에서 · 축종·원산지·가공 국가·등급·적용 부위 · 필수 문장"],["5 공간과 생활에 맞는 한 가지","10분","후보 한두 대 · 크기·진입·가격·날짜 정리 · 아직이면 「오늘 정하지 않으셔도 괜찮습니다」"]],"orderCheck":"모델명 · 크기·구성 · 가죽 종류 · 색 이름 · 수량 · 금액·결제 · 배송 주소 · 받는 분·연락처 · 진입 치수 · 사다리차(비용 따로) · 희망 배송 시기 · 취소·반품(배송 후 7일) · 받은 날 확인 · 「입금 확인되면 저희가 먼저 전화」","afterFlow":[["방문 당일","정함 → D1(주문·입금 안내, 쇼룸 결제면 E1) · 검토 → D2 방문 감사 · 상담 결과와 메모는 당일에"],["팔로업","D+2 팔로업 콜(부재면 D3) → D+7 D4 추천 글(광고 동의 고객만) → D+14 마지막 콜 → 결과 정리"],["결제 뒤","E1 결제 완료 → 배송일 해피콜(다음 영업일) → E2 배송 일정 → E4 배송 전날 → 배송·설치"],["사후","E5 설치 다음 날 안내·해피콜 → E6 30일 안부 → E7 90일 안부 → 끝"]],"smsRules":[["발송 시간","모든 문자 08:00–20:00 · 그 밖은 예약 발송"],["접수 문자 A1 · A2","리드가 들어오면 문자 서비스가 자동 발송(연동 전에는 1차 통화 전에 직접)"],["정보성 · 광고성","신청·주문에 대한 안내는 정보성. D4 · G1은 광고성 — 광고 수신 동의 고객만, 맨 앞 (광고), 끝에 080 무료 수신거부, 21시~8시 금지"],["문자로만","「이 번호로 보내 주세요」가 들어간 문자는 알림톡으로 보내지 않음"],["수신거부","광고 동의를 N으로 바꾸고 F3로 처리 결과를 알림(늦어도 14일 안)"],["수신 동의 2년","광고 동의일(또는 지난 G2)로부터 2년이 되기 전에 G2"],["개인정보","앱은 맡은 사람만 초대(공개 링크 X) · 삭제 요청은 받은 날 처리 · 결제 고객 계약·결제 기록 5년, 불만·분쟁 기록 3년 보관"]],"voice":[{"topic":"품질","do":"제품마다 축종·원산지·가공 국가·등급·적용 부위를 확인해 드려요","dont":"최고급 · 명품 · 최고 · 유일 · 최초"},{"topic":"경력","do":"1997년 소파 공장에서 일을 시작해 생산·품질·고객상담·영업 전반을 경험한 대표가…","dont":"30년 경력 · 업계 1위"},{"topic":"가죽 비교","do":"어느 가죽이 무조건 우월하다는 이야기가 아닙니다. 중요한 것은 제품의 용도에 맞는 가죽을 선택했는가입니다.","dont":"다른 데 건 가짜예요 · 그 가죽은 질이 떨어져요"},{"topic":"부분가죽","do":"어느 면에 어떤 소재를 썼는지 알려 드릴게요","dont":"부분가죽은 별로예요"},{"topic":"서류","do":"가죽 정보는 확인해서 알려 드릴게요","dont":"서류 없으면 가짜예요"},{"topic":"스윙 라인","do":"리클라이너는 따로 없고, 등받이가 움직여 기대는 각도가 바뀌는 스윙 라인이 있어요","dont":"리클라이너예요 · 허리에 좋아요"},{"topic":"가격","do":"300만 원대부터 500만 원대까지 · 정확한 가격은 자사몰에","dont":"오늘만 · 할인 · 이벤트 · 사은품"},{"topic":"제작·배송","do":"주문받고 만들어 평균 15~20일(자사몰 기준), 몰리면 며칠 더","dont":"재고 있어요 · 바로 배송 · 일주일이면 와요"},{"topic":"반입·반품","do":"진입이 어려우면 사다리차(비용 따로) · 배송 후 7일이 지나면 반품·교환이 어려워요","dont":"무료로 다 해 드려요 · 언제든 반품돼요"},{"topic":"제품 범위","do":"지금은 카우치·코너형이 없어요","dont":"확인 없이 「맞춰 드릴게요」"},{"topic":"보증·관리","do":"기간과 범위를 확인해서 답해 드릴게요","dont":"평생 A/S · 무상 교체 · 천갈이 · 리폼"},{"topic":"방문","do":"예약 없이 오셔도 되고, 오실 시간을 알려 주시면 맞는 소파를 미리 골라 둘게요","dont":"예약 안 하면 못 보세요 · 예약하면 안 기다려요"},{"topic":"결정","do":"오늘 정하지 않으셔도 괜찮아요","dont":"오늘 아니면 · 곧 품절 · 마지막 기회"},{"topic":"문자 문장","do":"담백한 존댓말, 한 문자에 한 가지 목적","dont":"느낌표 · 이모지 · 여러분 · 꿀팁 · 총정리"}],"facts":[["주소","경기 남양주시 수동면 남가로 1477 — 소파 공장 옆 쇼룸 · 남양주가구단지 거리 안이 아님"],["운영","평일 09:00–17:00 · 주말·공휴일 휴무 · 예약 없이 방문 가능(평일 순번제) · 처음 방문은 1시간 정도"],["예약 시간(안)","상담 2명: 09:30 · 11:30 · 13:30 · 15:30 · 16:00은 재방문·짧은 상담 · 3명 이상이면 10:30 · 14:30도"],["가격 · 할인","300만 원대~500만 원대(정확한 가격은 자사몰) · 할인·이벤트 없음"],["제작 · 배송","주문받고 만듦 · 입금 확인 → 배송일 먼저 → 평균 15~20일(자사몰 기준) · 사다리차 비용 따로 · 배송 후 7일 지나면 반품·교환 어려움"],["판매처","자사몰(undmall.co.kr) · 코스트코 · 남양주 쇼룸"],["가죽 질문","제품마다 축종 · 원산지 · 가공 국가 · 등급 · 적용 부위를 확인해 드림 · 필수 문장 「어느 가죽이 무조건 우월하다는 이야기가 아닙니다. 중요한 것은 제품의 용도에 맞는 가죽을 선택했는가입니다.」"]],"decisions":[["예약과 순번제","예약 = 방문 날짜·시간을 정하고 후보 소파를 미리 골라 두는 것으로 운영합니다. 예약 고객을 순번보다 먼저 응대할지 정해 주세요. 확정 전까지 고객에게 「우선 응대」 「기다리지 않음」은 말하지 않습니다."],["브랜드 한글 표기","문자는 「UND」로 쓰고, 통화에서는 광고 소재대로 「유엔디」로 말합니다(원고집 「유앤디」와 발음은 같음). 한글 표기를 한 가지로 확정해 주세요."],["제작 기간","확정 전까지 자사몰 기준 「평균 15~20일」만 안내합니다."],["보증·사후 관리 기준","확정 전까지 「확인해서 답해 드릴게요」로 응대합니다. 기간·범위를 정해 주세요."],["취소·반품 · 반입 조건","이 기준을 주문서 확인(4.6)·해피콜·E2·E5에 넣었습니다. E1에 넣을 자사몰 취소·반품 안내 링크를 알려 주세요."],["배송·설치 방식","정해지면 E2·E4에 넣습니다. 그 전에는 「기사님이 연락드린다」 같은 약속을 하지 않습니다."],["대표번호 · 회신 · 080","발신번호 사전 등록, 고객 문자 회신·사진을 받을 수 있는 번호(또는 카카오톡 채널), 광고 문자용 080 수신거부 번호를 정해 주세요."],["문자 발송 도구","리드 연동 접수 문자 자동 발송(A1·A2), 예약 발송(밤 A2 · C3), 080 수신거부 관리가 되는 문자 서비스를 정해 주세요. 밤·주말 A2는 사람이 보내지 않고 자동·예약 발송으로 둡니다."],["주차 · 오시는 길","주차 가능 여부와 대수, 대중교통 안내 문장을 정해 주시면 C3 문자에 넣습니다."],["예약 슬롯 · 상담 인원","안: 상담 2명이면 예약은 한 상담사가 2시간 간격(09:30 · 11:30 · 13:30 · 15:30)으로 맡고 다른 상담사는 순번 고객과 길어진 상담을 맡습니다. 3명 이상이면 10:30 · 14:30을 엽니다. 16:00은 재방문·짧은 상담용."],["결제 방법 · 입금 계좌","쇼룸 카드 결제·계좌 입금·자사몰 결제 중 무엇을 쓰는지, 계약금이 있는지 정해 주세요."],["근무 시간","안: TM 평일 09:00–18:00(17~18시는 리드 콜·기록 정리) · 쇼룸 상담 08:30–17:30(오픈 준비·마감 기록 포함). 담당자를 정해 주세요."],["개인정보 · 리드폼 동의","수집 항목·목적·보유 기간과 선택 항목(광고 수신)을 리드폼에 넣어 주세요. 보유 기간은 처리방침과 같게 둡니다. 결제 고객의 계약·결제 기록은 전자상거래법 보존 기간을 따릅니다."],["쇼룸 전시 모델 목록","TM이 바로 답할 수 있게 주 1회(월요일) 전시 목록을 공유해 주세요."]],"defaults":{"tel":"","map":"","mall":"undmall.co.kr","acct":"","cancel":"","n080":"","staff":["담당자1","담당자2","담당자3"],"slots":[{"t":"09:30","open":true,"first":true},{"t":"10:30","open":false,"first":true},{"t":"11:30","open":true,"first":true},{"t":"13:30","open":true,"first":true},{"t":"14:30","open":false,"first":true},{"t":"15:30","open":true,"first":true},{"t":"16:00","open":true,"first":false}],"holidays":[{"d":"2026-10-05","n":"개천절 대체공휴일"},{"d":"2026-10-09","n":"한글날"},{"d":"2026-12-25","n":"성탄절"},{"d":"2027-01-01","n":"신정"},{"d":"2027-02-08","n":"설날 연휴"},{"d":"2027-02-09","n":"설날 대체공휴일"},{"d":"2027-03-01","n":"삼일절"},{"d":"2027-05-03","n":"노동절 대체공휴일"},{"d":"2027-05-05","n":"어린이날"},{"d":"2027-05-13","n":"부처님오신날"},{"d":"2027-07-19","n":"제헌절 대체공휴일"},{"d":"2027-08-16","n":"광복절 대체공휴일"},{"d":"2027-09-14","n":"추석 연휴"},{"d":"2027-09-15","n":"추석"},{"d":"2027-09-16","n":"추석 연휴"},{"d":"2027-10-04","n":"개천절 대체공휴일"},{"d":"2027-10-11","n":"한글날 대체공휴일"},{"d":"2027-12-27","n":"성탄절 대체공휴일"}],"posts":[{"id":"O-01","title":"프리미엄소파, 그 말보다 먼저 확인할 수 있는 것들","date":"2026-10-05","link":""},{"id":"O-08","title":"쇼파전문매장을 공장 옆에 둔 이유 — 남양주 쇼룸","date":"2026-10-07","link":""},{"id":"O-03","title":"블랙가죽소파, 고르기 전에 거실의 빛부터 보세요","date":"2026-10-12","link":""},{"id":"O-07","title":"소파제작, 주문하고 받으시기까지 공장에서 일어나는 일","date":"2026-10-19","link":""},{"id":"O-02","title":"푹신한소파, 처음 앉은 순간보다 십 분 뒤를 보세요","date":"2026-10-26","link":""},{"id":"O-04","title":"소파등받이, 높이보다 먼저 기대는 자세를 보세요","date":"2026-11-02","link":""},{"id":"O-10","title":"라운드소파, 곡선이 거실에서 하는 일","date":"2026-11-09","link":""},{"id":"O-05","title":"스윙소파, 앉은 채로 기대는 각도가 바뀐다는 것","date":"2026-11-16","link":""},{"id":"O-09","title":"거실쇼파 자리, 벽보다 창과 길을 먼저 보세요","date":"2026-11-23","link":""},{"id":"O-06","title":"가죽소파냄새, 새 소파가 집에 온 첫 석 달","date":"2026-11-30","link":""},{"id":"P-03","title":"가죽소파, 천연가죽이라는 말이 알려주지 않는 것","date":"2026-09-21","link":""},{"id":"P-04","title":"3인용 쇼파, 실제로 3명이 앉는지 재봤습니다","date":"2026-09-23","link":""},{"id":"P-05","title":"통가죽 쇼파와 부분가죽, 어디에 무엇을 썼는지 보는 법","date":"2026-09-24","link":""},{"id":"P-09","title":"4인가죽쇼파, 같은 크기인데 값이 갈리는 네 곳","date":"2026-09-29","link":""}]}}</script>
 <script>
 /* UND 예약관리 — 진행상태 로직(브라우저 · Node 공용). 엑셀 「고객리스트」 규칙을 기록(통화 · 문자 이력) 기준으로 옮김. */
@@ -1081,8 +1492,9 @@ table.list td,.alog td{border-bottom:1px solid var(--line)}
   applyContent();
 
   var RESULTS = CT0.callResults;
-  var VIEWS_T = { today: '오늘', customers: '고객', calendar: '캘린더', call: '통화', sms: '문자', manual: '매뉴얼', settings: '설정' };
+  var VIEWS_T = { ads: '광고 성과', today: '오늘', customers: '고객', calendar: '캘린더', call: '통화', sms: '문자', manual: '매뉴얼', settings: '설정' };
   var ICON = {
+    ads: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg>',
     today: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m15 16 2 2 4-4"/></svg>',
     customers: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.7-3.2 3-5 5.5-5s4.8 1.8 5.5 5"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.4c1.6.6 2.7 2.2 3 4.6"/></svg>',
     calendar: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h3M13.5 13h3M7.5 16.5h3"/></svg>',
@@ -1446,7 +1858,7 @@ table.list td,.alog td{border-bottom:1px solid var(--line)}
       calendar: vis ? '<i class="num">' + vis + '</i>' : ''
     };
     $('#nav').innerHTML = Object.keys(VIEWS_T).map(function (k) {
-      return '<button type="button" data-act="nav" data-view="' + k + '"' + (S.view === k ? ' aria-current="page"' : '') + '>' + ICON[k] + '<span>' + VIEWS_T[k] + '</span><span class="badge">' + (badge[k] || '') + '</span></button>';
+      return (k === 'today' ? '<small>예약 관리</small>' : '') + '<button type="button" data-act="nav" data-view="' + k + '"' + (S.view === k ? ' aria-current="page"' : '') + '>' + ICON[k] + '<span>' + VIEWS_T[k] + '</span><span class="badge">' + (badge[k] || '') + '</span></button>';
     }).join('');
     $('#tabbar').innerHTML = Object.keys(VIEWS_T).map(function (k) {
       return '<button type="button" data-act="nav" data-view="' + k + '"' + (S.view === k ? ' aria-current="page"' : '') + '>' + ICON[k] + '<span>' + VIEWS_T[k] + '</span>' + (k === 'today' && l ? '<span class="dotn">' + l + '</span>' : '') + '</button>';
@@ -3670,12 +4082,14 @@ table.list td,.alog td{border-bottom:1px solid var(--line)}
   }, 1000);
   setInterval(function () { if (!S.modal && !S.dragging) scheduleRender(); }, 60000);
 
+  VIEW.ads = { mount: function () { window.UNDAdv.mount($('#view')); }, update: function () { } };
+
   // ---------------------------------------------------------------- 시작
   function boot() {
     applyTheme();
     $('#search-ico').innerHTML = ICON.search;
     var h = (location.hash || '').replace('#', '');
-    S.view = VIEW[h] ? h : (VIEW[UI.view] ? UI.view : 'today');
+    S.view = VIEW[h] ? h : (VIEW[UI.view] ? UI.view : 'ads');
     var hasClaude = window.claude && typeof window.claude.use === 'function';
     if (hasClaude) {
       S.mode = 'loading';
