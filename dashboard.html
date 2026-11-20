@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UND 광고 성과 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --base:#fff; --gray600:#2E2E2E;
+  --t1:rgba(0,0,0,.85); --t2:rgba(0,0,0,.6); --t3:rgba(0,0,0,.45); --dis:rgba(0,0,0,.25);
+  --b1:rgba(0,0,0,.06); --b2:rgba(0,0,0,.11); --b3:rgba(0,0,0,.18);
+  --bg1:rgba(0,0,0,.02); --bg2:rgba(0,0,0,.04); --bg3:rgba(0,0,0,.06); --bg4:rgba(0,0,0,.11);
+  --brand:#1890FF; --link:#096DD9; --blue50:#ECF9FF; --blue100:#BFE9FF;
+  --ok:#33C41D; --warn:#F4A60B; --bad:#FF4D4F;
+  --okT:#2F5C40; --okF:#DCEFE2; --midT:#6B4A36; --midF:#F6EBD9; --badT:#8A2E36; --badF:#F8E1E3;
+  --mb100:#D5E7F7; --mb800:#32587C;
+  --mg100:#DCEFE2; --mg800:#2F5C40;
+  --mo100:#F3E6DC; --mo800:#6B4A36;
+  --mr100:#F3E1E4; --mr800:#6E3A44;
+  --ease:cubic-bezier(.31,.27,.15,.99);
+  --f:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --base:#171717;
+  --t1:rgba(255,255,255,.85); --t2:rgba(255,255,255,.6); --t3:rgba(255,255,255,.45); --dis:rgba(255,255,255,.25);
+  --b1:rgba(255,255,255,.06); --b2:rgba(255,255,255,.11); --b3:rgba(255,255,255,.18);
+  --bg1:rgba(255,255,255,.02); --bg2:rgba(255,255,255,.04); --bg3:rgba(255,255,255,.06); --bg4:rgba(255,255,255,.11);
+  --brand:#0C8CE9; --link:#44A9F2; --blue50:#052F4E; --blue100:#063F69;
+  --ok:#57A947; --warn:#D5A12C; --bad:#D74D54;
+  --okT:#CFE6D6; --okF:#2E4A38; --midT:#EBD9CC; --midF:#4A3A2F; --badT:#EBD3D8; --badF:#4A3036;
+  --mb100:#334D65; --mb800:#CADBEB; --mg100:#2E4A38; --mg800:#CFE6D6;
+  --mo100:#4A3A2F; --mo800:#EBD9CC; --mr100:#4A3036; --mr800:#EBD3D8;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);background:var(--base);color:var(--t1);font-size:14px;line-height:22.4px}
+.num{font-variant-numeric:tabular-nums}
+
+/* shell */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{background:var(--bg1);border-right:1px solid var(--b2);padding:16px 12px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px;margin-bottom:16px;font-weight:600;font-size:16px}
+.logo i{width:24px;height:24px;border-radius:6px;background:var(--brand);color:#fff;font:600 12px/24px var(--f);text-align:center;font-style:normal}
+.mi{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:6px;color:var(--t2);font-weight:600;cursor:pointer;transition:background .1s var(--ease)}
+.mi:hover{background:var(--bg2)}
+.mi.on{background:var(--blue50);color:var(--brand)}
+.mi svg{width:16px;height:16px;flex:none}
+.side small{display:block;font-size:12px;color:var(--t3);padding:16px 8px 4px}
+
+.hd{height:56px;position:sticky;top:0;z-index:5;background:var(--base);border-bottom:1px solid var(--b2);display:flex;align-items:center;gap:16px;padding:0 24px}
+.hd h1{font-size:18px;line-height:25.2px;font-weight:600}
+.tabs{display:flex;gap:4px;height:56px;align-items:center}
+.tab{height:28px;padding:0 8px;border-radius:6px;font-weight:600;color:var(--t3);cursor:pointer;display:flex;align-items:center;transition:background .1s var(--ease)}
+.tab:hover{background:var(--bg2)}
+.tab.on{color:var(--t1);background:var(--bg3)}
+.hd .sp{flex:1}
+.meta{font-size:12px;color:var(--t3)}
+.btn{height:32px;padding:0 11px;border:1px solid var(--b3);border-radius:6px;background:transparent;color:var(--t1);font:600 14px/30px var(--f);cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .1s var(--ease)}
+.btn:hover{background:var(--bg2)}
+.tag{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 6px;border-radius:4px;border:1px solid transparent;font-size:14px;line-height:21px;background:var(--bg3);color:var(--t2);white-space:nowrap}
+.tag.s{height:22px;font-size:12px}
+.tag.blue{background:var(--mb100);color:var(--mb800)}
+.tag.green{background:var(--mg100);color:var(--mg800)}
+.tag.orange{background:var(--mo100);color:var(--mo800)}
+.tag.red{background:var(--mr100);color:var(--mr800)}
+
+/* 판정 칩 */
+.jd{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 7px;border-radius:4px;font-weight:600;font-size:12px;white-space:nowrap}
+.jd:before{content:"";width:6px;height:6px;border-radius:50%;flex:none}
+.jd.ok{background:var(--okF);color:var(--okT)} .jd.ok:before{background:var(--ok)}
+.jd.mid{background:var(--midF);color:var(--midT)} .jd.mid:before{background:var(--warn)}
+.jd.bad{background:var(--badF);color:var(--badT)} .jd.bad:before{background:var(--bad)}
+
+main{padding:24px;display:flex;flex-direction:column;gap:24px;min-width:0}
+.mock{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:4px;background:var(--bg2);color:var(--t2)}
+.mock b{color:var(--t1);font-weight:600}
+.sec-h{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sec-h h2{font-size:16px;line-height:22.4px;font-weight:600}
+.sec-h p{font-size:13px;color:var(--t3)}
+.sec-h .lgd{margin-left:auto;display:flex;gap:8px}
+.card{border:1px solid var(--b2);border-radius:8px;background:var(--base)}
+
+/* 전환 흐름: 위 = 단계 ㅁ>ㅁ>ㅁ, 아래 = 단계 사이 전환율 */
+.flow-wrap{overflow-x:auto}
+.flow{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:28px;row-gap:12px;padding:24px;min-width:980px}
+.box{grid-column:span 2;grid-row:1;position:relative;border-radius:8px;border:1px solid var(--b2);padding:16px 18px;min-width:0}
+.box:nth-child(1){grid-column:1/3}.box:nth-child(2){grid-column:3/5}.box:nth-child(3){grid-column:5/7}.box:nth-child(4){grid-column:7/9}.box:nth-child(5){grid-column:9/11}
+.box .st{font-size:12px;line-height:18px;font-weight:600;color:var(--t3)}
+.box .n{font-size:15px;line-height:21px;font-weight:600;margin-top:2px;white-space:nowrap}
+.box .v{font-size:34px;line-height:42px;font-weight:600;letter-spacing:-.02em;margin-top:12px;white-space:nowrap}
+.box .v small{font-size:15px;color:var(--t3);font-weight:400;margin-left:3px;letter-spacing:0}
+.box:not(:nth-child(5)):after{content:"";position:absolute;right:-21px;top:50%;width:14px;height:14px;margin-top:-7px;
+  background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='M5 2.5 9.5 7 5 11.5'/%3E%3C/svg%3E")}
+.box.end{background:var(--blue50);border-color:transparent}
+.box.end .v{color:var(--brand)}
+.cv{grid-row:2;border-radius:8px;background:var(--bg2);padding:12px 16px;display:flex;flex-direction:column;gap:2px;position:relative;min-width:0}
+.cv:before{content:"";position:absolute;left:50%;top:-12px;width:1px;height:12px;background:var(--b3)}
+.cv:nth-child(6){grid-column:2/4}.cv:nth-child(7){grid-column:4/6}.cv:nth-child(8){grid-column:6/8}.cv:nth-child(9){grid-column:8/10}
+.cv .k{font-size:12px;line-height:18px;color:var(--t3);font-weight:600}
+.cv .r{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.cv .r b{font-size:22px;line-height:30px;font-weight:600}
+.cv .r span{font-size:13px;color:var(--t2)}
+.cv .g{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--t3);margin-top:2px}
+.cv .g em{font-style:normal;font-weight:600;display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.cv .g em:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.cv.ok .g em{color:var(--ok)} .cv.mid .g em{color:var(--warn)} .cv.bad .g em{color:var(--bad)}
+.cv.bad{background:var(--badF);box-shadow:inset 0 0 0 1px var(--bad)}
+.cv.bad:before{background:var(--bad)}
+.cv.bad .r b{color:var(--bad)}
+.flow-ft{border-top:1px solid var(--b2);padding:14px 24px;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--t2)}
+.flow-ft b{color:var(--t1);font-weight:600}
+.flow-ft .tag{flex:none}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{padding:16px 20px}
+.kpi .l{font-size:14px;color:var(--t2);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.kpi .v{font-size:28px;line-height:39.2px;font-weight:600;margin:6px 0 2px;letter-spacing:-.01em}
+.kpi .v small{font-size:16px;color:var(--t3);font-weight:400;margin-left:2px}
+.kpi .s{font-size:13px;color:var(--t2)}
+.kpi .s b{color:var(--t1);font-weight:600}
+.bar{height:6px;border-radius:4px;background:var(--bg3);margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px}
+
+/* table */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:980px}
+th{height:40px;text-align:left;font-size:13px;font-weight:600;color:var(--t2);background:var(--bg1);border-bottom:1px solid var(--b2);padding:0 12px;white-space:nowrap}
+th.r,td.r{text-align:right}
+td{height:48px;border-bottom:1px solid var(--b1);padding:0 12px;white-space:nowrap}
+tbody tr.row{cursor:pointer;transition:background .1s var(--ease)}
+tbody tr.row:hover{background:var(--bg2)}
+tr.grp td{height:36px;background:var(--base);border-bottom:1px solid var(--b2);padding-top:12px}
+tr.grp .gt{display:flex;align-items:center;gap:8px;font-weight:600}
+tr.grp .gt em{font-style:normal;color:var(--t3);font-weight:400;font-size:13px}
+.ch{display:flex;align-items:center;gap:8px;font-weight:600}
+.ch i{width:8px;height:8px;border-radius:2px;flex:none}
+.eff{font-weight:600}
+.eff small{display:block;font-size:11px;color:var(--t3);font-weight:400;line-height:14px}
+.dim{color:var(--t3)}
+tr.tot td{background:var(--bg1);font-weight:600;border-bottom:none}
+.tbl-ft{padding:10px 16px;font-size:12px;color:var(--t3);border-top:1px solid var(--b2)}
+.sbar{display:flex;align-items:center;gap:8px}
+.sbar .bar{width:64px;margin:0}
+
+/* bottom */
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.calls{display:flex;flex-direction:column;gap:8px;padding:16px}
+.call{display:flex;gap:12px;padding:16px 20px;border-radius:4px;background:var(--bg2)}
+.call .ic{width:20px;height:20px;flex:none;margin-top:1px}
+.call h3{font-size:16px;line-height:22.4px;font-weight:600;margin-bottom:2px}
+.call p{color:var(--t2)}
+.call .act{margin-top:8px;display:flex;gap:6px}
+.brandbox{padding:20px}
+.chart{display:flex;align-items:flex-end;gap:14px;height:150px;padding:0 4px;border-bottom:1px solid var(--b2)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.col .b{width:100%;max-width:44px;border-radius:4px 4px 0 0;background:var(--bg4)}
+.col.cur .b{background:var(--brand)}
+.col.goal .b{background:transparent;border:1px dashed var(--b3);border-bottom:none}
+.col span{font-size:13px;font-weight:600}
+.col.goal span{color:var(--t3)}
+.xl{display:flex;gap:14px;padding:6px 4px 0}
+.xl div{flex:1;text-align:center;font-size:12px;color:var(--t3)}
+.cmp{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.cmp div{display:grid;grid-template-columns:80px 1fr 64px;gap:10px;align-items:center;font-size:13px}
+.cmp .bar{margin:0}
+.cmp .bar i{background:var(--bg4)}
+.cmp .me .bar i{background:var(--brand)}
+.cmp .me{font-weight:600}
+.cmp .r{text-align:right;color:var(--t2)}
+
+
+/* 성적표 갱신 표시 */
+.sync{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t3)}
+.sync i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.sync b{color:var(--t1);font-weight:600}
+.sync span{margin-left:6px;padding-left:8px;border-left:1px solid var(--b2)}
+.upd{font-size:12px;color:var(--t3);line-height:16px}
+.upd b{display:block;color:var(--t1);font-weight:600;font-size:13px;line-height:18px}
+.upd.old span{color:var(--warn);font-weight:600}
+
+/* 일별 추이 (선 2개) */
+.tc{padding:22px 24px 18px}
+.tc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.tc-h .t{font-size:16px;font-weight:600}
+.tc-h .d{font-size:13px;color:var(--t3);margin-top:2px}
+.leg{display:flex;gap:32px}
+.lgi{display:flex;flex-direction:column;gap:2px;min-width:140px}
+.lgi .nm{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2)}
+.lgi .nm i{width:14px;height:3px;border-radius:2px}
+.lgi .vv{display:flex;align-items:baseline;gap:6px}
+.lgi .vv b{font-size:26px;line-height:34px;font-weight:600;letter-spacing:-.01em}
+.lgi .vv small{font-size:13px;color:var(--t3)}
+.lgi .cg{font-size:12px;font-weight:600}
+.lgi .cg.up{color:var(--ok)} .lgi .cg.dn{color:var(--bad)} .lgi .cg.fl{color:var(--t3)}
+.chartbox{position:relative;margin-top:18px}
+.chartbox svg{display:block;width:100%;height:280px}
+.chartbox .ax{font:11px var(--f);fill:var(--t3)}
+.hov{position:absolute;top:0;left:0;pointer-events:none;background:var(--base);border:1px solid var(--b2);border-radius:8px;padding:10px 12px;font-size:12px;line-height:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 10px rgba(0,0,0,.05),0 6px 14px rgba(0,0,0,.12);opacity:0;transition:opacity .1s var(--ease);min-width:160px}
+.hov .dt{font-weight:600;margin-bottom:4px}
+.hov .rw{display:flex;justify-content:space-between;gap:16px;color:var(--t2)}
+.hov .rw b{color:var(--t1);font-weight:600}
+.hov .rw i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+
+
+/* 미니 팝업 */
+[data-pop]{cursor:pointer;transition:background .1s var(--ease),box-shadow .1s var(--ease)}
+.box[data-pop]:hover,.kpi[data-pop]:hover{box-shadow:inset 0 0 0 1px var(--b3)}
+.cv[data-pop]:hover{filter:brightness(.98)}
+.pop-on.box,.pop-on.kpi,.pop-on.cv{box-shadow:inset 0 0 0 1.5px var(--brand)!important}
+tr.pop-on{background:var(--blue50)!important}
+.hint{font-size:12px;color:var(--t3);margin-left:auto}
+.pop{position:fixed;z-index:30;width:340px;max-height:calc(100vh - 24px);overflow:auto;background:var(--base);border:1px solid var(--b2);border-radius:8px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 10px rgba(0,0,0,.05),0 6px 14px rgba(0,0,0,.16);padding:16px 18px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s var(--ease),transform .15s var(--ease),visibility .15s}
+.pop.on{opacity:1;visibility:visible;transform:none}
+.pp-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pp-t{font-size:13px;font-weight:600;color:var(--t2)}
+.pp-v{font-size:22px;line-height:30px;font-weight:600;margin-top:2px}
+.pp-x{width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:var(--t3);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pp-x:hover{background:var(--bg2);color:var(--t1)}
+.pp-calc{margin-top:10px;padding:8px 10px;border-radius:4px;background:var(--bg2);font-size:12px;line-height:18px;color:var(--t2);display:flex;flex-wrap:wrap;gap:4px 8px}
+.pp-calc span{color:var(--t3);font-weight:600}
+.pp-calc em{font-style:normal;font-weight:600;color:var(--t1);width:100%}
+.pp-sub{font-size:12px;font-weight:600;color:var(--t3);margin:14px 0 6px}
+.pp-rows{display:flex;flex-direction:column;gap:6px}
+.pp-r{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:10px;align-items:center;font-size:13px}
+.pp-r .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-r .b{height:6px;border-radius:4px;background:var(--bg3);overflow:hidden}
+.pp-r .b i{display:block;height:100%;border-radius:4px;background:var(--brand)}
+.pp-r .v{font-weight:600;text-align:right;min-width:56px}
+.pp-r .v small{font-weight:400;color:var(--t3);margin-left:2px;font-size:11px}
+.pp-wk{width:100%;min-width:0;border-collapse:collapse;font-size:12px}
+.pp-wk th{height:28px;background:var(--bg1);font-size:12px;padding:0 8px;border-bottom:1px solid var(--b2)}
+.pp-wk td{height:30px;padding:0 8px;border-bottom:1px solid var(--b1)}
+.pp-note{margin-top:12px;font-size:12px;line-height:18px;color:var(--t2)}
+.pp-src{margin-top:10px;padding-top:10px;border-top:1px solid var(--b1);font-size:11px;color:var(--t3);display:flex;align-items:center;gap:6px}
+.pp-src i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+@media (max-width:1100px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}.side{display:none}
+  main{padding:16px}.hd{padding:0 16px}.hd .tabs,.hd .meta{display:none}
+  .kpis{grid-template-columns:1fr}
+}
+</style>
+<!-- UND Supabase 연결: window.claude.use('db'|'user'|'downloads') 를 Supabase로 대체 + 직원 로그인 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<style>
+#und-auth{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#F6F8FB;font-family:var(--kr,inherit)}
+#und-auth form{width:min(340px,calc(100vw - 32px));background:#fff;border-radius:12px;padding:28px 24px;border:1px solid #E1E6ED;display:flex;flex-direction:column;gap:10px}
+#und-auth h1{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-.03em;color:#15171C}
+#und-auth p{margin:0 0 6px;font-size:14px;color:#5F6878}
+#und-auth input{padding:11px 12px;border:1px solid #C8CFD8;border-radius:8px;font-size:15px}
+#und-auth button{padding:12px;border:0;border-radius:8px;background:#0955F9;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+#und-auth button:disabled{opacity:.6}
+#und-auth .err{color:#C42B2F;font-size:13px;min-height:18px;margin:0}
+#und-logout{position:fixed;right:12px;bottom:12px;z-index:9999;padding:6px 10px;border:1px solid #C8CFD8;border-radius:99px;background:#fff;color:#5F6878;font-size:12px;cursor:pointer;opacity:.8}
+</style>
+<script>
+(function () {
+  var SB_URL = 'https://srkoimuotdbjglobyegx.supabase.co';
+  var SB_KEY = 'sb_publishable_vWf1As3_efcDdda2GuWQWA_C7oHGoP_';
+  var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+  window.UND_SB = sb;
+
+  function errCode(e) {
+    if (!e) return { code: 'unavailable' };
+    if (e.code === '42501' || /row-level security|permission denied/i.test(e.message || '')) return { code: 'not_granted', message: e.message };
+    if (e.code === '54000' || /too large/i.test(e.message || '')) return { code: 'quota_exceeded', message: e.message };
+    return { code: 'unavailable', message: e.message };
+  }
+  // 아이디만 입력하면 아이디@und.local 계정으로 로그인 (메일 인증 없이 대시보드에서 만든 계정)
+  function toEmail(v) { v = v.trim().toLowerCase(); return v.indexOf('@') < 0 ? v + '@und.local' : v; }
+  function idOf(email) { return /@und\.local$/.test(email) ? email.slice(0, -10) : email; }
+  function split(path) { var i = path.indexOf('/'); return [path.slice(0, i), path.slice(i + 1)]; }
+
+  // ---- 로그인 게이트: 직원 로그인이 끝나야 db 가 열림
+  var ready = new Promise(function (resolve) {
+    function showLogin(msg) {
+      var box = document.getElementById('und-auth');
+      if (!box) {
+        box = document.createElement('div'); box.id = 'und-auth';
+        box.innerHTML = '<form><h1>UND 광고 성과</h1><p>직원 아이디로 로그인하세요</p>' +
+          '<input name="email" type="text" placeholder="아이디" autocomplete="username" autocapitalize="off" required>' +
+          '<input name="pw" type="password" placeholder="비밀번호" autocomplete="current-password" required>' +
+          '<p class="err"></p><button type="submit">로그인</button></form>';
+        document.body.appendChild(box);
+        box.querySelector('form').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var f = ev.target, btn = f.querySelector('button'), er = f.querySelector('.err');
+          btn.disabled = true; er.textContent = '';
+          sb.auth.signInWithPassword({ email: toEmail(f.email.value), password: f.pw.value }).then(function (r) {
+            btn.disabled = false;
+            if (r.error) { er.textContent = '아이디 또는 비밀번호가 맞지 않습니다'; return; }
+            check(r.data.session);
+          });
+        });
+      }
+      box.querySelector('.err').textContent = msg || '';
+    }
+    function check(session) {
+      if (!session) { showLogin(); return; }
+      sb.rpc('am_i_staff').then(function (r) {
+        if (r.error || !r.data) { sb.auth.signOut(); showLogin('등록된 직원 계정이 아닙니다 — 관리자에게 문의하세요'); return; }
+        var box = document.getElementById('und-auth'); if (box) box.remove(); document.body.classList.add('und-in');
+        if (!document.getElementById('und-logout')) {
+          var b = document.createElement('button'); b.id = 'und-logout'; b.textContent = '로그아웃 (' + idOf(session.user.email) + ')';
+          b.onclick = function () { sb.auth.signOut().then(function () { location.reload(); }); };
+          document.body.appendChild(b);
+        }
+        resolve(session);
+      });
+    }
+    function start() { sb.auth.getSession().then(function (r) { check(r.data.session); }); }
+    if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+  });
+
+  // ---- Firestore 비슷한 최소 API (앱이 쓰는 것만)
+  function collectionRef(col) {
+    return {
+      onSnapshot: function (cb, onErr) {
+        var map = {};
+        function emit() {
+          cb({ docs: Object.keys(map).map(function (id) { var v = map[id]; return { id: id, data: function () { return v; } }; }) });
+        }
+        function loadAll(from) {
+          return sb.from('docs').select('id,data').eq('collection', col).order('id').range(from, from + 999).then(function (r) {
+            if (r.error) throw r.error;
+            r.data.forEach(function (row) { map[row.id] = row.data; });
+            if (r.data.length === 1000) return loadAll(from + 1000);
+          });
+        }
+        var ch = sb.channel('docs-' + col + '-' + Math.random().toString(36).slice(2))
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'docs', filter: 'collection=eq.' + col }, function (p) {
+            if (p.eventType === 'DELETE') { if (p.old && p.old.id != null) delete map[p.old.id]; }
+            else if (p.new) map[p.new.id] = p.new.data;
+            emit();
+          })
+          .subscribe(function (status) { if (status === 'SUBSCRIBED') loadAll(0).then(emit, function (e) { onErr && onErr(errCode(e)); }); });
+        return function () { sb.removeChannel(ch); };
+      }
+    };
+  }
+  function docRef(path) {
+    var p = split(path), col = p[0], id = p[1];
+    return {
+      set: function (body) {
+        return sb.from('docs').upsert({ collection: col, id: id, data: body }).then(function (r) { if (r.error) throw errCode(r.error); });
+      },
+      delete: function () {
+        return sb.from('docs').delete().eq('collection', col).eq('id', id).then(function (r) { if (r.error) throw errCode(r.error); });
+      },
+      onSnapshot: function (cb, onErr) {
+        var ch = sb.channel('doc-' + col + '-' + id + '-' + Math.random().toString(36).slice(2))
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'docs', filter: 'collection=eq.' + col }, function (pl) {
+            var row = pl.eventType === 'DELETE' ? pl.old : pl.new;
+            if (!row || row.id !== id) return;
+            if (pl.eventType === 'DELETE') cb({ exists: false, data: function () { return undefined; } });
+            else cb({ exists: true, data: function () { return pl.new.data; } });
+          })
+          .subscribe(function (status) {
+            if (status !== 'SUBSCRIBED') return;
+            sb.from('docs').select('data').eq('collection', col).eq('id', id).maybeSingle().then(function (r) {
+              if (r.error) { onErr && onErr(errCode(r.error)); return; }
+              cb({ exists: !!r.data, data: function () { return r.data ? r.data.data : undefined; } });
+            });
+          });
+        return function () { sb.removeChannel(ch); };
+      }
+    };
+  }
+  var db = { collection: collectionRef, doc: docRef };
+  var user = { can: function () { return true; } };
+
+  window.claude = {
+    use: function (name) {
+      if (name === 'db') return ready.then(function () { return db; });
+      if (name === 'user') return ready.then(function () { return user; });
+      return Promise.resolve(null); // downloads 등은 브라우저 기본 동작 사용
+    }
+  };
+})();
+</script>
+<style>body:not(.und-in) .app,body:not(.und-in) main{visibility:hidden}</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><i>U</i>UND 관리</div>
+    <div class="mi on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>광고 성과</div>
+    <div class="mi" onclick="location.href='./'" style="cursor:pointer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 14c.6-2.6 2.6-4 5-4s4.4 1.4 5 4"/></svg>고객</div>
+    <div class="mi" onclick="location.href='./'" style="cursor:pointer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>예약 캘린더</div>
+    <div class="mi" onclick="location.href='./'" style="cursor:pointer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h10M3 8h10M3 13h6"/></svg>변경 기록</div>
+    <small>광고 관리</small>
+    <div class="mi" onclick="location.href='./'" style="cursor:pointer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 13V3M2 13h12M5 10l3-3 2 2 4-4"/></svg>매체별 상세</div>
+    <div class="mi" onclick="location.href='./'" style="cursor:pointer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2.5h7l3 3v8H3z"/><path d="M6 8.5h4M6 11h4"/></svg>수동 입력 (당근·인플루언서)</div>
+    <div class="mi" onclick="location.href='./'" style="cursor:pointer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg>설정</div>
+  </aside>
+
+  <div>
+    <header class="hd">
+      <h1>광고 성과</h1>
+      <div class="tabs"><div class="tab">이번 주</div><div class="tab on">이번 달</div><div class="tab">지난달</div><div class="tab">기간 선택</div></div>
+      <div class="sp"></div>
+      <span class="meta num">12월 1일 ~ 12월 19일 · 오늘 오전 9:00 갱신</span>
+      <button class="btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5v3h-3"/></svg>갱신</button>
+    </header>
+
+    <main>
+      <div class="mock"><span class="tag s red">목업</span><span><b>숫자는 모두 예시입니다.</b> 화면 구성과 판단 기준 확인용이며, 실제 연결 시 CRM·광고 API 값으로 바뀝니다.</span></div>
+
+      <!-- ① 전환 흐름 (큰 맥락) -->
+      <section>
+        <div class="sec-h"><h2>고객 흐름 · 전환율 체크</h2><p>광고 노출부터 쇼룸 방문까지, 단계마다 목표와 비교</p><span class="hint">항목을 누르면 세부 데이터</span>
+          </div>
+        <div class="card">
+          <div class="flow-wrap">
+          <div class="flow">
+            <div class="box" data-pop="f-impr"><div class="st">STEP 1 · 인지</div><div class="n">광고 노출 수</div><div class="v num">34만<small>회</small></div></div>
+            <div class="box" data-pop="f-visit"><div class="st">STEP 2 · 관심</div><div class="n">홈페이지 방문자</div><div class="v num">1,147<small>명</small></div></div>
+            <div class="box" data-pop="f-rt"><div class="st">STEP 3 · 고려</div><div class="n">리타겟팅 조회수</div><div class="v num">3만<small>회</small></div></div>
+            <div class="box" data-pop="f-lead"><div class="st">STEP 4 · 전환</div><div class="n">상담 신청</div><div class="v num">17<small>건</small></div></div>
+            <div class="box end" data-pop="f-show"><div class="st">STEP 5 · 방문</div><div class="n">쇼룸 방문</div><div class="v num">9<small>건</small></div></div>
+            <div class="cv ok" data-pop="c-1"><div class="k">노출 → 방문</div><div class="r"><b class="num">3.4명</b><span>노출 1,000회당</span></div><div class="g num">목표 2.6명<em>달성</em></div></div>
+            <div class="cv mid" data-pop="c-2"><div class="k">방문 → 리타겟팅</div><div class="r"><b class="num">26번</b><span>방문자 1명당</span></div><div class="g num">목표 20~30번<em>적정</em></div></div>
+            <div class="cv bad" data-pop="c-3"><div class="k">리타겟팅 → 신청</div><div class="r"><b class="num">5.7건</b><span>1만 회당</span></div><div class="g num">목표 7건<em>미달</em></div></div>
+            <div class="cv ok" data-pop="c-4"><div class="k">신청 → 쇼룸 방문</div><div class="r"><b>2명 중 1명</b></div><div class="g">목표 3명 중 1명<em>달성</em></div></div>
+          </div>
+          </div>
+          <div class="flow-ft"><span class="tag s red">막힌 구간</span><span><b>리타겟팅 → 상담 신청.</b> 다시 보여주는 횟수는 충분하지만 신청으로 이어지지 않습니다. 리타겟팅 광고에 방문 혜택을 넣어 바꿉니다.</span></div>
+        </div>
+      </section>
+
+      <!-- ② KPI -->
+      <section>
+        <div class="sec-h"><h2>이번 달 한눈에</h2><p>12월 광고 예산 2,000,000원 기준 · 네이버 기존 광고 별도</p></div>
+        <div class="kpis">
+          <div class="card kpi" data-pop="k-spend">
+            <div class="l">쓴 광고비<span class="jd mid">계획대로</span></div>
+            <div class="v num">1,120,000<small>원</small></div>
+            <div class="bar"><i style="width:56%"></i></div>
+            <div class="s num">2,000,000원 중 <b>56%</b> · 오늘까지 계획 61%</div>
+          </div>
+          <div class="card kpi" data-pop="k-lead">
+            <div class="l">상담 신청<span class="jd ok">목표 이상</span></div>
+            <div class="v num">17<small>건</small></div>
+            <div class="s num">신청 1건에 <b>65,900원</b> · 목표 10만 원 이하</div>
+            <div class="s dim">메타 신청서 10 · 홈페이지 7</div>
+          </div>
+          <div class="card kpi" data-pop="k-show">
+            <div class="l">쇼룸 방문<span class="jd ok">목표 이상</span></div>
+            <div class="v num">9<small>건</small></div>
+            <div class="s num">신청한 사람 <b>2명 중 1명</b>이 방문</div>
+            <div class="s dim num">방문 1건에 124,400원</div>
+          </div>
+          <div class="card kpi" data-pop="k-deal">
+            <div class="l">계약<span class="jd mid">목표 수준</span></div>
+            <div class="v num">3<small>건</small></div>
+            <div class="s num">방문한 사람 <b>3명 중 1명</b>이 계약</div>
+            <div class="s dim">계약 1건에 373,300원</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ③ channel table -->
+      <section>
+        <div class="sec-h"><h2>매체별 성적표</h2><p>매체마다 맡은 단계의 일을 잘하고 있는지로 판단합니다</p><div class="sync"><i></i>마지막 갱신 <b class="num">12월 19일 오전 9:00</b><span>광고 매체 매일 오전 9시 자동 · 당근·인플루언서 수동 입력</span></div></div>
+        <div class="card">
+          <div class="tw">
+          <table>
+            <thead><tr>
+              <th>매체</th><th>쓴 돈 / 예산</th><th class="r">본 사람</th><th class="r">들어온 사람</th><th class="r">상담 신청</th><th class="r">쇼룸 방문</th><th class="r">이 단계 효율</th><th>판정</th><th>데이터 기준</th>
+            </tr></thead>
+            <tbody>
+              <tr class="grp"><td colspan="9"><div class="gt">01 넓게 노출<span class="tag s blue">인지</span><em>기준 · 1,000명에게 보이는 데 드는 돈 (목표 3,500원 이하)</em></div></td></tr>
+              <tr class="row" data-pop="r-inf">
+                <td><div class="ch"><i style="background:#917FBC"></i>인플루언서 릴스</div></td>
+                <td><div class="sbar num"><div class="bar"><i style="width:50%"></i></div>500,000 / 1,000,000</div></td>
+                <td class="r num">180,000</td><td class="r num">210</td><td class="r num">2</td><td class="r num">2</td>
+                <td class="r num eff">2,800원<small>1,000명당</small></td>
+                <td><span class="jd ok">목표 이상</span></td>
+                <td><div class="upd old"><b>12/16</b>수동 입력 · <span>3일 전</span></div></td>
+              </tr>
+              <tr class="row" data-pop="r-dg">
+                <td><div class="ch"><i style="background:#B78D73"></i>당근</div></td>
+                <td><div class="sbar num"><div class="bar"><i style="width:64%"></i></div>160,000 / 250,000</div></td>
+                <td class="r num">42,000</td><td class="r num">380</td><td class="r num">0</td><td class="r num">1</td>
+                <td class="r num eff">3,800원<small>1,000명당</small></td>
+                <td><span class="jd mid">목표 수준</span></td>
+                <td><div class="upd"><b>12/18</b>수동 입력 · 1일 전</div></td>
+              </tr>
+
+              <tr class="grp"><td colspan="9"><div class="gt">02 홈페이지 유입<span class="tag s blue">관심</span><em>기준 · 1명 데려오는 데 드는 돈 (목표 800원 이하)</em></div></td></tr>
+              <tr class="row" data-pop="r-mt">
+                <td><div class="ch"><i style="background:#6097CA"></i>META 트래픽</div></td>
+                <td><div class="sbar num"><div class="bar"><i style="width:68%"></i></div>170,000 / 250,000</div></td>
+                <td class="r num">61,000</td><td class="r num">470</td><td class="r num">3</td><td class="r num">2</td>
+                <td class="r num eff">362원<small>1명당</small></td>
+                <td><span class="jd ok">목표 이상</span></td>
+                <td><div class="upd"><b>12/19 09:00</b>자동</div></td>
+              </tr>
+              <tr class="row" data-pop="r-gs">
+                <td><div class="ch"><i style="background:#70B187"></i>구글 검색</div></td>
+                <td><div class="sbar num"><div class="bar"><i style="width:63%"></i></div>50,000 / 80,000</div></td>
+                <td class="r num">1,900</td><td class="r num">62</td><td class="r num">1</td><td class="r num">1</td>
+                <td class="r num eff">806원<small>1명당</small></td>
+                <td><span class="jd mid">목표 수준</span></td>
+                <td><div class="upd"><b>12/19 09:00</b>자동</div></td>
+              </tr>
+              <tr class="row" data-pop="r-nv">
+                <td><div class="ch"><i style="background:#7F955E"></i>네이버 검색 <span class="tag s">별도 예산</span></div></td>
+                <td class="dim num">210,000 · 기존 운영</td>
+                <td class="r num">8,400</td><td class="r num">95</td><td class="r num">2</td><td class="r num">2</td>
+                <td class="r num eff">2,210원<small>1명당</small></td>
+                <td><span class="jd bad">목표 미달</span></td>
+                <td><div class="upd"><b>12/19 09:00</b>자동</div></td>
+              </tr>
+
+              <tr class="grp"><td colspan="9"><div class="gt">03 따라가며 재노출 · 상담 신청 수집<span class="tag s blue">고려 → 전환</span><em>기준 · 상담 신청 1건에 드는 돈 (목표 30,000원 이하)</em></div></td></tr>
+              <tr class="row" data-pop="r-ml">
+                <td><div class="ch"><i style="background:#1890FF"></i>META 리드</div></td>
+                <td><div class="sbar num"><div class="bar"><i style="width:64%"></i></div>160,000 / 250,000</div></td>
+                <td class="r num">25,000</td><td class="r dim">신청서</td><td class="r num">10</td><td class="r num">3</td>
+                <td class="r num eff">16,000원<small>신청 1건</small></td>
+                <td><span class="jd ok">목표 이상</span></td>
+                <td><div class="upd"><b>12/19 09:00</b>자동</div></td>
+              </tr>
+              <tr class="row" data-pop="r-gr">
+                <td><div class="ch"><i style="background:#66B1BC"></i>구글 리타겟 · 유튜브</div></td>
+                <td><div class="sbar num"><div class="bar"><i style="width:67%"></i></div>80,000 / 120,000</div></td>
+                <td class="r num">30,000</td><td class="r num">25</td><td class="r num">1</td><td class="r num">0</td>
+                <td class="r num eff">80,000원<small>신청 1건</small></td>
+                <td><span class="jd bad">목표 미달</span></td>
+                <td><div class="upd"><b>12/19 09:00</b>자동</div></td>
+              </tr>
+
+              <tr class="tot">
+                <td>200만 원 예산 합계</td><td class="num">1,120,000 / 2,000,000</td>
+                <td class="r num">339,900</td><td class="r num">1,147</td><td class="r num">17</td><td class="r num">9</td>
+                <td class="r num">65,900원<small class="dim" style="display:block;font-size:11px;font-weight:400;line-height:14px">신청 1건</small></td><td></td>
+              <td></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="tbl-ft">데이터 기준 · 자동 = 그날 오전 9시 수집(전날까지 실적), 수동 = 담당자 입력일 · 3일 넘으면 주황 · 판정 기준 · 목표 이상: 단계 목표보다 싸게 일함 / 목표 수준: 목표 ±10% / 목표 미달: 목표보다 비쌈 · 행을 누르면 주간 추이와 해당 매체로 들어온 고객 목록이 펼쳐집니다</div>
+        </div>
+      </section>
+
+      <!-- ⑥ 일별 추이 -->
+      <section>
+        <div class="card tc">
+          <div class="tc-h">
+            <div><div class="t">UND를 직접 찾아오는 사람이 늘고 있나</div><div class="d">최근 30일 · 하루 단위 · 숫자는 최근 7일 하루 평균</div></div>
+            <div class="leg" id="leg"></div>
+          </div>
+          <div class="chartbox" id="chartbox"><svg id="trend"></svg><div class="hov" id="hov"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ── 데이터 연동 시 이 객체만 교체 (GA4 일별: 자연검색 유입 / 전체 방문자) ── */
+window.UND_DAILY = (function(){
+  var dates=[], organic=[], visits=[], start=new Date(2026,10,20);
+  var seed=7; function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
+  for(var i=0;i<30;i++){
+    var d=new Date(start); d.setDate(start.getDate()+i); dates.push(d);
+    var wk=(d.getDay()===0||d.getDay()===6)?1.2:1, ad=i>=11?1:0;
+    organic.push(Math.round((9+i*0.35+ad*3)*wk+rnd()*5));
+    visits.push(Math.round((22+ad*(30+i*1.1))*wk+rnd()*14));
+  }
+  return {dates:dates, events:[{date:new Date(2026,11,1),label:'12월 광고 시작'}],
+    series:[
+      {key:'visits', name:'홈페이지 방문자', unit:'명', color:'#1890FF', data:visits, area:true},
+      {key:'organic', name:'자연검색 유입', unit:'명', color:'#35AAAA', data:organic}
+    ]};
+})();
+
+(function(){
+  var D=window.UND_DAILY, svg=document.getElementById('trend'), box=document.getElementById('chartbox'), hov=document.getElementById('hov');
+  var DAYS=['일','월','화','수','목','금','토'];
+  function md(d){return (d.getMonth()+1)+'/'+d.getDate()}
+  function mean(a,f,t){var s=0;for(var i=f;i<t;i++)s+=a[i];return s/(t-f)}
+  function curve(p){
+    var d='M'+p[0][0]+','+p[0][1];
+    for(var i=0;i<p.length-1;i++){var p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2,t=.18;
+      d+=' C'+(p1[0]+(p2[0]-p0[0])*t).toFixed(1)+','+(p1[1]+(p2[1]-p0[1])*t).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])*t).toFixed(1)+','+(p2[1]-(p3[1]-p1[1])*t).toFixed(1)+' '+p2[0]+','+p2[1];}
+    return d;
+  }
+  document.getElementById('leg').innerHTML=D.series.map(function(s){
+    var n=s.data.length,l=mean(s.data,n-7,n),p=mean(s.data,n-14,n-7),c=(l/p-1)*100;
+    var cls=c>=10?'up':c<=-10?'dn':'fl', word=c>=10?'오르는 중':c<=-10?'내려가는 중':'비슷함';
+    return '<div class="lgi"><div class="nm"><i style="background:'+s.color+'"></i>'+s.name+'</div><div class="vv"><b class="num">'+Math.round(l)+'</b><small>명 / 일</small></div><div class="cg '+cls+' num">'+(c>=0?'▲ ':'▼ ')+Math.abs(c).toFixed(0)+'% · '+word+'</div></div>';
+  }).join('');
+
+  function render(){
+    var W=box.clientWidth,H=280,pl=36,pr=16,pt=16,pb=28,n=D.dates.length;
+    var mx=0;D.series.forEach(function(s){mx=Math.max(mx,Math.max.apply(null,s.data))});
+    var step=mx>100?50:mx>40?20:10, max=Math.ceil(mx*1.1/step)*step;
+    var x=function(i){return pl+(W-pl-pr)*i/(n-1)}, y=function(v){return pt+(H-pt-pb)*(1-v/max)};
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var g='<defs>'+D.series.map(function(s){return '<linearGradient id="gr-'+s.key+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+s.color+'" stop-opacity=".16"/><stop offset="1" stop-color="'+s.color+'" stop-opacity="0"/></linearGradient>'}).join('')+'</defs>';
+    for(var v=0;v<=max;v+=step){g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--b2)"'+(v?' stroke-dasharray="2 4"':'')+'/><text class="ax" x="'+(pl-10)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>'}
+    for(var i=0;i<n-3;i+=7){g+='<text class="ax" x="'+x(i)+'" y="'+(H-8)+'" text-anchor="'+(i?'middle':'start')+'">'+md(D.dates[i])+'</text>'}
+    g+='<text class="ax" x="'+x(n-1)+'" y="'+(H-8)+'" text-anchor="end">'+md(D.dates[n-1])+'</text>';
+    D.events.forEach(function(e){var i=-1;D.dates.forEach(function(d,k){if(d.toDateString()===e.date.toDateString())i=k});if(i<0)return;var xx=x(i);
+      g+='<line x1="'+xx+'" x2="'+xx+'" y1="'+(pt+18)+'" y2="'+(H-pb)+'" stroke="var(--b3)" stroke-dasharray="3 3"/>'
+       +'<rect x="'+(xx-46)+'" y="'+(pt-4)+'" width="92" height="20" rx="4" fill="var(--bg3)"/><text x="'+xx+'" y="'+(pt+10)+'" text-anchor="middle" font-size="11" font-weight="600" fill="var(--t2)" style="font-family:var(--f)">'+e.label+'</text>'});
+    D.series.forEach(function(s){
+      var p=s.data.map(function(v,i){return [+x(i).toFixed(1),+y(v).toFixed(1)]}), d=curve(p);
+      if(s.area)g+='<path d="'+d+' L'+x(n-1)+','+(H-pb)+' L'+x(0)+','+(H-pb)+' Z" fill="url(#gr-'+s.key+')"/>';
+      g+='<path d="'+d+'" fill="none" stroke="'+s.color+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+      var l=p[n-1];g+='<circle cx="'+l[0]+'" cy="'+l[1]+'" r="4.5" fill="var(--base)" stroke="'+s.color+'" stroke-width="2.5"/>';
+    });
+    g+='<g id="hx" style="display:none"><line id="hl" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--b3)"/>'+D.series.map(function(s){return '<circle class="hd" r="5" fill="'+s.color+'" stroke="var(--base)" stroke-width="2"/>'}).join('')+'</g>';
+    g+='<rect id="hit" x="'+pl+'" y="0" width="'+(W-pl-pr)+'" height="'+H+'" fill="transparent"/>';
+    svg.innerHTML=g;
+    var hit=svg.querySelector('#hit'),hx=svg.querySelector('#hx'),hl=svg.querySelector('#hl'),hd=svg.querySelectorAll('.hd');
+    hit.addEventListener('mousemove',function(ev){
+      var r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((ev.clientX-r.left-pl)/(W-pl-pr)*(n-1)))),xx=x(i);
+      hx.style.display='';hl.setAttribute('x1',xx);hl.setAttribute('x2',xx);
+      D.series.forEach(function(s,k){hd[k].setAttribute('cx',xx);hd[k].setAttribute('cy',y(s.data[i]))});
+      hov.innerHTML='<div class="dt">'+md(D.dates[i])+' ('+DAYS[D.dates[i].getDay()]+')</div>'+D.series.map(function(s){return '<div class="rw"><span><i style="background:'+s.color+'"></i>'+s.name+'</span><b class="num">'+s.data[i]+s.unit+'</b></div>'}).join('');
+      var left=xx+16; if(left+hov.offsetWidth>W)left=xx-16-hov.offsetWidth;
+      hov.style.transform='translate('+left+'px,'+Math.max(0,y(D.series[0].data[i])-30)+'px)';hov.style.opacity=1;
+    });
+    hit.addEventListener('mouseleave',function(){hx.style.display='none';hov.style.opacity=0});
+  }
+  render(); var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(render,120)});
+})();
+</script>
+<div class="pop" id="pop" role="dialog"></div>
+<script>
+/* ── 미니 팝업: 항목별 세부 데이터 (연동 시 이 객체를 실제 값으로 생성) ── */
+window.UND_POP = {
+  'f-impr':{t:'광고 노출 수',v:'339,900회',sub:'매체별 노출',rows:[['인플루언서 릴스',180000],['META 트래픽',61000],['당근',42000],['구글 리타겟·유튜브',30000],['META 리드',25000],['구글 검색',1900]],unit:'회',note:'네이버 검색 노출 8,400회는 별도 예산이라 제외',src:'META·구글 API 자동 / 당근·인플루언서 수동 · 12/19 09:00'},
+  'f-visit':{t:'홈페이지 방문자',v:'1,147명',sub:'어디서 들어왔나',rows:[['META 트래픽',470],['당근',380],['인플루언서 릴스',210],['구글 검색',62],['구글 리타겟',25]],unit:'명',note:'네이버 검색 유입 95명 별도 · 광고 아닌 자연검색 유입은 아래 그래프',src:'GA4 · UTM 기준 · 12/19 09:00'},
+  'f-rt':{t:'리타겟팅 조회수',v:'30,000회',sub:'누구에게 다시 보여줬나',rows:[['홈페이지 방문 후 이탈',14000],['제품 상세 본 사람',10000],['예약 직전 이탈',6000]],unit:'회',note:'구글 디스플레이 21,000회 · 유튜브 9,000회',src:'구글애즈 API · 12/19 09:00'},
+  'f-lead':{t:'상담 신청',v:'17건',sub:'어디서 신청했나',rows:[['META 신청서',10],['홈페이지 · META 트래픽',3],['홈페이지 · 인플루언서',2],['홈페이지 · 구글 검색',1],['홈페이지 · 구글 리타겟',1]],unit:'건',note:'TM 연락 완료 15건 · 미연락 2건',src:'CRM 고객 목록 · 실시간'},
+  'f-show':{t:'쇼룸 방문',v:'9건',sub:'어느 매체 고객이 왔나',rows:[['META 리드',3],['META 트래픽',2],['인플루언서 릴스',2],['당근',1],['구글 검색',1]],unit:'건',note:'남양주 쇼룸 6 · 무극 갤러리 3 · 예약 후 노쇼 2건',src:'CRM 예약 캘린더 · 실시간'},
+  'c-1':{t:'노출 → 방문',v:'1,000회당 3.4명',calc:'1,147명 ÷ 339,900회 × 1,000',goal:'목표 2.6명 · 달성',sub:'매체별 (1,000회당 방문)',rows:[['당근',9.0],['META 트래픽',7.7],['인플루언서 릴스',1.2],['구글 리타겟',0.8]],unit:'명',dec:1,note:'인플루언서는 노출 대비 방문이 낮지만 인지용이라 정상 범위'},
+  'c-2':{t:'방문 → 리타겟팅',v:'1명당 26번',calc:'30,000회 ÷ 1,147명',goal:'목표 20~30번 · 적정',sub:'대상별 1명당 재노출',rows:[['예약 직전 이탈',38],['제품 상세 본 사람',27],['홈페이지 방문 후 이탈',22]],unit:'번',note:'30번을 넘으면 같은 사람에게 너무 자주 보여 피로도가 생김'},
+  'c-3':{t:'리타겟팅 → 신청',v:'1만 회당 5.7건',calc:'17건 ÷ 30,000회 × 10,000',goal:'목표 7건 · 미달',sub:'대상별 1만 회당 신청',rows:[['예약 직전 이탈',11.7],['제품 상세 본 사람',5.0],['홈페이지 방문 후 이탈',2.9]],unit:'건',dec:1,note:'예약 직전 이탈 대상만 목표 이상 → 나머지 대상 예산 줄이기'},
+  'c-4':{t:'신청 → 쇼룸 방문',v:'2명 중 1명 (53%)',calc:'9건 ÷ 17건',goal:'목표 3명 중 1명 · 달성',sub:'신청 경로별 방문율',rows:[['META 신청서',30],['홈페이지 신청',86]],unit:'%',note:'홈페이지에서 직접 신청한 고객이 방문으로 훨씬 잘 이어짐'},
+  'k-spend':{t:'쓴 광고비',v:'1,120,000원',sub:'매체별 집행',rows:[['인플루언서 릴스',500000],['META 트래픽',170000],['당근',160000],['META 리드',160000],['구글 리타겟',80000],['구글 검색',50000]],unit:'원',note:'예비비 50,000원 미사용 · 네이버 210,000원 별도',src:'매체 API·수동 입력 · 12/19 09:00'},
+  'k-lead':{t:'상담 신청',v:'17건',sub:'주차별',rows:[['12/1~12/7',4],['12/8~12/14',7],['12/15~12/19',6]],unit:'건',note:'신청 1건 65,900원 · 목표 10만 원 이하',src:'CRM · 실시간'},
+  'k-show':{t:'쇼룸 방문',v:'9건',sub:'쇼룸별',rows:[['남양주 쇼룸',6],['무극 갤러리 (강남)',3]],unit:'건',note:'예약 11건 중 9건 방문 · 노쇼 2건',src:'CRM 예약 캘린더 · 실시간'},
+  'k-deal':{t:'계약',v:'3건',sub:'어느 매체 고객인가',rows:[['META 리드',2],['인플루언서 릴스',1]],unit:'건',note:'방문 9건 중 3건 계약 · 상담 중 2건',src:'CRM 계약 상태 · 실시간'},
+  'r-inf':{t:'인플루언서 릴스',v:'500,000원',sub:'콘텐츠별 조회',rows:[['뭉슈 · 12/6 업로드',180000],['초이네 · 12/20 업로드 예정',0]],unit:'회',wk:[['12/1~7',0,'-'],['12/8~14',152000,'1'],['12/15~19',28000,'1']],note:'저장 2,140 · 프로필 방문 1,830 · 전용 링크 클릭 210',src:'수동 입력 (인사이트 캡처) · 12/16'},
+  'r-dg':{t:'당근',v:'160,000원',sub:'소재별 클릭',rows:[['방문 혜택 쿠폰형',230],['쇼룸 사진형',150]],unit:'회',wk:[['12/1~7',120,'0'],['12/8~14',160,'0'],['12/15~19',100,'0']],note:'반경: 남양주·구리·하남 · 신청 0건, 방문 1건',src:'수동 입력 · 12/18'},
+  'r-mt':{t:'META 트래픽',v:'170,000원',sub:'소재별 유입',rows:[['가죽 클로즈업 영상',260],['쇼룸 전경 캐러셀',150],['신혼 거실 이미지',60]],unit:'명',wk:[['12/1~7',120,'1'],['12/8~14',190,'1'],['12/15~19',160,'1']],note:'클릭률 0.77% · 1명당 362원',src:'META API · 12/19 09:00'},
+  'r-gs':{t:'구글 검색',v:'50,000원',sub:'키워드별 클릭',rows:[['UND 가구',24],['유엔디 소파',18],['남양주 소파 매장',12],['가죽소파 쇼룸',8]],unit:'회',wk:[['12/1~7',18,'0'],['12/8~14',24,'1'],['12/15~19',20,'0']],note:'브랜드 검색 → 예약 페이지 바로 연결',src:'구글애즈 API · 12/19 09:00'},
+  'r-nv':{t:'네이버 검색 (기존)',v:'210,000원',sub:'키워드별 클릭',rows:[['남양주가구단지',41],['UND가구',28],['가죽소파',16],['소파매장',10]],unit:'회',wk:[['12/1~7',30,'1'],['12/8~14',35,'1'],['12/15~19',30,'0']],note:'1명당 2,210원 · 일반 키워드 단가가 높음',src:'네이버 검색광고 API · 12/19 09:00'},
+  'r-ml':{t:'META 리드',v:'160,000원',sub:'소재별 신청',rows:[['쇼룸 방문 혜택',6],['가죽 비교 카드',3],['신혼 패키지',1]],unit:'건',wk:[['12/1~7',2,'0'],['12/8~14',5,'2'],['12/15~19',3,'1']],note:'신청 1건 16,000원 · 신청서 구매 시기 "3개월 내" 7건',src:'META API · 12/19 09:00'},
+  'r-gr':{t:'구글 리타겟·유튜브',v:'80,000원',sub:'대상별 신청',rows:[['예약 직전 이탈',1],['제품 상세 본 사람',0],['홈페이지 방문 후 이탈',0]],unit:'건',wk:[['12/1~7',0,'0'],['12/8~14',1,'0'],['12/15~19',0,'0']],note:'노출 30,000회 · 클릭 25 · 신청 1건 80,000원',src:'구글애즈 API · 12/19 09:00'}
+};
+(function(){
+  var P=window.UND_POP, pop=document.getElementById('pop'), cur=null;
+  function fmt(v,dec){return dec?v.toFixed(dec):Math.round(v).toLocaleString()}
+  function html(d){
+    var mx=Math.max.apply(null,d.rows.map(function(r){return r[1]}))||1;
+    var h='<div class="pp-h"><div><div class="pp-t">'+d.t+'</div><div class="pp-v num">'+d.v+'</div></div><button class="pp-x" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>';
+    if(d.calc)h+='<div class="pp-calc"><span>계산</span>'+d.calc+'<em>'+d.goal+'</em></div>';
+    h+='<div class="pp-sub">'+d.sub+'</div><div class="pp-rows">'+d.rows.map(function(r){
+      return '<div class="pp-r"><span class="l">'+r[0]+'</span><span class="b"><i style="width:'+Math.max(2,r[1]/mx*100)+'%"></i></span><span class="v num">'+fmt(r[1],d.dec)+'<small>'+d.unit+'</small></span></div>'}).join('')+'</div>';
+    if(d.wk)h+='<div class="pp-sub">주차별</div><table class="pp-wk"><tr><th>기간</th><th class="r">'+(d.sub.replace(/.*별 /,''))+'</th><th class="r">방문</th></tr>'+d.wk.map(function(w){return '<tr><td>'+w[0]+'</td><td class="r num">'+(typeof w[1]==='number'?w[1].toLocaleString():w[1])+'</td><td class="r num">'+w[2]+'</td></tr>'}).join('')+'</table>';
+    if(d.note)h+='<div class="pp-note">'+d.note+'</div>';
+    if(d.src)h+='<div class="pp-src"><i></i>'+d.src+'</div>';
+    return h;
+  }
+  function place(el){
+    var r=el.getBoundingClientRect(), pw=pop.offsetWidth, ph=pop.offsetHeight, m=8;
+    var left=r.left+r.width/2-pw/2; left=Math.max(12,Math.min(left,innerWidth-pw-12));
+    var top=r.bottom+m; if(top+ph>innerHeight-12) top=Math.max(12,r.top-ph-m);
+    pop.style.left=left+'px'; pop.style.top=top+'px';
+  }
+  function open(el){
+    var d=P[el.dataset.pop]; if(!d)return;
+    if(cur===el){close();return}
+    if(cur)cur.classList.remove('pop-on');
+    cur=el; el.classList.add('pop-on');
+    pop.innerHTML=html(d); pop.classList.add('on'); place(el);
+    pop.querySelector('.pp-x').onclick=close;
+  }
+  function close(){pop.classList.remove('on'); if(cur)cur.classList.remove('pop-on'); cur=null}
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-pop]');
+    if(el){open(el);return}
+    if(!e.target.closest('#pop'))close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  window.addEventListener('scroll',function(){if(cur)place(cur)},true);
+  window.addEventListener('resize',function(){if(cur)place(cur)});
+})();
+</script>
+
+</body>
+</html>
