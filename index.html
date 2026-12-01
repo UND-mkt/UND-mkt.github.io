@@ -1336,6 +1336,7 @@ window.UND_POP = {
   'r-ml':{t:'META 리드',v:'160,000원',sub:'소재별 신청',rows:[['쇼룸 방문 혜택',6],['가죽 비교 카드',3],['신혼 패키지',1]],unit:'건',wk:[['12/1~7',2,'0'],['12/8~14',5,'2'],['12/15~19',3,'1']],note:'신청 1건 16,000원 · 신청서 구매 시기 "3개월 내" 7건',src:'META API · 12/19 09:00'},
   'r-gr':{t:'구글 리타겟·유튜브',v:'80,000원',sub:'대상별 신청',rows:[['예약 직전 이탈',1],['제품 상세 본 사람',0],['홈페이지 방문 후 이탈',0]],unit:'건',wk:[['12/1~7',0,'0'],['12/8~14',1,'0'],['12/15~19',0,'0']],note:'노출 30,000회 · 클릭 25 · 신청 1건 80,000원',src:'구글애즈 API · 12/19 09:00'}
 };
+/* 쇼룸 방문은 이 날짜부터만 집계(이전 기록은 0건 처리, 사용자 요청 2026-12-01) */ window.UND_VIS_FROM='2026-12-01';
 window.UNDAdv = (function(){
   /* 광고 성과 — 실데이터. 광고·GA = docs adstats/daily (und_ads_collect.py가 매일 올림), 신청·방문·계약 = CRM 고객 기록 */
   var DAYS=['일','월','화','수','목','금','토'];
@@ -1385,7 +1386,7 @@ window.UNDAdv = (function(){
         else{o.crm.inn++;if(/meta|메타|페이스북|인스타/i.test(src))o.crm.meta++;else if(/홈페이지|아임웹|웹/.test(src))o.crm.home++;else o.crm.etc++;if(c.rsv&&c.rsv.date&&c.visit!=='취소')o.crm.rsv++}
       }
       var vd=day(c.visitAt||(c.rsv&&c.rsv.date));
-      if(c.visit==='방문'&&vd&&inR(vd)){o.crm.vis++;o.crm.visBy[src]=(o.crm.visBy[src]||0)+1}
+      if(c.visit==='방문'&&vd&&vd>=(window.UND_VIS_FROM||'')&&inR(vd)){o.crm.vis++;o.crm.visBy[src]=(o.crm.visBy[src]||0)+1}
       var cd=day(c.cresAt||c.visitAt);
       if(c.cres==='계약'&&cd&&inR(cd)){o.crm.con++;o.crm.conBy[src]=(o.crm.conBy[src]||0)+1}
     });
