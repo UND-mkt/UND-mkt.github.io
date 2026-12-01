@@ -1117,6 +1117,153 @@ table.list{border-top:0}
 .adv .pop{border-radius:10px;box-shadow:0 7px 28px rgba(0,0,0,.18);border:0}
 @media (max-width:900px){.views{padding:16px 12px 88px}.top{padding-inline:16px;min-height:60px}.brand{height:64px}}
 </style>
+<style id="hub-dash">
+/* ───── 광고 성과(.adv) = 포켓 마케팅 허브 첫 대시보드 디자인·모션 ───── */
+.adv{--hk:#15181d;--hk2:#4b5563;--hk3:#8a94a6;--hl:#e9edf3;--hb:#0955f9;--hg:#12b886;--hy:#f0a020;--hr:#e8323f;
+  --hsh:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05);
+  --e-std:cubic-bezier(.2,0,0,1);--e-in:cubic-bezier(.05,.7,.1,1);--sine:cubic-bezier(.37,0,.63,1);
+  gap:14px!important;letter-spacing:-.02em}
+.adv .num{font-family:'Poppins','Pretendard',sans-serif}
+/* 기간 탭 = 허브 세그먼트 */
+.adv .bar2{margin-bottom:2px}
+.adv .tabs{height:auto!important;padding:3px;border-radius:11px;background:#fff;box-shadow:var(--hsh);gap:0!important}
+.adv .tab{height:auto!important;padding:6px 14px!important;border-radius:8px!important;font-size:12.5px;color:var(--hk3)!important;transition:background .15s,color .15s}
+.adv .tab:hover{background:#f3f6fa!important}
+.adv .tab.on{background:var(--hk)!important;color:#fff!important}
+.adv .meta{font-size:11.5px;color:var(--hk3)}
+/* 목업 안내 = 허브 대기 배너 */
+.adv .mock{border:0!important;border-radius:12px!important;background:#fff7e8!important;color:#8a5a00!important;font-size:12.5px;padding:12px 14px!important}
+.adv .mock b{color:#8a5a00!important}
+/* 섹션 제목 */
+.adv .sec-h{margin:8px 0 10px}
+.adv .sec-h h2{font-size:15px!important;font-weight:700!important;color:var(--hk)}
+.adv .sec-h p{font-size:11.5px;color:var(--hk3)}
+.adv .hint{font-size:11px;color:var(--hk3)}
+/* 카드 */
+.adv .card{border:0!important;border-radius:18px!important;background:#fff!important;box-shadow:var(--hsh);transition:transform .2s var(--e-std),box-shadow .2s var(--e-std)}
+/* ── 퍼널 단계 = 허브 .fs ── */
+.adv .flow{padding:20px 22px!important;column-gap:30px!important}
+.adv .box{border:0!important;border-radius:14px!important;background:#f6f8fb!important;padding:14px 14px 16px!important;overflow:visible;isolation:isolate}
+.adv .box::before{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;border-radius:0 0 14px 14px;z-index:-1;
+  background:linear-gradient(180deg,rgba(9,85,249,.10),rgba(9,85,249,.04));border-top:2px solid rgba(9,85,249,.25);transform-origin:bottom}
+.adv .box:nth-child(1)::before{height:88%}.adv .box:nth-child(2)::before{height:70%}.adv .box:nth-child(3)::before{height:56%}.adv .box:nth-child(4)::before{height:40%}
+.adv .box .stp{font-size:10.5px!important;color:var(--hk3)!important;font-weight:700}
+.adv .box .n{font-size:12.5px!important;font-weight:700!important;color:var(--hk2)}
+.adv .box .v{font-size:26px!important;line-height:34px!important;margin-top:18px!important;color:var(--hk)}
+.adv .box .v small{font-family:'Pretendard';font-size:12.5px!important;font-weight:600!important;color:var(--hk3)!important}
+.adv .box:not(:nth-child(5))::after{opacity:.5}
+.adv .box.end{background:var(--hb)!important;color:#fff}
+.adv .box.end::before{height:60%;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border-top-color:rgba(255,255,255,.35)}
+.adv .box.end .stp,.adv .box.end .n,.adv .box.end .v small{color:rgba(255,255,255,.8)!important}
+.adv .box.end .v{color:#fff!important}
+/* 단계 사이 전환율 = 허브 .fa 알약 */
+.adv .cv{background:#fff!important;border-radius:14px!important;box-shadow:inset 0 0 0 1px var(--hl);padding:11px 14px!important}
+.adv .cv::before{background:#d5dbe5!important;border-left:0}
+.adv .cv .k{font-size:10.5px!important;color:var(--hk3)!important;font-weight:700}
+.adv .cv .r b{font-size:18px!important;line-height:26px!important;color:var(--hk)}
+.adv .cv .r span{font-size:11.5px!important;color:var(--hk3)!important}
+.adv .cv .g{font-size:10.5px!important;color:var(--hk3)!important}
+.adv .cv .g em{font-size:11px!important;padding:2px 8px;border-radius:999px}
+.adv .cv.ok .g em{background:#e6f8f1;color:#0c8f68!important}
+.adv .cv.mid .g em{background:#fff4e0;color:#b97400!important}
+.adv .cv.bad .g em{background:#fdeaec;color:#c92a35!important}
+.adv .cv.bad{background:#fdeef0!important;box-shadow:none!important}
+.adv .cv.bad .r b{color:#c92a35!important}
+.adv .cv.bad::before{background:#e5484d!important}
+/* 막힌 구간 = 허브 경고 배너 */
+.adv .flow-ft{margin:0 22px 18px;padding:10px 14px!important;border:0!important;border-radius:12px;background:#fdeef0;color:#8f1d26!important;font-size:13px!important}
+.adv .flow-ft b{color:#8f1d26!important}
+.adv .flow-ft .tag{background:#fff!important;color:#c92a35!important}
+/* ── KPI = 허브 .kpi ── */
+.adv .kpis{gap:14px!important}
+.adv .kpi{position:relative;padding:17px 20px!important;border-radius:18px!important}
+.adv .kpi .l{justify-content:flex-start!important;gap:8px;font-size:12px!important;font-weight:600;color:var(--hk2)!important;padding-right:40px}
+.adv .kpi::after{content:"";position:absolute;right:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--hk) no-repeat center/15px;}
+.adv .kpi[data-pop="k-spend"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 12 4-9 4 9 4-12M3 11h18'/%3E%3C/svg%3E")}
+.adv .kpi[data-pop="k-lead"]::after{background-color:var(--hb);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5M18 8v6M15 11h6'/%3E%3C/svg%3E")}
+.adv .kpi:nth-child(3)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 4l9 6.5V20H3z'/%3E%3Cpath d='M9.5 20v-5.5h5V20'/%3E%3C/svg%3E")}
+.adv .kpi:nth-child(4)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6z'/%3E%3Cpath d='m9 13 2.5 2.5L16 11'/%3E%3C/svg%3E")}
+.adv .kpi .v{font-size:26px!important;line-height:36px!important;margin:8px 0 2px!important;color:var(--hk)}
+.adv .kpi .v small{font-family:'Pretendard';font-size:12.5px!important;font-weight:600!important;color:var(--hk3)!important;margin-left:3px}
+.adv .kpi .s{font-size:11.5px!important;color:var(--hk3)!important}
+.adv .kpi .s b{color:var(--hk)!important;font-weight:700}
+.adv .bar{height:6px!important;border-radius:6px!important;background:#eef1f6!important}
+.adv .bar i{border-radius:6px!important;background:var(--hb)!important;transform-origin:left}
+/* 상태 배지 = 허브 .st */
+.adv .jd{height:auto!important;padding:3px 9px!important;border-radius:999px!important;font-size:11px!important;font-weight:700!important}
+.adv .jd.ok{background:#e6f8f1!important;color:#0c8f68!important}.adv .jd.ok::before{background:#12b886!important}
+.adv .jd.mid{background:#fff4e0!important;color:#b97400!important}.adv .jd.mid::before{background:#f0a020!important}
+.adv .jd.bad{background:#fdeaec!important;color:#c92a35!important}.adv .jd.bad::before{background:#e8323f!important}
+.adv .jd::before{color:inherit}
+/* 표 = 허브 .tb */
+.adv table{font-size:12.5px}
+.adv th{height:auto!important;padding:14px 12px 10px!important;background:transparent!important;font-size:11px!important;color:var(--hk3)!important;border-bottom:1px solid var(--hl)!important}
+.adv td{height:46px!important;border-bottom:1px solid var(--hl)!important}
+.adv td.num,.adv td .num{font-family:'Poppins','Pretendard',sans-serif}
+.adv tr.grp td{background:#fafbfd!important;border-bottom:1px solid var(--hl)!important;height:34px!important;padding-top:8px!important}
+.adv tr.grp .gt{font-size:12px;color:var(--hk2)}
+.adv tbody tr.row{transition:background .15s}
+.adv tbody tr.row:hover{background:#f6f8fb!important}
+.adv tr.tot td{background:#f7f9fc!important;font-weight:700}
+.adv .tag.s{border-radius:6px!important;font-size:10.5px!important;font-weight:700;height:20px!important}
+.adv .tag.blue{background:#e9f0ff!important;color:var(--hb)!important}
+.adv .tbl-ft{border-top:1px solid var(--hl)!important;color:var(--hk3)!important;font-size:11px!important}
+.adv .sync{font-size:11.5px!important;color:var(--hk3)!important}
+.adv .sync i{background:#12b886!important}
+/* 추이 차트 */
+.adv .tc{padding:20px 22px 16px!important}
+.adv .tc-h .t{font-size:14.5px!important;font-weight:700!important}
+.adv .tc-h .d{font-size:11.5px!important;color:var(--hk3)!important}
+.adv .lgi .vv b{font-family:'Poppins','Pretendard',sans-serif;font-size:24px!important}
+.adv .lgi .cg.up{color:#12b886!important}.adv .lgi .cg.dn{color:#e8323f!important}
+.adv .hov{background:var(--hk)!important;color:#fff!important;border:0!important;border-radius:10px!important;box-shadow:0 8px 24px rgba(0,0,0,.18)!important}
+.adv .hov .dt{font-family:'Poppins','Pretendard',sans-serif;font-size:11px;color:#9aa5bf}
+.adv .hov .rw{color:#b7c0d6!important}.adv .hov .rw b{color:#fff!important}
+/* 팝업 */
+.adv .pop{border-radius:16px!important;box-shadow:0 2px 6px rgba(16,24,40,.06),0 20px 48px rgba(16,24,40,.18)!important}
+.adv .pop-on.box,.adv .pop-on.kpi,.adv .pop-on.cv{box-shadow:0 0 0 2px var(--hb)!important}
+
+/* ───── 모션 (허브와 동일: MD3 이징 · 등장 450ms · 스태거 50ms) ───── */
+@keyframes hdRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes hdGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes hdGrowY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes hdWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes hdGlow{0%,100%{box-shadow:0 6px 16px rgba(9,85,249,.18)}50%{box-shadow:0 14px 30px rgba(9,85,249,.38)}}
+@keyframes hdBreathe{0%,100%{background-color:#fdeef0}50%{background-color:#fbdfe3}}
+@keyframes hdPulse{0%,100%{box-shadow:0 0 0 0 currentColor}50%{box-shadow:0 0 0 5px transparent}}
+@keyframes hdRing{0%{box-shadow:0 0 0 0 rgba(9,85,249,.5)}70%,100%{box-shadow:0 0 0 9px rgba(9,85,249,0)}}
+@keyframes hdSweep{0%{transform:translateX(-120%)}60%,100%{transform:translateX(320%)}}
+/* 1) 등장: 위로 12px, 위에서부터 50ms 간격 */
+.adv>*{animation:hdRise 450ms var(--e-in) backwards}
+.adv>*:nth-child(2){animation-delay:40ms}.adv>*:nth-child(3){animation-delay:90ms}.adv>*:nth-child(4){animation-delay:160ms}
+.adv>*:nth-child(5){animation-delay:220ms}.adv>*:nth-child(n+6){animation-delay:280ms}
+.adv .kpi{animation:hdRise 450ms var(--e-in) backwards}
+.adv .kpi:nth-child(1){animation-delay:200ms}.adv .kpi:nth-child(2){animation-delay:250ms}.adv .kpi:nth-child(3){animation-delay:300ms}.adv .kpi:nth-child(4){animation-delay:350ms}
+/* 2) 데이터: 퍼널 채움은 아래서 위로, 막대는 왼쪽에서, 차트는 왼→오 */
+.adv .box::before{animation:hdGrowY 600ms var(--e-std) both}
+.adv .box:nth-child(1)::before{animation-delay:250ms}.adv .box:nth-child(2)::before{animation-delay:290ms}.adv .box:nth-child(3)::before{animation-delay:330ms}.adv .box:nth-child(4)::before{animation-delay:370ms}.adv .box:nth-child(5)::before{animation-delay:410ms}
+.adv .cv{animation:hdRise 300ms var(--e-std) backwards}
+.adv .cv:nth-child(6){animation-delay:420ms}.adv .cv:nth-child(7){animation-delay:460ms}.adv .cv:nth-child(8){animation-delay:500ms}.adv .cv:nth-child(9){animation-delay:540ms}
+.adv .bar i{animation:hdGrowX 600ms var(--e-std) 450ms both}
+.adv #adv-trend{animation:hdWipe 900ms var(--e-std) 300ms both}
+/* 3) 상시 강조(4곳만): 리드 KPI 아이콘 링 · 쇼룸 방문 단계 둥둥 · 미달 구간 호흡 · 막힌 구간 배너 */
+.adv .kpi[data-pop="k-lead"]::after{animation:hdFloat 3s var(--sine) 1.2s infinite,hdRing 2.4s var(--e-std) 1.4s infinite}
+.adv .box.end{animation:hdFloat 3.6s var(--sine) 1.5s infinite,hdGlow 3.6s var(--sine) 1.5s infinite}
+.adv .cv.bad{animation:hdRise 300ms var(--e-std) 500ms backwards,hdBreathe 2.8s var(--sine) 1.2s infinite}
+.adv .flow-ft{animation:hdBreathe 2.8s var(--sine) 1.6s infinite}
+.adv .flow-ft::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#e5484d;color:rgba(229,72,77,.55);animation:hdPulse 2s ease-in-out 1.2s infinite}
+.adv .jd.mid::before,.adv .jd.bad::before{animation:hdPulse 2s ease-in-out infinite}
+.adv .kpi[data-pop="k-spend"] .bar{position:relative;overflow:hidden}
+.adv .kpi[data-pop="k-spend"] .bar i{position:relative;overflow:hidden}
+.adv .kpi[data-pop="k-spend"] .bar i::after{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:hdSweep 3.2s var(--e-std) 2s infinite}
+/* 상호작용: hover 살짝 뜸 */
+.adv .kpi:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(16,24,40,.08)!important}
+.adv .box:not(.end):hover{background:#eef3fb!important}
+.adv .pop.on{transition:opacity .2s var(--e-std),transform .2s var(--e-std)}
+@media (prefers-reduced-motion:reduce){.adv *,.adv *::before,.adv *::after,.adv>*{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
 <div class="app">
