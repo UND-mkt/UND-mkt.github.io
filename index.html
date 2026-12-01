@@ -1262,6 +1262,12 @@ table.list{border-top:0}
 .adv .box:not(.end):hover{background:#eef3fb!important}
 .adv .pop.on{transition:opacity .2s var(--e-std),transform .2s var(--e-std)}
 @media (prefers-reduced-motion:reduce){.adv *,.adv *::before,.adv *::after,.adv>*{animation:none!important;transition:none!important}}
+.adv .tag.green{background:#e6f8f1!important;color:#0c8f68!important}
+.adv .flow-ft.ok{background:#e9f8f2!important;color:#0b6e51!important;animation:none!important}
+.adv .flow-ft.ok::before{display:none}
+.adv .flow-ft.ok .tag{color:#0c8f68!important}
+.adv .tag.s small,.adv td small.dim{font-size:10.5px}
+.adv.noanim>*,.adv.noanim .kpi,.adv.noanim .box::before,.adv.noanim .cv:not(.bad),.adv.noanim .bar i,.adv.noanim #adv-trend{animation:none!important}
 </style>
 
 </head>
@@ -1331,39 +1337,203 @@ window.UND_POP = {
   'r-gr':{t:'구글 리타겟·유튜브',v:'80,000원',sub:'대상별 신청',rows:[['예약 직전 이탈',1],['제품 상세 본 사람',0],['홈페이지 방문 후 이탈',0]],unit:'건',wk:[['12/1~7',0,'0'],['12/8~14',1,'0'],['12/15~19',0,'0']],note:'노출 30,000회 · 클릭 25 · 신청 1건 80,000원',src:'구글애즈 API · 12/19 09:00'}
 };
 window.UNDAdv = (function(){
-  var HTML = "<div class=\"adv\"><div class=\"bar2\"><div class=\"tabs\"><div class=\"tab\">이번 주<\/div><div class=\"tab on\">이번 달<\/div><div class=\"tab\">지난달<\/div><div class=\"tab\">기간 선택<\/div><\/div><span class=\"meta num\">12월 1일 ~ 12월 19일 · 오늘 오전 9:00 갱신<\/span><\/div><div class=\"mock\"><span class=\"tag s red\">목업<\/span><span><b>숫자는 모두 예시입니다.<\/b> 화면 구성과 판단 기준 확인용이며, 실제 연결 시 CRM·광고 API 값으로 바뀝니다.<\/span><\/div>\n\n      <!-- ① 전환 흐름 (큰 맥락) -->\n      <section>\n        <div class=\"sec-h\"><h2>고객 흐름 · 전환율 체크<\/h2><p>광고 노출부터 쇼룸 방문까지, 단계마다 목표와 비교<\/p><span class=\"hint\">항목을 누르면 세부 데이터<\/span>\n          <\/div>\n        <div class=\"card\">\n          <div class=\"flow-wrap\">\n          <div class=\"flow\">\n            <div class=\"box\" data-pop=\"f-impr\"><div class=\"stp\">STEP 1 · 인지<\/div><div class=\"n\">광고 노출 수<\/div><div class=\"v num\">34만<small>회<\/small><\/div><\/div>\n            <div class=\"box\" data-pop=\"f-visit\"><div class=\"stp\">STEP 2 · 관심<\/div><div class=\"n\">홈페이지 방문자<\/div><div class=\"v num\">1,147<small>명<\/small><\/div><\/div>\n            <div class=\"box\" data-pop=\"f-rt\"><div class=\"stp\">STEP 3 · 고려<\/div><div class=\"n\">리타겟팅 조회수<\/div><div class=\"v num\">3만<small>회<\/small><\/div><\/div>\n            <div class=\"box\" data-pop=\"f-lead\"><div class=\"stp\">STEP 4 · 전환<\/div><div class=\"n\">상담 신청<\/div><div class=\"v num\">17<small>건<\/small><\/div><\/div>\n            <div class=\"box end\" data-pop=\"f-show\"><div class=\"stp\">STEP 5 · 방문<\/div><div class=\"n\">쇼룸 방문<\/div><div class=\"v num\">9<small>건<\/small><\/div><\/div>\n            <div class=\"cv ok\" data-pop=\"c-1\"><div class=\"k\">노출 → 방문<\/div><div class=\"r\"><b class=\"num\">3.4명<\/b><span>노출 1,000회당<\/span><\/div><div class=\"g num\">목표 2.6명<em>달성<\/em><\/div><\/div>\n            <div class=\"cv mid\" data-pop=\"c-2\"><div class=\"k\">방문 → 리타겟팅<\/div><div class=\"r\"><b class=\"num\">26번<\/b><span>방문자 1명당<\/span><\/div><div class=\"g num\">목표 20~30번<em>적정<\/em><\/div><\/div>\n            <div class=\"cv bad\" data-pop=\"c-3\"><div class=\"k\">리타겟팅 → 신청<\/div><div class=\"r\"><b class=\"num\">5.7건<\/b><span>1만 회당<\/span><\/div><div class=\"g num\">목표 7건<em>미달<\/em><\/div><\/div>\n            <div class=\"cv ok\" data-pop=\"c-4\"><div class=\"k\">신청 → 쇼룸 방문<\/div><div class=\"r\"><b>2명 중 1명<\/b><\/div><div class=\"g\">목표 3명 중 1명<em>달성<\/em><\/div><\/div>\n          <\/div>\n          <\/div>\n          <div class=\"flow-ft\"><span class=\"tag s red\">막힌 구간<\/span><span><b>리타겟팅 → 상담 신청.<\/b> 다시 보여주는 횟수는 충분하지만 신청으로 이어지지 않습니다. 리타겟팅 광고에 방문 혜택을 넣어 바꿉니다.<\/span><\/div>\n        <\/div>\n      <\/section>\n\n      <!-- ② KPI -->\n      <section>\n        <div class=\"sec-h\"><h2>이번 달 한눈에<\/h2><p>12월 광고 예산 2,000,000원 기준 · 네이버 기존 광고 별도<\/p><\/div>\n        <div class=\"kpis\">\n          <div class=\"card kpi\" data-pop=\"k-spend\">\n            <div class=\"l\">쓴 광고비<span class=\"jd mid\">계획대로<\/span><\/div>\n            <div class=\"v num\">1,120,000<small>원<\/small><\/div>\n            <div class=\"bar\"><i style=\"width:56%\"><\/i><\/div>\n            <div class=\"s num\">2,000,000원 중 <b>56%<\/b> · 오늘까지 계획 61%<\/div>\n          <\/div>\n          <div class=\"card kpi\" data-pop=\"k-lead\">\n            <div class=\"l\">상담 신청<span class=\"jd ok\">목표 이상<\/span><\/div>\n            <div class=\"v num\">17<small>건<\/small><\/div>\n            <div class=\"s num\">신청 1건에 <b>65,900원<\/b> · 목표 10만 원 이하<\/div>\n            <div class=\"s dim\">메타 신청서 10 · 홈페이지 7<\/div>\n          <\/div>\n          <div class=\"card kpi\" data-pop=\"k-show\">\n            <div class=\"l\">쇼룸 방문<span class=\"jd ok\">목표 이상<\/span><\/div>\n            <div class=\"v num\">9<small>건<\/small><\/div>\n            <div class=\"s num\">신청한 사람 <b>2명 중 1명<\/b>이 방문<\/div>\n            <div class=\"s dim num\">방문 1건에 124,400원<\/div>\n          <\/div>\n          <div class=\"card kpi\" data-pop=\"k-deal\">\n            <div class=\"l\">계약<span class=\"jd mid\">목표 수준<\/span><\/div>\n            <div class=\"v num\">3<small>건<\/small><\/div>\n            <div class=\"s num\">방문한 사람 <b>3명 중 1명<\/b>이 계약<\/div>\n            <div class=\"s dim\">계약 1건에 373,300원<\/div>\n          <\/div>\n        <\/div>\n      <\/section>\n\n      <!-- ③ channel table -->\n      <section>\n        <div class=\"sec-h\"><h2>매체별 성적표<\/h2><p>매체마다 맡은 단계의 일을 잘하고 있는지로 판단합니다<\/p><div class=\"sync\"><i><\/i>마지막 갱신 <b class=\"num\">12월 19일 오전 9:00<\/b><span>광고 매체 매일 오전 9시 자동 · 당근·인플루언서 수동 입력<\/span><\/div><\/div>\n        <div class=\"card\">\n          <div class=\"tw\">\n          <table>\n            <thead><tr>\n              <th>매체<\/th><th>쓴 돈 / 예산<\/th><th class=\"r\">본 사람<\/th><th class=\"r\">들어온 사람<\/th><th class=\"r\">상담 신청<\/th><th class=\"r\">쇼룸 방문<\/th><th class=\"r\">이 단계 효율<\/th><th>판정<\/th><th>데이터 기준<\/th>\n            <\/tr><\/thead>\n            <tbody>\n              <tr class=\"grp\"><td colspan=\"9\"><div class=\"gt\">01 넓게 노출<span class=\"tag s blue\">인지<\/span><em>기준 · 1,000명에게 보이는 데 드는 돈 (목표 3,500원 이하)<\/em><\/div><\/td><\/tr>\n              <tr class=\"row\" data-pop=\"r-inf\">\n                <td><div class=\"ch\"><i style=\"background:#917FBC\"><\/i>인플루언서 릴스<\/div><\/td>\n                <td><div class=\"sbar num\"><div class=\"bar\"><i style=\"width:50%\"><\/i><\/div>500,000 / 1,000,000<\/div><\/td>\n                <td class=\"r num\">180,000<\/td><td class=\"r num\">210<\/td><td class=\"r num\">2<\/td><td class=\"r num\">2<\/td>\n                <td class=\"r num eff\">2,800원<small>1,000명당<\/small><\/td>\n                <td><span class=\"jd ok\">목표 이상<\/span><\/td>\n                <td><div class=\"upd old\"><b>12/16<\/b>수동 입력 · <span>3일 전<\/span><\/div><\/td>\n              <\/tr>\n              <tr class=\"row\" data-pop=\"r-dg\">\n                <td><div class=\"ch\"><i style=\"background:#B78D73\"><\/i>당근<\/div><\/td>\n                <td><div class=\"sbar num\"><div class=\"bar\"><i style=\"width:64%\"><\/i><\/div>160,000 / 250,000<\/div><\/td>\n                <td class=\"r num\">42,000<\/td><td class=\"r num\">380<\/td><td class=\"r num\">0<\/td><td class=\"r num\">1<\/td>\n                <td class=\"r num eff\">3,800원<small>1,000명당<\/small><\/td>\n                <td><span class=\"jd mid\">목표 수준<\/span><\/td>\n                <td><div class=\"upd\"><b>12/18<\/b>수동 입력 · 1일 전<\/div><\/td>\n              <\/tr>\n\n              <tr class=\"grp\"><td colspan=\"9\"><div class=\"gt\">02 홈페이지 유입<span class=\"tag s blue\">관심<\/span><em>기준 · 1명 데려오는 데 드는 돈 (목표 800원 이하)<\/em><\/div><\/td><\/tr>\n              <tr class=\"row\" data-pop=\"r-mt\">\n                <td><div class=\"ch\"><i style=\"background:#6097CA\"><\/i>META 트래픽<\/div><\/td>\n                <td><div class=\"sbar num\"><div class=\"bar\"><i style=\"width:68%\"><\/i><\/div>170,000 / 250,000<\/div><\/td>\n                <td class=\"r num\">61,000<\/td><td class=\"r num\">470<\/td><td class=\"r num\">3<\/td><td class=\"r num\">2<\/td>\n                <td class=\"r num eff\">362원<small>1명당<\/small><\/td>\n                <td><span class=\"jd ok\">목표 이상<\/span><\/td>\n                <td><div class=\"upd\"><b>12/19 09:00<\/b>자동<\/div><\/td>\n              <\/tr>\n              <tr class=\"row\" data-pop=\"r-gs\">\n                <td><div class=\"ch\"><i style=\"background:#70B187\"><\/i>구글 검색<\/div><\/td>\n                <td><div class=\"sbar num\"><div class=\"bar\"><i style=\"width:63%\"><\/i><\/div>50,000 / 80,000<\/div><\/td>\n                <td class=\"r num\">1,900<\/td><td class=\"r num\">62<\/td><td class=\"r num\">1<\/td><td class=\"r num\">1<\/td>\n                <td class=\"r num eff\">806원<small>1명당<\/small><\/td>\n                <td><span class=\"jd mid\">목표 수준<\/span><\/td>\n                <td><div class=\"upd\"><b>12/19 09:00<\/b>자동<\/div><\/td>\n              <\/tr>\n              <tr class=\"row\" data-pop=\"r-nv\">\n                <td><div class=\"ch\"><i style=\"background:#7F955E\"><\/i>네이버 검색 <span class=\"tag s\">별도 예산<\/span><\/div><\/td>\n                <td class=\"dim num\">210,000 · 기존 운영<\/td>\n                <td class=\"r num\">8,400<\/td><td class=\"r num\">95<\/td><td class=\"r num\">2<\/td><td class=\"r num\">2<\/td>\n                <td class=\"r num eff\">2,210원<small>1명당<\/small><\/td>\n                <td><span class=\"jd bad\">목표 미달<\/span><\/td>\n                <td><div class=\"upd\"><b>12/19 09:00<\/b>자동<\/div><\/td>\n              <\/tr>\n\n              <tr class=\"grp\"><td colspan=\"9\"><div class=\"gt\">03 따라가며 재노출 · 상담 신청 수집<span class=\"tag s blue\">고려 → 전환<\/span><em>기준 · 상담 신청 1건에 드는 돈 (목표 30,000원 이하)<\/em><\/div><\/td><\/tr>\n              <tr class=\"row\" data-pop=\"r-ml\">\n                <td><div class=\"ch\"><i style=\"background:#1890FF\"><\/i>META 리드<\/div><\/td>\n                <td><div class=\"sbar num\"><div class=\"bar\"><i style=\"width:64%\"><\/i><\/div>160,000 / 250,000<\/div><\/td>\n                <td class=\"r num\">25,000<\/td><td class=\"r dim\">신청서<\/td><td class=\"r num\">10<\/td><td class=\"r num\">3<\/td>\n                <td class=\"r num eff\">16,000원<small>신청 1건<\/small><\/td>\n                <td><span class=\"jd ok\">목표 이상<\/span><\/td>\n                <td><div class=\"upd\"><b>12/19 09:00<\/b>자동<\/div><\/td>\n              <\/tr>\n              <tr class=\"row\" data-pop=\"r-gr\">\n                <td><div class=\"ch\"><i style=\"background:#66B1BC\"><\/i>구글 리타겟 · 유튜브<\/div><\/td>\n                <td><div class=\"sbar num\"><div class=\"bar\"><i style=\"width:67%\"><\/i><\/div>80,000 / 120,000<\/div><\/td>\n                <td class=\"r num\">30,000<\/td><td class=\"r num\">25<\/td><td class=\"r num\">1<\/td><td class=\"r num\">0<\/td>\n                <td class=\"r num eff\">80,000원<small>신청 1건<\/small><\/td>\n                <td><span class=\"jd bad\">목표 미달<\/span><\/td>\n                <td><div class=\"upd\"><b>12/19 09:00<\/b>자동<\/div><\/td>\n              <\/tr>\n\n              <tr class=\"tot\">\n                <td>200만 원 예산 합계<\/td><td class=\"num\">1,120,000 / 2,000,000<\/td>\n                <td class=\"r num\">339,900<\/td><td class=\"r num\">1,147<\/td><td class=\"r num\">17<\/td><td class=\"r num\">9<\/td>\n                <td class=\"r num\">65,900원<small class=\"dim\" style=\"display:block;font-size:11px;font-weight:400;line-height:14px\">신청 1건<\/small><\/td><td><\/td>\n              <td><\/td><\/tr>\n            <\/tbody>\n          <\/table>\n          <\/div>\n          <div class=\"tbl-ft\">데이터 기준 · 자동 = 그날 오전 9시 수집(전날까지 실적), 수동 = 담당자 입력일 · 3일 넘으면 주황 · 판정 기준 · 목표 이상: 단계 목표보다 싸게 일함 / 목표 수준: 목표 ±10% / 목표 미달: 목표보다 비쌈 · 행을 누르면 주간 추이와 해당 매체로 들어온 고객 목록이 펼쳐집니다<\/div>\n        <\/div>\n      <\/section>\n\n      <!-- ⑥ 일별 추이 -->\n      <section>\n        <div class=\"card tc\">\n          <div class=\"tc-h\">\n            <div><div class=\"t\">UND를 직접 찾아오는 사람이 늘고 있나<\/div><div class=\"d\">최근 30일 · 하루 단위 · 숫자는 최근 7일 하루 평균<\/div><\/div>\n            <div class=\"leg\" id=\"adv-leg\"><\/div>\n          <\/div>\n          <div class=\"chartbox\" id=\"adv-chartbox\"><svg id=\"adv-trend\"><\/svg><div class=\"hov\" id=\"adv-hov\"><\/div><\/div>\n        <\/div>\n      <\/section><\/div>";
+  /* 광고 성과 — 실데이터. 광고·GA = docs adstats/daily (und_ads_collect.py가 매일 올림), 신청·방문·계약 = CRM 고객 기록 */
   var DAYS=['일','월','화','수','목','금','토'];
+  var AD=null, adLoaded=false, unsub=null, PER='30', lastSig='';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function today(){return new Date(Date.now()+9*36e5).toISOString().slice(0,10)}
+  function addD(s,n){var d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+  function nDays(a,b){return Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5)+1}
+  function range(p){
+    var t=today();
+    if(p==='wk'){var w=(new Date(t+'T00:00:00Z').getUTCDay()+6)%7;return {s:addD(t,-w),e:t}}
+    if(p==='m')return {s:t.slice(0,8)+'01',e:t};
+    if(p==='pm'){var l=addD(t.slice(0,8)+'01',-1);return {s:l.slice(0,8)+'01',e:l}}
+    return {s:addD(t,-29),e:t};
+  }
+  function prevOf(r){var n=nDays(r.s,r.e);return {s:addD(r.s,-n),e:addD(r.s,-1)}}
+  function kd(s){var p=s.split('-');return (+p[1])+'월 '+(+p[2])+'일'}
   function md(d){return (d.getMonth()+1)+'/'+d.getDate()}
-  function mean(a,f,t){var s=0;for(var i=f;i<t;i++)s+=a[i];return s/(t-f)}
+  function n0(v){return Math.round(v||0).toLocaleString()}
+  function big(v){v=v||0;return v>=1e5?(v/1e4).toFixed(v>=1e6?0:1).replace(/\.0$/,'')+'만':n0(v)}
+  function pct(a,b,dec){return b?(a/b*100).toFixed(dec==null?1:dec)+'%':'—'}
+  function won(v){return n0(v)+'원'}
+  function custs(){var S=window.UNDApp&&window.UNDApp.S;var m=(S&&S.customers)||{};return Object.keys(m).map(function(k){return m[k]}).filter(Boolean)}
+  function day(s){return String(s||'').replace(' ','T').slice(0,10)}
+  function PAID(ch){return /^Paid|Cross-network|Display/i.test(ch)}
+  var CHK={'Paid Social':'광고 · SNS','Paid Search':'광고 · 검색','Paid Other':'광고 · 기타','Display':'광고 · 디스플레이','Cross-network':'광고 · 통합','Direct':'직접 방문','Organic Search':'자연 검색','Organic Social':'SNS(광고 아님)','Organic Video':'영상','Referral':'다른 사이트 링크','AI Assistant':'AI 검색','Email':'이메일','Unassigned':'미분류'};
+  function chk(ch){return CHK[ch]||ch}
+  function gaFirst(){var f='';if(AD&&AD.ga)AD.ga.days.forEach(function(x){if(!f||x.d<f)f=x.d});return f}
+  function formCamps(){var m={};if(AD&&AD.meta)AD.meta.days.forEach(function(x){if(x.lead>0)m[x.c]=1});return m}
+
+  function agg(r){
+    var inR=function(d){return d>=r.s&&d<=r.e};
+    var o={meta:{spend:0,imp:0,clk:0,lpv:0,lead:0,conv:0,byC:{}},nv:{spend:0,imp:0,clk:0,cv:0,byC:{}},
+      ga:{ses:0,paid:0,org:0,byCh:{},lead:0,fsub:0,first:gaFirst()},siteClk:0,crm:{inn:0,meta:0,home:0,etc:0,inv:0,rsv:0,vis:0,con:0,visBy:{},conBy:{}}};
+    function add(t,x){for(var k in t)if(typeof t[k]==='number'&&typeof x[k]==='number')t[k]+=x[k]}
+    var FC=formCamps(), GF=o.ga.first||'9999';
+    if(AD&&AD.meta)AD.meta.days.forEach(function(x){if(!inR(x.d))return;if(x.d>=GF&&!FC[x.c])o.siteClk+=x.clk;add(o.meta,x);var b=o.meta.byC[x.c]=o.meta.byC[x.c]||{spend:0,imp:0,clk:0,lpv:0,lead:0,conv:0};add(b,x)});
+    if(AD&&AD.naver)AD.naver.days.forEach(function(x){if(!inR(x.d))return;if(x.d>=GF)o.siteClk+=x.clk;add(o.nv,x);var b=o.nv.byC[x.c]=o.nv.byC[x.c]||{spend:0,imp:0,clk:0,cv:0};add(b,x)});
+    if(AD&&AD.ga){
+      AD.ga.days.forEach(function(x){if(!inR(x.d))return;o.ga.ses+=x.ses;o.ga.byCh[x.ch]=(o.ga.byCh[x.ch]||0)+x.ses;if(PAID(x.ch))o.ga.paid+=x.ses;if(x.ch==='Organic Search')o.ga.org+=x.ses});
+      AD.ga.ev.forEach(function(x){if(!inR(x.d))return;if(x.ev==='generate_lead')o.ga.lead+=x.n;if(x.ev==='form_submit')o.ga.fsub+=x.n});
+    }
+    custs().forEach(function(c){
+      var d=day(c.inAt), src=c.src||'기타';
+      if(d&&inR(d)){
+        if(c.close==='무효')o.crm.inv++;
+        else{o.crm.inn++;if(/meta|메타|페이스북|인스타/i.test(src))o.crm.meta++;else if(/홈페이지|아임웹|웹/.test(src))o.crm.home++;else o.crm.etc++;if(c.rsv&&c.rsv.date&&c.visit!=='취소')o.crm.rsv++}
+      }
+      var vd=day(c.visitAt||(c.rsv&&c.rsv.date));
+      if(c.visit==='방문'&&vd&&inR(vd)){o.crm.vis++;o.crm.visBy[src]=(o.crm.visBy[src]||0)+1}
+      var cd=day(c.cresAt||c.visitAt);
+      if(c.cres==='계약'&&cd&&inR(cd)){o.crm.con++;o.crm.conBy[src]=(o.crm.conBy[src]||0)+1}
+    });
+    o.homeLead=Math.max(o.ga.lead,o.crm.home);
+    o.leads=o.crm.meta+o.crm.etc+o.homeLead;
+    o.spend=o.meta.spend+o.nv.spend; o.imp=o.meta.imp+o.nv.imp; o.clk=o.meta.clk+o.nv.clk;
+    return o;
+  }
+
+  function grade(v,ok,mid){return v==null?'':v>=ok?'ok':v>=mid?'mid':'bad'}
+  var GW={ok:'달성',mid:'적정',bad:'미달'};
+  function delta(cur,prev,good){
+    if(!prev)return '';
+    var c=(cur/prev-1)*100,up=c>=0,cls=Math.abs(c)<5?'mid':((up===good)?'ok':'bad');
+    return '<span class="jd '+cls+'">'+(up?'▲ ':'▼ ')+Math.abs(c).toFixed(0)+'%</span>';
+  }
+
+  function build(){
+    var r=range(PER), o=agg(r), p=agg(prevOf(r)), t=today();
+    var meta=AD&&AD.meta, nv=AD&&AD.naver;
+    var POP={};
+    // 전환 단계
+    var c1=o.imp?o.clk/o.imp*100:null, c2=o.siteClk?o.ga.paid/o.siteClk*100:null, c3=o.ga.ses?o.homeLead/o.ga.ses*100:null, c4=o.leads?o.crm.vis/o.leads*100:null;
+    var g1=grade(c1,1,.5), g2=grade(c2,70,40), g3=grade(c3,2,1), g4=grade(c4,30,15);
+    var gaNote=o.ga.first&&o.ga.first>r.s?'GA4는 '+kd(o.ga.first)+'부터 수집':'';
+    var tabs=[['wk','이번 주'],['m','이번 달'],['pm','지난달'],['30','최근 30일']].map(function(x){return '<div class="tab'+(x[0]===PER?' on':'')+'" data-per="'+x[0]+'">'+x[1]+'</div>'}).join('');
+    var upd=AD&&AD.updatedAt?AD.updatedAt.replace('T',' '):'';
+    var errs=AD&&AD.err?Object.keys(AD.err):[];
+    var h='<div class="adv"><div class="bar2"><div class="tabs">'+tabs+'</div><span class="meta num">'+kd(r.s)+' ~ '+kd(r.e)+(upd?' · '+esc(upd)+' 수집':'')+'</span></div>';
+    if(!adLoaded)h+='<div class="mock"><span class="tag s blue">불러오는 중</span><span>광고 데이터를 불러오고 있습니다.</span></div>';
+    else if(!AD)h+='<div class="mock"><span class="tag s red">데이터 없음</span><span>광고 데이터가 아직 올라오지 않았습니다. 수집 작업(und_ads_collect.py)을 확인하세요.</span></div>';
+    else h+='<div class="mock"><span class="tag s blue">실데이터</span><span><b>메타·네이버·GA4 광고 수치 + CRM 신청·방문·계약 기록</b> · 광고 수치는 매일 아침 자동 수집, CRM 숫자는 실시간'+(errs.length?' · <b>이번 수집 실패: '+esc(errs.join(', '))+'</b>':'')+(gaNote?' · '+gaNote:'')+'</span></div>';
+
+    // ① 흐름
+    function box(cls,pop,stp,n,v,u){return '<div class="box'+cls+'" data-pop="'+pop+'"><div class="stp">'+stp+'</div><div class="n">'+n+'</div><div class="v num">'+v+'<small>'+u+'</small></div></div>'}
+    function cv(g,pop,k,v,sub,goal){return '<div class="cv '+(g||'')+'" data-pop="'+pop+'"><div class="k">'+k+'</div><div class="r"><b class="num">'+v+'</b><span>'+sub+'</span></div><div class="g num">'+goal+(g?'<em>'+GW[g]+'</em>':'')+'</div></div>'}
+    h+='<section><div class="sec-h"><h2>고객 흐름 · 전환율 체크</h2><p>광고 노출부터 쇼룸 방문까지, 단계마다 기준과 비교</p><span class="hint">항목을 누르면 세부 데이터</span></div><div class="card"><div class="flow-wrap"><div class="flow">'
+      +box('','f-impr','STEP 1 · 인지','광고 노출 수',big(o.imp),'회')
+      +box('','f-clk','STEP 2 · 관심','광고 클릭',n0(o.clk),'번')
+      +box('','f-visit','STEP 3 · 고려','홈페이지 방문',n0(o.ga.ses),'회')
+      +box('','f-lead','STEP 4 · 전환','상담 신청',n0(o.leads),'건')
+      +box(' end','f-show','STEP 5 · 방문','쇼룸 방문',n0(o.crm.vis),'건')
+      +cv(g1,'c-1','노출 → 클릭',c1==null?'—':c1.toFixed(2)+'%','클릭률','기준 1%')
+      +cv(g2,'c-2','클릭 → 홈페이지',c2==null?'—':c2>100?'100%+':c2.toFixed(0)+'%','도착률','기준 70%')
+      +cv(g3,'c-3','홈페이지 → 신청',c3==null?'—':c3.toFixed(1)+'%','신청률','기준 2%')
+      +cv(g4,'c-4','신청 → 쇼룸 방문',c4==null?'—':c4.toFixed(0)+'%',o.leads?o.leads+'명 중 '+o.crm.vis+'명':'','기준 30%')
+      +'</div></div>';
+    var BN={1:'광고는 보이는데 누르는 사람이 적습니다. 첫 장 이미지·문구를 바꿔 볼 구간입니다.',2:'광고를 눌러도 홈페이지까지 오는 비율이 낮습니다. 링크·페이지 속도를 점검할 구간입니다.',3:'홈페이지에 와도 신청이 적습니다. 예약 버튼 위치·신청 양식을 손볼 구간입니다.',4:'신청 후 쇼룸 방문으로 이어지는 비율이 낮습니다. 첫 통화 속도·방문 혜택 안내를 점검할 구간입니다.'};
+    var NM={1:'노출 → 클릭',2:'클릭 → 홈페이지',3:'홈페이지 → 신청',4:'신청 → 방문'};
+    var gs=[g1,g2,g3,g4], wi=gs.indexOf('bad')+1||gs.indexOf('mid')+1;
+    h+=wi?'<div class="flow-ft"><span class="tag s red">'+(gs[wi-1]==='bad'?'막힌 구간':'살펴볼 구간')+'</span><span><b>'+NM[wi]+'.</b> '+BN[wi]+'</span></div>'
+         :'<div class="flow-ft ok"><span class="tag s green">양호</span><span>'+(o.imp?'모든 구간이 기준 이상입니다.':'이 기간에는 광고 집행 기록이 없습니다.')+'</span></div>';
+    h+='</div></section>';
+
+    // ② KPI
+    var cpl=o.leads?o.spend/o.leads:0, cpv=o.crm.vis?o.spend/o.crm.vis:0, cpc2=o.crm.con?o.spend/o.crm.con:0;
+    var mShare=o.spend?o.meta.spend/o.spend*100:0;
+    h+='<section><div class="sec-h"><h2>'+(PER==='m'?'이번 달':PER==='pm'?'지난달':PER==='wk'?'이번 주':'최근 30일')+' 한눈에</h2><p>직전 같은 길이 기간('+kd(prevOf(r).s)+' ~ '+kd(prevOf(r).e)+')과 비교</p></div><div class="kpis">'
+      +'<div class="card kpi" data-pop="k-spend"><div class="l">쓴 광고비'+delta(o.spend,p.spend,true).replace(/jd (ok|bad)/,'jd mid')+'</div><div class="v num">'+n0(o.spend)+'<small>원</small></div><div class="bar"><i style="width:'+mShare.toFixed(1)+'%"></i></div><div class="s num">메타 <b>'+won(o.meta.spend)+'</b> · 네이버 <b>'+won(o.nv.spend)+'</b></div></div>'
+      +'<div class="card kpi" data-pop="k-lead"><div class="l">상담 신청'+delta(o.leads,p.leads,true)+'</div><div class="v num">'+n0(o.leads)+'<small>건</small></div><div class="s num">신청 1건에 <b>'+(o.leads?won(cpl):'—')+'</b></div><div class="s dim num">메타 신청서 '+o.crm.meta+' · 홈페이지 '+o.homeLead+' · 기타 '+o.crm.etc+'</div></div>'
+      +'<div class="card kpi" data-pop="k-show"><div class="l">쇼룸 방문'+delta(o.crm.vis,p.crm.vis,true)+'</div><div class="v num">'+n0(o.crm.vis)+'<small>건</small></div><div class="s num">신청 대비 <b>'+pct(o.crm.vis,o.leads,0)+'</b> 방문</div><div class="s dim num">방문 1건에 '+(o.crm.vis?won(cpv):'—')+'</div></div>'
+      +'<div class="card kpi" data-pop="k-con"><div class="l">계약'+delta(o.crm.con,p.crm.con,true)+'</div><div class="v num">'+n0(o.crm.con)+'<small>건</small></div><div class="s num">방문 대비 <b>'+pct(o.crm.con,o.crm.vis,0)+'</b> 계약</div><div class="s dim num">계약 1건에 '+(o.crm.con?won(cpc2):'—')+'</div></div>'
+      +'</div></section>';
+
+    // ③ 매체별 성적표
+    var rows=[];
+    function camRows(ch,src,camps,leadFn){
+      var list=Object.keys(src.byC).map(function(k){var b=src.byC[k],c=(camps&&camps[k])||{};return {k:k,b:b,c:c}}).filter(function(x){return x.b.spend>0||x.b.imp>0});
+      list.sort(function(a,b){return b.b.spend-a.b.spend});
+      var avgCpc=src.clk?src.spend/src.clk:0;
+      return list.map(function(x){
+        var b=x.b,cpc=b.clk?b.spend/b.clk:0,on=/ACTIVE|ELIGIBLE/.test(x.c.st||''),lv=leadFn(b);
+        var jd=!b.clk||!avgCpc?'<span class="dim">—</span>':cpc<=avgCpc*.8?'<span class="jd ok">클릭 저렴</span>':cpc>=avgCpc*1.5?'<span class="jd bad">클릭 비쌈</span>':'<span class="jd mid">평균</span>';
+        return '<tr class="row"><td><div class="ch"><i style="background:'+(ch==='메타'?'#0955f9':'#03c75a')+'"></i>'+esc(x.c.name||x.k)+'</div></td><td><span class="tag s '+(on?'green':'')+'">'+(on?'집행 중':'중지')+'</span></td><td class="r num">'+n0(b.spend)+'</td><td class="r num">'+n0(b.imp)+'</td><td class="r num">'+n0(b.clk)+'</td><td class="r num">'+pct(b.clk,b.imp,2)+'</td><td class="r num">'+(b.clk?won(cpc):'—')+'</td><td class="r num">'+lv+'</td><td>'+jd+'</td></tr>';
+      }).join('');
+    }
+    var mRows=camRows('메타',o.meta,meta&&meta.camps,function(b){var s=[];if(b.lead)s.push('신청서 '+b.lead);if(b.conv)s.push('홈페이지 '+b.conv);return s.join(' · ')||'0'});
+    var nRows=camRows('네이버',o.nv,nv&&nv.camps,function(b){return b.cv?b.cv+'<small class="dim"> 장바구니 포함</small>':'0'});
+    function grpRow(t,tag,sub){return '<tr class="grp"><td colspan="9"><div class="gt">'+t+'<span class="tag s blue">'+tag+'</span><em>'+sub+'</em></div></td></tr>'}
+    h+='<section><div class="sec-h"><h2>매체별 성적표</h2><p>이 기간에 돈이 나간 캠페인 · 광고비 큰 순</p><div class="sync"><i></i>마지막 수집 <b class="num">'+esc(upd||'—')+'</b></div></div><div class="card"><div class="tw"><table><thead><tr><th>캠페인</th><th>상태</th><th class="r">광고비(원)</th><th class="r">노출</th><th class="r">클릭</th><th class="r">클릭률</th><th class="r">클릭당 비용</th><th class="r">매체 집계 전환</th><th>클릭 단가</th></tr></thead><tbody>'
+      +(mRows?grpRow('메타','페이스북·인스타',won(o.meta.spend)+' · 클릭 '+n0(o.meta.clk))+mRows:'')
+      +(nRows?grpRow('네이버','검색·쇼핑·플레이스',won(o.nv.spend)+' · 클릭 '+n0(o.nv.clk))+nRows:'')
+      +(!mRows&&!nRows?'<tr><td colspan="9" class="dim" style="text-align:center;height:64px">이 기간에 집행된 광고가 없습니다</td></tr>':'')
+      +'<tr class="tot"><td>합계</td><td></td><td class="r num">'+n0(o.spend)+'</td><td class="r num">'+n0(o.imp)+'</td><td class="r num">'+n0(o.clk)+'</td><td class="r num">'+pct(o.clk,o.imp,2)+'</td><td class="r num">'+(o.clk?won(o.spend/o.clk):'—')+'</td><td class="r num">CRM 신청 '+o.leads+'</td><td></td></tr>'
+      +'</tbody></table></div><div class="tbl-ft">매체 집계 전환은 광고 매체가 스스로 센 숫자입니다. 메타 = 신청서 제출·홈페이지 신청완료, 네이버 = 장바구니 담기가 섞여 있어 구매·신청이 아닙니다. 실제 신청·방문·계약은 위쪽 CRM 숫자를 기준으로 보세요. 클릭 단가 판정은 같은 매체 평균 대비(0.8배 이하 저렴 · 1.5배 이상 비쌈).</div></div></section>';
+
+    // ④ 추이
+    h+='<section><div class="card tc"><div class="tc-h"><div><div class="t">홈페이지 방문 추이</div><div class="d">GA4 일별 세션'+(gaNote?' · '+gaNote:'')+'</div></div><div class="leg" id="adv-leg"></div></div><div class="chartbox" id="adv-chartbox"><svg id="adv-trend"></svg><div class="hov" id="adv-hov"></div></div></div></section></div>';
+
+    // 차트 데이터
+    var cs=r.s; if(o.ga.first&&o.ga.first>cs)cs=o.ga.first;
+    var dates=[],tot=[],paid=[],org=[],idx={};
+    if(cs<=r.e)for(var d=cs;d<=r.e;d=addD(d,1)){idx[d]=dates.length;dates.push(new Date(d+'T00:00:00'));tot.push(0);paid.push(0);org.push(0)}
+    if(AD&&AD.ga)AD.ga.days.forEach(function(x){var i=idx[x.d];if(i==null)return;tot[i]+=x.ses;if(PAID(x.ch))paid[i]+=x.ses;if(x.ch==='Organic Search')org[i]+=x.ses});
+    window.UND_DAILY={dates:dates,events:[],series:[
+      {key:'all',name:'전체 방문',color:'#0955f9',unit:'회',area:true,data:tot},
+      {key:'paid',name:'광고로 들어옴',color:'#12b886',unit:'회',data:paid},
+      {key:'org',name:'자연 검색',color:'#f0a020',unit:'회',data:org}]};
+
+    // 팝업
+    function rowsOf(m,lab){return Object.keys(m).map(function(k){return [esc(lab?lab(k):k),m[k]]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]})}
+    var src='메타·네이버 API · GA4 · CRM — '+esc(upd);
+    function camMap(srcO,camps,f){var m={};Object.keys(srcO.byC).forEach(function(k){var v=f(srcO.byC[k]);if(v>0)m[((camps&&camps[k])||{}).name||k]=v});return m}
+    POP['f-impr']={t:'광고 노출 수',v:n0(o.imp)+'회',sub:'매체별 노출',rows:[['메타',o.meta.imp],['네이버',o.nv.imp]],unit:'회',src:src};
+    POP['f-clk']={t:'광고 클릭',v:n0(o.clk)+'번',sub:'매체별 클릭',rows:[['메타 (링크 클릭)',o.meta.clk],['네이버',o.nv.clk]],unit:'번',note:'메타 신청서 광고의 클릭은 홈페이지가 아니라 신청서 창으로 갑니다.',src:src};
+    POP['f-visit']={t:'홈페이지 방문',v:n0(o.ga.ses)+'회',sub:'유입 경로별 방문(세션)',rows:rowsOf(o.ga.byCh,chk),unit:'회',note:gaNote||null,src:'GA4 속성 565561568'};
+    POP['f-lead']={t:'상담 신청',v:n0(o.leads)+'건',sub:'경로별 신청',rows:[['메타 신청서',o.crm.meta],['홈페이지 신청',o.homeLead],['기타(소개·전화 등)',o.crm.etc]],unit:'건',note:'메타 신청서·기타 = CRM 접수 기록(무효 '+o.crm.inv+'건 제외). 홈페이지 = GA4 신청 완료 이벤트(generate_lead '+o.ga.lead+'건)와 CRM 홈페이지 접수 중 큰 값.',src:src};
+    POP['f-show']={t:'쇼룸 방문',v:n0(o.crm.vis)+'건',sub:'유입 경로별 방문',rows:rowsOf(o.crm.visBy),unit:'건',note:'CRM에서 「방문」으로 표시된 고객(방문일 기준). 예약만 잡힌 건은 '+o.crm.rsv+'건.',src:'CRM'};
+    POP['c-1']={t:'노출 → 클릭 (클릭률)',v:c1==null?'—':c1.toFixed(2)+'%',calc:'클릭 '+n0(o.clk)+' ÷ 노출 '+n0(o.imp),goal:'기준 1% 이상 달성 · 0.5% 이상 적정',sub:'매체별 클릭률(%)',rows:[['메타',o.meta.imp?o.meta.clk/o.meta.imp*100:0],['네이버',o.nv.imp?o.nv.clk/o.nv.imp*100:0]],unit:'%',dec:2,src:src};
+    POP['c-2']={t:'클릭 → 홈페이지 (도착률)',v:c2==null?'—':c2.toFixed(0)+'%',calc:'광고 유입 방문 '+n0(o.ga.paid)+' ÷ 홈페이지로 가는 광고 클릭 '+n0(o.siteClk)+(gaNote?' ('+kd(o.ga.first)+'부터)':''),goal:'기준 70% 이상 달성 · 40% 이상 적정',sub:'광고 유입 방문(세션)',rows:rowsOf((function(){var m={};Object.keys(o.ga.byCh).forEach(function(k){if(PAID(k))m[k]=o.ga.byCh[k]});return m})(),chk),unit:'회',note:'메타 신청서 광고 클릭은 홈페이지로 가지 않아 분모에서 뺐습니다. GA4 수집 전 날짜의 클릭도 뺐습니다.'+(c2>100?' 광고 유입 방문이 클릭보다 많은 건 같은 사람이 여러 번 들어오거나, 광고 링크(utm)가 붙은 다른 게시물로 들어온 방문이 섞였기 때문입니다.':''),src:src};
+    POP['c-3']={t:'홈페이지 → 신청 (신청률)',v:c3==null?'—':c3.toFixed(1)+'%',calc:'홈페이지 신청 '+o.homeLead+' ÷ 방문 '+n0(o.ga.ses),goal:'기준 2% 이상 달성 · 1% 이상 적정',sub:'신청 관련 이벤트',rows:[['신청 완료(generate_lead)',o.ga.lead],['양식 제출(form_submit)',o.ga.fsub]],unit:'건',src:'GA4'};
+    POP['c-4']={t:'신청 → 쇼룸 방문',v:c4==null?'—':c4.toFixed(0)+'%',calc:'방문 '+o.crm.vis+' ÷ 신청 '+o.leads,goal:'기준 30% 이상 달성 · 15% 이상 적정',sub:'단계별 인원',rows:[['신청',o.leads],['예약 잡힘',o.crm.rsv],['방문',o.crm.vis],['계약',o.crm.con]],unit:'명',src:'CRM'};
+    POP['k-spend']={t:'쓴 광고비',v:won(o.spend),calc:'직전 기간 '+won(p.spend),goal:'메타 '+mShare.toFixed(0)+'% · 네이버 '+(o.spend?(100-mShare).toFixed(0):0)+'%',sub:'캠페인별 광고비',rows:rowsOf(Object.assign(camMap(o.meta,meta&&meta.camps,function(b){return b.spend}),camMap(o.nv,nv&&nv.camps,function(b){return b.spend}))),unit:'원',src:src};
+    POP['k-lead']={t:'상담 신청',v:n0(o.leads)+'건',calc:'광고비 '+won(o.spend)+' ÷ 신청 '+o.leads,goal:'신청 1건에 '+(o.leads?won(cpl):'—')+' · 직전 기간 '+p.leads+'건',sub:'경로별 신청',rows:POP['f-lead'].rows,unit:'건',src:src};
+    POP['k-show']={t:'쇼룸 방문',v:n0(o.crm.vis)+'건',calc:'광고비 '+won(o.spend)+' ÷ 방문 '+o.crm.vis,goal:'방문 1건에 '+(o.crm.vis?won(cpv):'—')+' · 직전 기간 '+p.crm.vis+'건',sub:'유입 경로별 방문',rows:rowsOf(o.crm.visBy),unit:'건',src:'CRM'};
+    POP['k-con']={t:'계약',v:n0(o.crm.con)+'건',calc:'광고비 '+won(o.spend)+' ÷ 계약 '+o.crm.con,goal:'계약 1건에 '+(o.crm.con?won(cpc2):'—')+' · 직전 기간 '+p.crm.con+'건',sub:'유입 경로별 계약',rows:rowsOf(o.crm.conBy),unit:'건',note:'CRM 상담 결과가 「계약」인 고객(결과 입력일 기준).',src:'CRM'};
+    window.UND_POP=POP;
+    return {html:h,sig:JSON.stringify([PER,o.leads,o.crm.vis,o.crm.con,o.crm.rsv,upd])};
+  }
+
+  function legend(){
+    var D=window.UND_DAILY, el=document.getElementById('adv-leg'); if(!el)return;
+    el.innerHTML=D.series.map(function(s){
+      var sum=s.data.reduce(function(a,b){return a+b},0), n=s.data.length||1;
+      return '<div class="lgi"><div class="nm"><i style="background:'+s.color+'"></i>'+s.name+'</div><div class="vv"><b class="num">'+sum.toLocaleString()+'</b><small>회</small></div><div class="cg fl num">하루 평균 '+(sum/n).toFixed(1)+'회</div></div>';
+    }).join('');
+  }
   function curve(p){
     var d='M'+p[0][0]+','+p[0][1];
     for(var i=0;i<p.length-1;i++){var p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2,t=.18;
       d+=' C'+(p1[0]+(p2[0]-p0[0])*t).toFixed(1)+','+(p1[1]+(p2[1]-p0[1])*t).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])*t).toFixed(1)+','+(p2[1]-(p3[1]-p1[1])*t).toFixed(1)+' '+p2[0]+','+p2[1];}
     return d;
   }
-  function legend(){
-    var D=window.UND_DAILY, el=document.getElementById('adv-leg'); if(!el)return;
-    el.innerHTML=D.series.map(function(s){
-      var n=s.data.length,l=mean(s.data,n-7,n),p=mean(s.data,n-14,n-7),c=(l/p-1)*100;
-      var cls=c>=10?'up':c<=-10?'dn':'fl', word=c>=10?'오르는 중':c<=-10?'내려가는 중':'비슷함';
-      return '<div class="lgi"><div class="nm"><i style="background:'+s.color+'"></i>'+s.name+'</div><div class="vv"><b class="num">'+Math.round(l)+'</b><small>명 / 일</small></div><div class="cg '+cls+' num">'+(c>=0?'▲ ':'▼ ')+Math.abs(c).toFixed(0)+'% · '+word+'</div></div>';
-    }).join('');
-  }
   function chart(){
     var D=window.UND_DAILY, svg=document.getElementById('adv-trend'), box=document.getElementById('adv-chartbox'), hov=document.getElementById('adv-hov');
-    if(!svg||!box||!box.clientWidth)return;
-    var W=box.clientWidth,H=280,pl=36,pr=16,pt=16,pb=28,n=D.dates.length;
-    var mx=0;D.series.forEach(function(s){mx=Math.max(mx,Math.max.apply(null,s.data))});
-    var step=mx>100?50:mx>40?20:10, max=Math.ceil(mx*1.1/step)*step;
+    if(!D||!svg||!box||!box.clientWidth)return;
+    var n=D.dates.length;
+    if(n<2){svg.style.display='none';box.insertAdjacentHTML('beforeend','<div class="dim" style="padding:40px 0;text-align:center;font-size:13px">이 기간에는 그릴 방문 데이터가 부족합니다(2일 이상 필요).</div>');return}
+    var W=box.clientWidth,H=280,pl=36,pr=16,pt=16,pb=28;
+    var mx=1;D.series.forEach(function(s){mx=Math.max(mx,Math.max.apply(null,s.data))});
+    var step=mx>200?100:mx>100?50:mx>40?20:mx>15?10:5, max=Math.ceil(mx*1.1/step)*step;
     var x=function(i){return pl+(W-pl-pr)*i/(n-1)}, y=function(v){return pt+(H-pt-pb)*(1-v/max)};
     svg.setAttribute('viewBox','0 0 '+W+' '+H);
     var g='<defs>'+D.series.map(function(s){return '<linearGradient id="advgr-'+s.key+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+s.color+'" stop-opacity=".16"/><stop offset="1" stop-color="'+s.color+'" stop-opacity="0"/></linearGradient>'}).join('')+'</defs>';
     for(var v=0;v<=max;v+=step){g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--b2)"'+(v?' stroke-dasharray="2 4"':'')+'/><text class="ax" x="'+(pl-10)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>'}
-    for(var i=0;i<n-3;i+=7){g+='<text class="ax" x="'+x(i)+'" y="'+(H-8)+'" text-anchor="'+(i?'middle':'start')+'">'+md(D.dates[i])+'</text>'}
+    var every=n>20?7:n>8?3:1;
+    for(var i=0;i<n-1;i+=every){if(n-1-i<every/2&&i)continue;g+='<text class="ax" x="'+x(i)+'" y="'+(H-8)+'" text-anchor="'+(i?'middle':'start')+'">'+md(D.dates[i])+'</text>'}
     g+='<text class="ax" x="'+x(n-1)+'" y="'+(H-8)+'" text-anchor="end">'+md(D.dates[n-1])+'</text>';
-    D.events.forEach(function(e){var i=-1;D.dates.forEach(function(d,k){if(d.toDateString()===e.date.toDateString())i=k});if(i<0)return;var xx=x(i);
-      g+='<line x1="'+xx+'" x2="'+xx+'" y1="'+(pt+18)+'" y2="'+(H-pb)+'" stroke="var(--b3)" stroke-dasharray="3 3"/>'
-       +'<rect x="'+(xx-46)+'" y="'+(pt-4)+'" width="92" height="20" rx="4" fill="var(--bg3)"/><text x="'+xx+'" y="'+(pt+10)+'" text-anchor="middle" font-size="11" font-weight="600" fill="var(--t2)" style="font-family:var(--f)">'+e.label+'</text>'});
     D.series.forEach(function(s){
       var p=s.data.map(function(v,i){return [+x(i).toFixed(1),+y(v).toFixed(1)]}), d=curve(p);
       if(s.area)g+='<path d="'+d+' L'+x(n-1)+','+(H-pb)+' L'+x(0)+','+(H-pb)+' Z" fill="url(#advgr-'+s.key+')"/>';
@@ -1389,12 +1559,11 @@ window.UNDAdv = (function(){
   var pop=null, cur=null;
   function fmt(v,dec){return dec?v.toFixed(dec):Math.round(v).toLocaleString()}
   function popHtml(d){
-    var mx=Math.max.apply(null,d.rows.map(function(r){return r[1]}))||1;
+    var mx=Math.max.apply(null,d.rows.map(function(r){return r[1]}).concat([0]))||1;
     var h='<div class="pp-h"><div><div class="pp-t">'+d.t+'</div><div class="pp-v num">'+d.v+'</div></div><button type="button" class="pp-x" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>';
     if(d.calc)h+='<div class="pp-calc"><span>계산</span>'+d.calc+'<em>'+d.goal+'</em></div>';
-    h+='<div class="pp-sub">'+d.sub+'</div><div class="pp-rows">'+d.rows.map(function(r){
-      return '<div class="pp-r"><span class="l">'+r[0]+'</span><span class="b"><i style="width:'+Math.max(2,r[1]/mx*100)+'%"></i></span><span class="v num">'+fmt(r[1],d.dec)+'<small>'+d.unit+'</small></span></div>'}).join('')+'</div>';
-    if(d.wk)h+='<div class="pp-sub">주차별</div><table class="pp-wk"><tr><th>기간</th><th class="r">'+(d.sub.replace(/.*별 /,''))+'</th><th class="r">방문</th></tr>'+d.wk.map(function(w){return '<tr><td>'+w[0]+'</td><td class="r num">'+(typeof w[1]==='number'?w[1].toLocaleString():w[1])+'</td><td class="r num">'+w[2]+'</td></tr>'}).join('')+'</table>';
+    h+='<div class="pp-sub">'+d.sub+'</div><div class="pp-rows">'+(d.rows.length?d.rows.map(function(r){
+      return '<div class="pp-r"><span class="l">'+r[0]+'</span><span class="b"><i style="width:'+Math.max(2,r[1]/mx*100)+'%"></i></span><span class="v num">'+fmt(r[1],d.dec)+'<small>'+d.unit+'</small></span></div>'}).join(''):'<div class="dim" style="font-size:12px">이 기간 기록 없음</div>')+'</div>';
     if(d.note)h+='<div class="pp-note">'+d.note+'</div>';
     if(d.src)h+='<div class="pp-src"><i></i>'+d.src+'</div>';
     return h;
@@ -1414,13 +1583,15 @@ window.UNDAdv = (function(){
     pop.querySelector('.pp-x').onclick=close;
   }
   function close(){if(!pop)return;pop.classList.remove('on'); if(cur)cur.classList.remove('pop-on'); cur=null}
-  var wired=false;
+  var wired=false, view=null;
   function wire(){
     if(wired)return; wired=true;
     var host=document.createElement('div'); host.className='adv adv-host';
     host.innerHTML='<div class="pop" id="adv-pop" role="dialog"></div>'; document.body.appendChild(host);
     pop=host.firstChild;
     document.addEventListener('click',function(e){
+      var tb=e.target.closest&&e.target.closest('.adv .tab[data-per]');
+      if(tb){PER=tb.getAttribute('data-per');try{localStorage.setItem('und-adv-per',PER)}catch(_){}paint(false);return}
       var el=e.target.closest&&e.target.closest('[data-pop]');
       if(el&&el.closest('.adv')){open(el);return}
       if(!e.target.closest||!e.target.closest('#adv-pop'))close();
@@ -1428,13 +1599,27 @@ window.UNDAdv = (function(){
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
     window.addEventListener('scroll',function(){if(cur){if(document.body.contains(cur))place(cur);else close();}},true);
     var t; window.addEventListener('resize',function(){if(cur)place(cur);clearTimeout(t);t=setTimeout(chart,120)});
+    try{PER=localStorage.getItem('und-adv-per')||PER}catch(_){}
+    if(window.claude&&window.claude.use)window.claude.use('db').then(function(db){
+      unsub=db.doc('adstats/daily').onSnapshot(function(s){AD=s.exists?s.data():null;adLoaded=true;paint(true)},function(){adLoaded=true;paint(true)});
+    });
   }
-  function mount(view){
-    wire(); close();
-    view.innerHTML=HTML; legend();
+  function paint(quiet){
+    if(!view||!document.body.contains(view)||!view.querySelector('.adv'))return;
+    close(); var b=build(); lastSig=b.sig;
+    view.innerHTML=b.html; if(quiet)view.firstChild.classList.add('noanim');
+    legend(); requestAnimationFrame(chart);
+  }
+  function mount(v){
+    view=v; wire(); close();
+    var b=build(); lastSig=b.sig; v.innerHTML=b.html; legend();
     requestAnimationFrame(chart);
   }
-  return {mount:mount, close:close, render:chart};
+  function update(){ // CRM 고객 데이터가 바뀌었을 때(1분 자동 갱신 포함) — 숫자가 달라질 때만 조용히 다시 그림
+    if(!view||!document.body.contains(view))return;
+    if(build().sig!==lastSig)paint(true);
+  }
+  return {mount:mount, close:close, render:chart, update:update};
 })();
 </script>
 
@@ -4371,7 +4556,7 @@ window.UNDAdv = (function(){
   }, 1000);
   setInterval(function () { if (!S.modal && !S.dragging) scheduleRender(); }, 60000);
 
-  VIEW.ads = { mount: function () { window.UNDAdv.mount($('#view')); }, update: function () { } };
+  VIEW.ads = { mount: function () { window.UNDAdv.mount($('#view')); }, update: function () { window.UNDAdv.update(); } };
 
   // ---------------------------------------------------------------- 시작
   function boot() {
