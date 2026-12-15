@@ -1825,7 +1825,10 @@ window.UNDAdv = (function(){
     var naDays = {};
     calls.slice(connIdx + 1).forEach(function (k) { naDays[dayOf(k.at)] = 1; });
     var na = Object.keys(naDays).length;
+    // UND: CRM 문자 발송 미연동 — 문자 단계는 건너뛰고 전화·예약 기준으로만 다음 할 일·지연을 잡는다. 알리고 연동 후 false로.
+    var NO_SMS = true;
     function sent(codes, since) {
+      if (NO_SMS) return true;
       return sms.some(function (s) { return codes.indexOf(s.code) >= 0 && (!since || dayOf(s.at) >= since); });
     }
     function lastSentDay(codes) {
@@ -1833,6 +1836,7 @@ window.UNDAdv = (function(){
     }
     var LASTD = lastDay || today;
     function sentB(n) {
+      if (NO_SMS) return true;
       return sms.some(function (s) { return /^B[123]$/.test(s.code) && +s.code.charAt(1) >= n && dayOf(s.at) >= LASTD; });
     }
     var rsv = c.rsv && c.rsv.date ? c.rsv : null;
@@ -1942,7 +1946,7 @@ window.UNDAdv = (function(){
       }
       case 12: {
         var k12 = dayOf(c.cresAt);
-        if (sent(['D1'], k12)) set('입금 확인 → 결제일 입력', W(lastSentDay(['D1']), 1), { type: 'pay' });
+        if (sent(['D1'], k12)) set('입금 확인 → 결제일 입력', W(lastSentDay(['D1']) || k12 || today, 1), { type: 'pay' });
         else set('D1 주문·입금 안내 문자 (쇼룸에서 결제했으면 결제일만)', k12 || today, { type: 'sms', code: 'D1' });
         break;
       }
@@ -1970,6 +1974,7 @@ window.UNDAdv = (function(){
         break;
       case 99: set('끝 — 오신청이면 고객 삭제', '', { type: 'none' }); break;
     }
+    if (NO_SMS && act.type === 'sms') set('끝 — 고객이 연락하면 다시', '', { type: 'none' });
     var flag = due ? (due < today ? '지연' : due === today ? '오늘' : '예정') : '';
     var slot = (rsv && rsv.time && c.visit !== '취소' && code < 90) ? rsv.date + '|' + rsv.time : '';
     return {
