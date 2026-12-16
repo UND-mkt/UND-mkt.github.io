@@ -1550,7 +1550,7 @@ window.UNDAdv = (function(){
     var meta=AD&&AD.meta, nv=AD&&AD.naver;
     var POP={};
     // 전환 단계
-    var c1=o.imp?o.clk/o.imp*100:null, c2=o.siteClk?o.ga.paid/o.siteClk*100:null, c3=o.ga.ses?o.homeLead/o.ga.ses*100:null, c4=o.leads?o.crm.vis/o.leads*100:null;
+    var c1=o.imp?o.clk/o.imp*100:null, c2=o.siteClk?o.ga.paid/o.siteClk*100:null, c3=o.ga.ses?o.homeLead/o.ga.ses*100:null, c4=o.leads?o.crm.rsv/o.leads*100:null;
     var g1=grade(c1,1,.5), g2=grade(c2,70,40), g3=grade(c3,2,1), g4=grade(c4,30,15);
     var gaNote=o.ga.first&&o.ga.first>r.s?'GA4는 '+kd(o.ga.first)+'부터 수집':'';
     var tabs=[['wk','이번 주'],['m','이번 달'],['pm','지난달'],['30','최근 30일']].map(function(x){return '<div class="tab'+(x[0]===PER?' on':'')+'" data-per="'+x[0]+'">'+x[1]+'</div>'}).join('');
@@ -1569,11 +1569,11 @@ window.UNDAdv = (function(){
       +box('','f-clk','STEP 2 · 관심','광고 클릭',n0(o.clk),'번')
       +box('','f-visit','STEP 3 · 고려','홈페이지 방문',n0(o.ga.ses),'회')
       +box('','f-lead','STEP 4 · 전환','상담 신청',n0(o.leads),'건')
-      +box(' end','f-show','STEP 5 · 방문','쇼룸 방문',n0(o.crm.vis),'건')
+      +box(' end','f-show','STEP 5 · 방문','쇼룸 방문 예약',n0(o.crm.rsv),'건')
       +cv(g1,'c-1','노출 → 클릭',c1==null?'—':c1.toFixed(2)+'%','클릭률','기준 1%')
       +cv(g2,'c-2','클릭 → 홈페이지',c2==null?'—':c2>100?'100%+':c2.toFixed(0)+'%','도착률','기준 70%')
       +cv(g3,'c-3','홈페이지 → 신청',c3==null?'—':c3.toFixed(1)+'%','신청률','기준 2%')
-      +cv(g4,'c-4','신청 → 쇼룸 방문',c4==null?'—':c4.toFixed(0)+'%',o.leads?o.leads+'명 중 예약 '+o.crm.rsv+' · 방문 '+o.crm.vis:'','기준 30%')
+      +cv(g4,'c-4','신청 → 방문 예약',c4==null?'—':c4.toFixed(0)+'%',o.leads?o.leads+'명 중 예약 '+o.crm.rsv+' · 방문 완료 '+o.crm.vis:'','기준 30%')
       +'</div></div>';
     var BN={1:'광고는 보이는데 누르는 사람이 적습니다. 첫 장 이미지·문구를 바꿔 볼 구간입니다.',2:'광고를 눌러도 홈페이지까지 오는 비율이 낮습니다. 링크·페이지 속도를 점검할 구간입니다.',3:'홈페이지에 와도 신청이 적습니다. 예약 버튼 위치·신청 양식을 손볼 구간입니다.',4:'신청 후 쇼룸 방문으로 이어지는 비율이 낮습니다. 첫 통화 속도·방문 혜택 안내를 점검할 구간입니다.'};
     var NM={1:'노출 → 클릭',2:'클릭 → 홈페이지',3:'홈페이지 → 신청',4:'신청 → 방문'};
@@ -1583,12 +1583,12 @@ window.UNDAdv = (function(){
     h+='</div></section>';
 
     // ② KPI
-    var cpl=o.leads?o.spend/o.leads:0, cpv=o.crm.vis?o.spend/o.crm.vis:0, cpc2=o.crm.con?o.spend/o.crm.con:0;
+    var cpl=o.leads?o.spend/o.leads:0, cpv=o.crm.rsv?o.spend/o.crm.rsv:0, cpc2=o.crm.con?o.spend/o.crm.con:0;
     var mShare=o.spend?o.meta.spend/o.spend*100:0;
     h+='<section><div class="sec-h"><h2>'+(PER==='m'?'이번 달':PER==='pm'?'지난달':PER==='wk'?'이번 주':'최근 30일')+' 한눈에</h2><p>직전 같은 길이 기간('+kd(prevOf(r).s)+' ~ '+kd(prevOf(r).e)+')과 비교</p></div><div class="kpis">'
       +'<div class="card kpi" data-pop="k-spend"><div class="l">쓴 광고비'+delta(o.spend,p.spend,true).replace(/jd (ok|bad)/,'jd mid')+'</div><div class="v num">'+n0(o.spend)+'<small>원</small></div><div class="bar"><i style="width:'+mShare.toFixed(1)+'%"></i></div><div class="s num">메타 <b>'+won(o.meta.spend)+'</b> · 네이버 <b>'+won(o.nv.spend)+'</b></div></div>'
       +'<div class="card kpi" data-pop="k-lead"><div class="l">상담 신청'+delta(o.leads,p.leads,true)+'</div><div class="v num">'+n0(o.leads)+'<small>건</small></div><div class="s num">신청 1건에 <b>'+(o.leads?won(cpl):'—')+'</b></div><div class="s dim num">메타 신청서 '+o.crm.meta+' · 홈페이지 '+o.homeLead+' · 기타 '+o.crm.etc+'</div></div>'
-      +'<div class="card kpi" data-pop="k-show"><div class="l">쇼룸 방문'+delta(o.crm.vis,p.crm.vis,true)+'</div><div class="v num">'+n0(o.crm.vis)+'<small>건</small></div><div class="s num">예약 확정 <b>'+n0(o.crm.rsv)+'</b>건 · 신청 대비 <b>'+pct(o.crm.vis,o.leads,0)+'</b> 방문</div><div class="s dim num">방문 1건에 '+(o.crm.vis?won(cpv):'—')+'</div></div>'
+      +'<div class="card kpi" data-pop="k-show"><div class="l">쇼룸 방문 예약'+delta(o.crm.rsv,p.crm.rsv,true)+'</div><div class="v num">'+n0(o.crm.rsv)+'<small>건</small></div><div class="s num">방문 완료 <b>'+n0(o.crm.vis)+'</b>건 · 신청 대비 <b>'+pct(o.crm.rsv,o.leads,0)+'</b> 예약</div><div class="s dim num">예약 1건에 '+(o.crm.rsv?won(cpv):'—')+'</div></div>'
       +'<div class="card kpi" data-pop="k-con"><div class="l">계약'+delta(o.crm.con,p.crm.con,true)+'</div><div class="v num">'+n0(o.crm.con)+'<small>건</small></div><div class="s num">방문 대비 <b>'+pct(o.crm.con,o.crm.vis,0)+'</b> 계약</div><div class="s dim num">계약 1건에 '+(o.crm.con?won(cpc2):'—')+'</div></div>'
       +'</div></section>';
 
@@ -1635,14 +1635,14 @@ window.UNDAdv = (function(){
     POP['f-clk']={t:'광고 클릭',v:n0(o.clk)+'번',sub:'매체별 클릭',rows:[['메타 (링크 클릭)',o.meta.clk],['네이버',o.nv.clk]],unit:'번',note:'메타 신청서 광고의 클릭은 홈페이지가 아니라 신청서 창으로 갑니다.',src:src};
     POP['f-visit']={t:'홈페이지 방문',v:n0(o.ga.ses)+'회',sub:'유입 경로별 방문(세션)',rows:rowsOf(o.ga.byCh,chk),unit:'회',note:gaNote||null,src:'GA4 속성 565561568'};
     POP['f-lead']={t:'상담 신청',v:n0(o.leads)+'건',sub:'경로별 신청',rows:[['메타 신청서',o.crm.meta],['홈페이지 신청',o.homeLead],['기타(소개·전화 등)',o.crm.etc]],unit:'건',note:'메타 신청서·기타 = CRM 접수 기록(무효 '+o.crm.inv+'건 제외). 홈페이지 = GA4 신청 완료 이벤트(generate_lead '+o.ga.lead+'건)와 CRM 홈페이지 접수 중 큰 값.',src:src};
-    POP['f-show']={t:'쇼룸 방문',v:n0(o.crm.vis)+'건',sub:'유입 경로별 방문',rows:rowsOf(o.crm.visBy),unit:'건',note:'CRM에서 「방문」으로 표시된 고객(방문일 기준). 예약만 잡힌 건은 '+o.crm.rsv+'건.',src:'CRM'};
+    POP['f-show']={t:'쇼룸 방문 예약',v:n0(o.crm.rsv)+'건',sub:'방문 완료 · 유입 경로별',rows:rowsOf(o.crm.visBy),unit:'건',note:'예약 확정 = 예약 날짜 입력 또는 통화 결과 「예약확정」 또는 TM 태그 「확정」. 이 중 CRM에서 「방문」 표시된 방문 완료는 '+o.crm.vis+'건.',src:'CRM'};
     POP['c-1']={t:'노출 → 클릭 (클릭률)',v:c1==null?'—':c1.toFixed(2)+'%',calc:'클릭 '+n0(o.clk)+' ÷ 노출 '+n0(o.imp),goal:'기준 1% 이상 달성 · 0.5% 이상 적정',sub:'매체별 클릭률(%)',rows:[['메타',o.meta.imp?o.meta.clk/o.meta.imp*100:0],['네이버',o.nv.imp?o.nv.clk/o.nv.imp*100:0]],unit:'%',dec:2,src:src};
     POP['c-2']={t:'클릭 → 홈페이지 (도착률)',v:c2==null?'—':c2.toFixed(0)+'%',calc:'광고 유입 방문 '+n0(o.ga.paid)+' ÷ 홈페이지로 가는 광고 클릭 '+n0(o.siteClk)+(gaNote?' ('+kd(o.ga.first)+'부터)':''),goal:'기준 70% 이상 달성 · 40% 이상 적정',sub:'광고 유입 방문(세션)',rows:rowsOf((function(){var m={};Object.keys(o.ga.byCh).forEach(function(k){if(PAID(k))m[k]=o.ga.byCh[k]});return m})(),chk),unit:'회',note:'메타 신청서 광고 클릭은 홈페이지로 가지 않아 분모에서 뺐습니다. GA4 수집 전 날짜의 클릭도 뺐습니다.'+(c2>100?' 광고 유입 방문이 클릭보다 많은 건 같은 사람이 여러 번 들어오거나, 광고 링크(utm)가 붙은 다른 게시물로 들어온 방문이 섞였기 때문입니다.':''),src:src};
     POP['c-3']={t:'홈페이지 → 신청 (신청률)',v:c3==null?'—':c3.toFixed(1)+'%',calc:'홈페이지 신청 '+o.homeLead+' ÷ 방문 '+n0(o.ga.ses),goal:'기준 2% 이상 달성 · 1% 이상 적정',sub:'신청 관련 이벤트',rows:[['신청 완료(generate_lead)',o.ga.lead],['양식 제출(form_submit)',o.ga.fsub]],unit:'건',src:'GA4'};
-    POP['c-4']={t:'신청 → 쇼룸 방문',v:c4==null?'—':c4.toFixed(0)+'%',calc:'방문 '+o.crm.vis+' ÷ 신청 '+o.leads,goal:'기준 30% 이상 달성 · 15% 이상 적정',sub:'단계별 인원',rows:[['신청',o.leads],['예약 잡힘',o.crm.rsv],['방문',o.crm.vis],['계약',o.crm.con]],unit:'명',src:'CRM'};
+    POP['c-4']={t:'신청 → 방문 예약',v:c4==null?'—':c4.toFixed(0)+'%',calc:'예약 '+o.crm.rsv+' ÷ 신청 '+o.leads,goal:'기준 30% 이상 달성 · 15% 이상 적정',sub:'단계별 인원',rows:[['신청',o.leads],['예약 잡힘',o.crm.rsv],['방문',o.crm.vis],['계약',o.crm.con]],unit:'명',src:'CRM'};
     POP['k-spend']={t:'쓴 광고비',v:won(o.spend),calc:'직전 기간 '+won(p.spend),goal:'메타 '+mShare.toFixed(0)+'% · 네이버 '+(o.spend?(100-mShare).toFixed(0):0)+'%',sub:'캠페인별 광고비',rows:rowsOf(Object.assign(camMap(o.meta,meta&&meta.camps,function(b){return b.spend}),camMap(o.nv,nv&&nv.camps,function(b){return b.spend}))),unit:'원',src:src};
     POP['k-lead']={t:'상담 신청',v:n0(o.leads)+'건',calc:'광고비 '+won(o.spend)+' ÷ 신청 '+o.leads,goal:'신청 1건에 '+(o.leads?won(cpl):'—')+' · 직전 기간 '+p.leads+'건',sub:'경로별 신청',rows:POP['f-lead'].rows,unit:'건',src:src};
-    POP['k-show']={t:'쇼룸 방문',v:n0(o.crm.vis)+'건',calc:'광고비 '+won(o.spend)+' ÷ 방문 '+o.crm.vis,goal:'방문 1건에 '+(o.crm.vis?won(cpv):'—')+' · 직전 기간 '+p.crm.vis+'건',sub:'유입 경로별 방문',rows:rowsOf(o.crm.visBy),unit:'건',src:'CRM'};
+    POP['k-show']={t:'쇼룸 방문 예약',v:n0(o.crm.rsv)+'건',calc:'광고비 '+won(o.spend)+' ÷ 예약 '+o.crm.rsv,goal:'예약 1건에 '+(o.crm.rsv?won(cpv):'—')+' · 직전 기간 '+p.crm.rsv+'건 · 방문 완료 '+o.crm.vis+'건',sub:'방문 완료 · 유입 경로별',rows:rowsOf(o.crm.visBy),unit:'건',src:'CRM'};
     POP['k-con']={t:'계약',v:n0(o.crm.con)+'건',calc:'광고비 '+won(o.spend)+' ÷ 계약 '+o.crm.con,goal:'계약 1건에 '+(o.crm.con?won(cpc2):'—')+' · 직전 기간 '+p.crm.con+'건',sub:'유입 경로별 계약',rows:rowsOf(o.crm.conBy),unit:'건',note:'CRM 상담 결과가 「계약」인 고객(결과 입력일 기준).',src:'CRM'};
     window.UND_POP=POP;
     return {html:h,sig:JSON.stringify([PER,o.leads,o.crm.vis,o.crm.con,o.crm.rsv,upd])};
