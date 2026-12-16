@@ -1518,11 +1518,13 @@ window.UNDAdv = (function(){
       AD.ga.days.forEach(function(x){if(!inR(x.d))return;o.ga.ses+=x.ses;o.ga.byCh[x.ch]=(o.ga.byCh[x.ch]||0)+x.ses;if(PAID(x.ch))o.ga.paid+=x.ses;if(x.ch==='Organic Search')o.ga.org+=x.ses});
       AD.ga.ev.forEach(function(x){if(!inR(x.d))return;if(x.ev==='generate_lead')o.ga.lead+=x.n;if(x.ev==='form_submit')o.ga.fsub+=x.n});
     }
+    /* 예약 확정 = 예약 날짜 입력 OR 마지막 통화 결과 「예약확정」 OR TM 태그 「확정」(날짜 미입력 건도 셈) */
+    function isRsv(c){if(c.rsv&&c.rsv.date)return true;var cl=c.calls||[];if(cl.length&&cl[cl.length-1].res==='예약확정')return true;var t=c.tmr;if(typeof t==='string'){try{t=JSON.parse(t)}catch(e){t=null}}if(t&&t.length&&t[t.length-1].cons==='확정')return true;return false}
     custs().forEach(function(c){
       var d=day(c.inAt), src=c.src||'기타';
       if(d&&inR(d)){
         if(c.close==='무효')o.crm.inv++;
-        else{o.crm.inn++;if(/meta|메타|페이스북|인스타/i.test(src))o.crm.meta++;else if(/홈페이지|아임웹|웹/.test(src))o.crm.home++;else o.crm.etc++;if(c.rsv&&c.rsv.date&&c.visit!=='취소')o.crm.rsv++}
+        else{o.crm.inn++;if(/meta|메타|페이스북|인스타/i.test(src))o.crm.meta++;else if(/홈페이지|아임웹|웹/.test(src))o.crm.home++;else o.crm.etc++;if(isRsv(c)&&c.visit!=='취소')o.crm.rsv++}
       }
       var vd=day(c.visitAt||(c.rsv&&c.rsv.date));
       if(c.visit==='방문'&&vd&&vd>=(window.UND_VIS_FROM||'')&&inR(vd)){o.crm.vis++;o.crm.visBy[src]=(o.crm.visBy[src]||0)+1}
@@ -1571,7 +1573,7 @@ window.UNDAdv = (function(){
       +cv(g1,'c-1','노출 → 클릭',c1==null?'—':c1.toFixed(2)+'%','클릭률','기준 1%')
       +cv(g2,'c-2','클릭 → 홈페이지',c2==null?'—':c2>100?'100%+':c2.toFixed(0)+'%','도착률','기준 70%')
       +cv(g3,'c-3','홈페이지 → 신청',c3==null?'—':c3.toFixed(1)+'%','신청률','기준 2%')
-      +cv(g4,'c-4','신청 → 쇼룸 방문',c4==null?'—':c4.toFixed(0)+'%',o.leads?o.leads+'명 중 '+o.crm.vis+'명':'','기준 30%')
+      +cv(g4,'c-4','신청 → 쇼룸 방문',c4==null?'—':c4.toFixed(0)+'%',o.leads?o.leads+'명 중 예약 '+o.crm.rsv+' · 방문 '+o.crm.vis:'','기준 30%')
       +'</div></div>';
     var BN={1:'광고는 보이는데 누르는 사람이 적습니다. 첫 장 이미지·문구를 바꿔 볼 구간입니다.',2:'광고를 눌러도 홈페이지까지 오는 비율이 낮습니다. 링크·페이지 속도를 점검할 구간입니다.',3:'홈페이지에 와도 신청이 적습니다. 예약 버튼 위치·신청 양식을 손볼 구간입니다.',4:'신청 후 쇼룸 방문으로 이어지는 비율이 낮습니다. 첫 통화 속도·방문 혜택 안내를 점검할 구간입니다.'};
     var NM={1:'노출 → 클릭',2:'클릭 → 홈페이지',3:'홈페이지 → 신청',4:'신청 → 방문'};
@@ -1586,7 +1588,7 @@ window.UNDAdv = (function(){
     h+='<section><div class="sec-h"><h2>'+(PER==='m'?'이번 달':PER==='pm'?'지난달':PER==='wk'?'이번 주':'최근 30일')+' 한눈에</h2><p>직전 같은 길이 기간('+kd(prevOf(r).s)+' ~ '+kd(prevOf(r).e)+')과 비교</p></div><div class="kpis">'
       +'<div class="card kpi" data-pop="k-spend"><div class="l">쓴 광고비'+delta(o.spend,p.spend,true).replace(/jd (ok|bad)/,'jd mid')+'</div><div class="v num">'+n0(o.spend)+'<small>원</small></div><div class="bar"><i style="width:'+mShare.toFixed(1)+'%"></i></div><div class="s num">메타 <b>'+won(o.meta.spend)+'</b> · 네이버 <b>'+won(o.nv.spend)+'</b></div></div>'
       +'<div class="card kpi" data-pop="k-lead"><div class="l">상담 신청'+delta(o.leads,p.leads,true)+'</div><div class="v num">'+n0(o.leads)+'<small>건</small></div><div class="s num">신청 1건에 <b>'+(o.leads?won(cpl):'—')+'</b></div><div class="s dim num">메타 신청서 '+o.crm.meta+' · 홈페이지 '+o.homeLead+' · 기타 '+o.crm.etc+'</div></div>'
-      +'<div class="card kpi" data-pop="k-show"><div class="l">쇼룸 방문'+delta(o.crm.vis,p.crm.vis,true)+'</div><div class="v num">'+n0(o.crm.vis)+'<small>건</small></div><div class="s num">신청 대비 <b>'+pct(o.crm.vis,o.leads,0)+'</b> 방문</div><div class="s dim num">방문 1건에 '+(o.crm.vis?won(cpv):'—')+'</div></div>'
+      +'<div class="card kpi" data-pop="k-show"><div class="l">쇼룸 방문'+delta(o.crm.vis,p.crm.vis,true)+'</div><div class="v num">'+n0(o.crm.vis)+'<small>건</small></div><div class="s num">예약 확정 <b>'+n0(o.crm.rsv)+'</b>건 · 신청 대비 <b>'+pct(o.crm.vis,o.leads,0)+'</b> 방문</div><div class="s dim num">방문 1건에 '+(o.crm.vis?won(cpv):'—')+'</div></div>'
       +'<div class="card kpi" data-pop="k-con"><div class="l">계약'+delta(o.crm.con,p.crm.con,true)+'</div><div class="v num">'+n0(o.crm.con)+'<small>건</small></div><div class="s num">방문 대비 <b>'+pct(o.crm.con,o.crm.vis,0)+'</b> 계약</div><div class="s dim num">계약 1건에 '+(o.crm.con?won(cpc2):'—')+'</div></div>'
       +'</div></section>';
 
