@@ -1409,6 +1409,28 @@ html:not(.role-ready) .app,html:not(.role-ready) .tabbar{visibility:hidden}
 <style>.ftmtot{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 12px;border-radius:8px;background:#eef4ff;color:#344054;font-size:13px;white-space:nowrap}.ftmtot b{color:#0955f9;font-size:15px;font-variant-numeric:tabular-nums}.ftmtot em{font-style:normal;color:#667085;font-size:12px;margin-left:6px;padding-left:8px;border-left:1px solid #c7d7fe}</style>
 <style>button.ftmtot{border:0;font:inherit;cursor:pointer}button.ftmtot:hover{background:#dfe9ff}.fdc u{text-decoration:none;font-size:10px;color:#8a94a6;line-height:10px}</style>
 <style id="cadot-adv"></style>
+<style id="vchk-css">
+.vchk{position:fixed;top:64px;right:max(16px,env(safe-area-inset-right,0px));z-index:55;width:min(300px,calc(100vw - 24px));max-height:min(60vh,440px);display:flex;flex-direction:column;background:var(--surface,var(--ground));color:var(--ink);border:2px solid var(--late);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.16);font-size:13px;overflow:hidden}
+.vchk[hidden]{display:none}
+.vchk header{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--late-soft);border-bottom:1px solid var(--line)}
+.vchk.min header{border-bottom:0}
+.vchk header b{font-size:14px}
+.vchk header .cnt{font-weight:700;color:var(--late);font-family:var(--num)}
+.vchk header .linkbtn{margin-left:auto;font-size:12px}
+.vchk .dot{width:8px;height:8px;border-radius:50%;background:var(--late);flex:none;animation:vchkp 1.6s ease-in-out infinite}
+@keyframes vchkp{50%{opacity:.25}}
+.vchk .vl{overflow-y:auto;flex:1 1 auto}
+.vchk .vr{padding:10px 12px;border-bottom:1px solid var(--line)}
+.vchk .vr:last-child{border-bottom:0}
+.vchk .l1{display:flex;align-items:baseline;gap:6px}
+.vchk .l1 .linkbtn{font-weight:700;font-size:14px}
+.vchk .l2{margin-top:2px;color:var(--mute);font-size:12px}
+.vchk .l2 .late{color:var(--late);font-weight:700}
+.vchk .bt{display:flex;gap:6px;margin-top:8px}
+.vchk .bt .btn{flex:1}
+.vchk .ft{padding:7px 12px;font-size:11px;color:var(--mute);border-top:1px solid var(--line)}
+@media print{.vchk{display:none!important}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1434,6 +1456,7 @@ html:not(.role-ready) .app,html:not(.role-ready) .tabbar{visibility:hidden}
 <aside class="drawer" id="drawer" hidden aria-label="고객 카드"></aside>
 <div id="modal" hidden></div>
 <div class="toast" id="toast" hidden role="status"></div>
+<div class="vchk" id="vchk" hidden role="status" aria-live="polite"></div>
 <div class="drop" id="drop" hidden><div><b>Meta 잠재 고객 파일을 놓으세요</b><span>CSV · 엑셀(xlsx · xls) — 새 고객만 더하고, 이미 있는 고객은 건너뜁니다</span></div></div>
 <nav class="tabbar" id="tabbar" aria-label="메뉴"></nav>
 <script>
@@ -2520,7 +2543,59 @@ window.UNDAdv = (function(){
     else if (S.lsBlocked) h = '<div class="banner warn"><b>저장이 막힌 브라우저</b><span>이 브라우저는 데이터를 남기지 않습니다. 설정 › 데이터에서 백업을 내려받아 두세요.</span></div>';
     else if (S.mode === 'local' && S.localReason === 'fallback') h = '<div class="banner"><b>이 브라우저에만 저장</b><span>지금 화면에서는 공유 저장을 쓸 수 없어 이 브라우저에 저장합니다. 로그인한 상태로 앱 링크를 열면 공유 저장으로 바뀝니다.</span></div>';
     if (b.innerHTML !== h) b.innerHTML = h;
+    renderVisitCheck();
   }
+
+  // ---------------------------------------------------------------- 방문 체크 알림(우측 상단)
+  // 예약 시간이 지났는데 방문 결과(방문 · 노쇼 · 취소)가 없거나, 예약 확정인데 날짜가 없으면 누를 때까지 떠 있음
+  function vchkConfirmed(c) {
+    var cl = c.calls || [];
+    if (cl.length && cl[cl.length - 1] && cl[cl.length - 1].res === '예약확정') return true;
+    var t = c.tmr; if (typeof t === 'string') { try { t = JSON.parse(t); } catch (e) { t = null; } }
+    return !!(t && t.length && t[t.length - 1] && t[t.length - 1].cons === '확정');
+  }
+  function visitPending() {
+    if (!writable() || isTM()) return [];
+    var t = today(), hm = L.timeOf(now());
+    return list().filter(function (x) {
+      var c = x.c;
+      if (!c || c.visit || c.close || x.d.code >= 90) return false;
+      var r = c.rsv && c.rsv.date ? c.rsv : null;
+      if (r) return !r.walkIn && (r.date < t || (r.date === t && (!r.time || r.time <= hm)));
+      return vchkConfirmed(c);
+    }).sort(function (a, b) {
+      var x = (a.c.rsv && a.c.rsv.date) || '9999', y = (b.c.rsv && b.c.rsv.date) || '9999';
+      return x !== y ? (x < y ? -1 : 1) : ((a.c.inAt || '') < (b.c.inAt || '') ? -1 : 1);
+    });
+  }
+  function vchkRow(x, t) {
+    var c = x.c, r = c.rsv && c.rsv.date ? c.rsv : null, id = esc(c.id);
+    var n = r ? Math.round((L.parse(t) - L.parse(r.date)) / 864e5) : 0;
+    var when = r ? esc(md(r.date) + (r.time ? ' ' + r.time : '')) + ' 예약' + (n > 0 ? ' · <b class="late">' + n + '일 지남</b>' : '')
+      : '예약 확정 · <b class="late">날짜 미입력</b>';
+    var B = function (v, cls) { return '<button type="button" class="btn sm' + (cls || '') + '" data-act="visit-set" data-id="' + id + '" data-v="' + v + '">' + v + '</button>'; };
+    return '<div class="vr"><div class="l1"><button type="button" class="linkbtn" data-act="open" data-id="' + id + '">' + esc(c.name || c.phone || '이름 없음') + '</button>' +
+      (c.party ? '<span class="muted small">' + esc(c.party) + '</span>' : '') + '</div>' +
+      '<div class="l2">' + when + '</div><div class="bt">' + B('방문', ' primary') + B('노쇼') + B('취소') + '</div></div>';
+  }
+  function vchkPos() {
+    var el = $('#vchk'), tb = $('.top'); if (!el || el.hidden) return;
+    var b = tb ? tb.getBoundingClientRect().bottom : 56;
+    el.style.top = Math.max(8, Math.round(b) + 10) + 'px';
+  }
+  function renderVisitCheck() {
+    var el = $('#vchk'); if (!el) return;
+    var xs = visitPending(), t = today();
+    if (!xs.length) { el.hidden = true; if (el._h) { el._h = ''; el.innerHTML = ''; } return; }
+    var h = '<header><span class="dot"></span><b>방문 체크</b><span class="cnt">' + xs.length + '건</span>' +
+      '<button type="button" class="linkbtn" data-act="vchk-min">' + (S.vchkMin ? '펼치기' : '접기') + '</button></header>' +
+      (S.vchkMin ? '' : '<div class="vl">' + xs.map(function (x) { return vchkRow(x, t); }).join('') + '</div><div class="ft">방문 · 노쇼 · 취소를 누르면 사라집니다</div>');
+    if (el._h !== h) { el._h = h; el.innerHTML = h; }
+    el.classList.toggle('min', !!S.vchkMin);
+    el.hidden = false; vchkPos();
+  }
+  window.addEventListener('resize', vchkPos);
+  setInterval(function () { if (!document.hidden) renderVisitCheck(); }, 60000);
 
   // ---------------------------------------------------------------- 다음 할 일 버튼
   function primaryBtn(x, cls) {
@@ -4703,7 +4778,7 @@ window.UNDAdv = (function(){
     mountView(); renderNav();
     window.scrollTo(0, 0);
   }
-  function mountView() { tmFix(); deriveAll(); pendingMount = false; VIEW[S.view].mount(); }
+  function mountView() { tmFix(); deriveAll(); pendingMount = false; VIEW[S.view].mount(); renderVisitCheck(); }
 
   // ---------------------------------------------------------------- 이벤트
   var ACT = {};
@@ -4874,6 +4949,7 @@ window.UNDAdv = (function(){
     }, '방문 결과 「' + v + '」');
     if (v === '방문') { var d = D[id]; if (d && d.act.type === 'cres') openModal({ type: 'step', id: id, title: '상담 결과' }); }
   };
+  ACT['vchk-min'] = function () { S.vchkMin = !S.vchkMin; renderVisitCheck(); };
   ACT['cres-set'] = function (el) {
     var v = el.dataset.v, id = el.dataset.id; closeModal();
     edit(id, function (c) { c.cres = v; c.cresAt = now(); if (!c.visit) { c.visit = '방문'; c.visitAt = now(); if (!(c.rsv && c.rsv.date)) c.rsv = { date: today(), time: '', at: now(), walkIn: true }; } logPush(c, '상담', '상담 결과 「' + v + '」'); }, '상담 결과 「' + v + '」');
