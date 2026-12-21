@@ -2827,18 +2827,22 @@ window.UNDAdv = (function(){
         if (c.rsv && c.rsv.date) p += '<span class="pill rsv">예약 ' + esc(md(c.rsv.date)) + '</span>';
         return p;
       }
-      // 광고(세트 A/B · 광고 이름) → [광고 제목, 링크] — 게재 중 광고는 공개 광고 라이브러리(?id=라이브러리ID), 꺼진 광고는 라이브러리에 안 나와서 메타 미리보기(fb.me, 페북 로그인 필요) — 2026-11-30. 모르는 광고는 메이랩 페이지 광고 라이브러리로
-      var AD_MAP = { 'B · 광고1_공감형 v3': ['가게 없이 1년, 사장 먼저 해보기', 'https://fb.me/1U6HHkzBWaSC9ZU'], 'A · 광고1_공감형 v3': ['가게 없이 1년, 사장 먼저 해보기', 'https://fb.me/2A9iO0d4MmXBUzO'], 'B · 광고3_신뢰형 v3': ['창업 전, 1년 먼저 해보세요', 'https://fb.me/1UvxmY8I9vUjshy'], 'A · 광고3_신뢰형 v3': ['창업 전, 1년 먼저 해보세요', 'https://fb.me/1V5ZWncPO54yVo9'], 'B · 광고2_증명형 v3': ['가게 없이 주문 1,250건, 비결은?', 'https://www.facebook.com/ads/library/?id=1815627676360621'], 'A · 광고2_증명형 v3': ['가게 없이 주문 1,250건, 비결은?', 'https://www.facebook.com/ads/library/?id=1815627676360621'], 'B · 광고3_신뢰형': ['1년 해보고 결정하세요', 'https://fb.me/24hZtDK0aensR3F'], 'A · 광고3_신뢰형': ['1년 해보고 결정하세요', 'https://fb.me/27yeURcCkskwmfF'], 'B · 광고2_증명형': ['가게 없이 주문 1,250건', 'https://fb.me/1U9NZKTnbhLhpLX'], 'A · 광고2_증명형': ['가게 없이 주문 1,250건', 'https://fb.me/2QNjxSx4ZX1Qp8v'], 'B · 광고1_공감형': ['가게 없이 1년, 사장 먼저', 'https://fb.me/2Lg5GBidOsAzgHR'], 'A · 광고1_공감형': ['가게 없이 1년, 사장 먼저', 'https://fb.me/2Np8wyYKH9KaUHu'], '식빵샌드위치_광고3_커리큘럼형': ['10종 보고 6종 직접 실습', 'https://fb.me/1YnIaBP07jsWCuu'], '식빵샌드위치_광고1_메뉴형': ['창업 메뉴 10종, 하루에', 'https://fb.me/237Be0aOibQWKiw'], '식빵샌드위치_광고2_강사형': ['전문점 대표 출신 강사님', 'https://fb.me/2v0ZLtN1CftBErF'] };
-      var AD_LIB = 'https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=KR&view_all_page_id=208087266766039';
+      // 광고 칸: metaAd = 「플랫폼 · 캠페인 · 광고 이름 · 양식 …」(und_lead_sync) → UND 광고 미리보기(fb.me, 페북 로그인 필요).
+      // 같은 이름 광고가 둘 이상이거나 광고 정보가 없는 리드는 UND 페이지(1325759097296044) 광고 라이브러리로.
+      // 2026-12-21: TM 이식 때 딸려 온 다른 고객사 광고표·광고 라이브러리를 UND 광고계정(act_1298152895698424) 광고로 교체
+      var AD_MAP = {"[잠재] 쇼룸 방문예약 카드뉴스 (12.07) · 같은 소파인데 왜 우리 집만 답답할까": "https://fb.me/24KLV71V8YEiHIX", "[잠재] 쇼룸 방문예약 카드뉴스 (12.07) · 우리 집 소파, 다시 고를 때가 됐다는 신호": "https://fb.me/1YaqTqS9WIlgiej", "[잠재] 쇼룸 방문예약 카드뉴스 (12.07) · 같은 가죽 소파인데 왜 가격이 다를까": "https://fb.me/z4FKo4nc5pBIkXY", "[전환] 쇼룸에서 직접 앉아보기 (12.01) · 같은 가죽 소파인데 왜 가격이 다를까": "https://fb.me/263p8hIdZhv955s", "[전환] 쇼룸에서 직접 앉아보기 (12.01) · 우리 집 소파, 다시 고를 때가 됐다는 신호": "https://fb.me/2FTMi2DvWAmV5AU", "[전환] 쇼룸에서 직접 앉아보기 (12.01) · 같은 소파인데 왜 우리 집만 답답할까": "https://fb.me/2dCSV83THpaqU4Y", "[전환] 쇼룸에서 직접 앉아보기 (12.01) · 신혼 소파, 뭘 사야 할까": "https://fb.me/28rRzVeivxeVPXD", "UND_코스트코_블프_NA10_2611 · 블프_제목B_코스트코1위": "https://fb.me/24EgEHDc3IQcwWN", "UND_코스트코_블프_NA10_2611 · 블프_제목A_프리미엄브랜드": "https://fb.me/2feiKIdNTTll16n", "총 예산 - 학습중 · 새 잠재 고객 광고": "https://fb.me/ziVGzHzsoN5lkdd", "일일 예산 - 준 최적화 · 새 잠재 고객 광고": "https://fb.me/2hTyviw7G7vUJhu"};
+      var AD_LIB = 'https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=KR&view_all_page_id=1325759097296044';
       function adCell(c) {
         var a = String(c.metaAd || ''), parts = a.split(' · ').filter(Boolean);
         if (!a) return '<span class="adc2"><b>' + esc(c.src || '—') + '</b></span>';
-        var ni = -1; parts.forEach(function (x, i) { if (ni < 0 && /광고\d+_/.test(x)) ni = i; });
-        var nm = ni >= 0 ? parts[ni] : '', set = ni > 0 && /^[A-Z]$/.test(parts[ni - 1]) ? parts[ni - 1] : '';
-        var hit = AD_MAP[(set ? set + ' · ' : '') + nm] || AD_MAP[nm] || null;
-        var title = hit ? hit[0] : (nm.replace(/^.*광고\d+_/, '') || '광고'), url = hit ? hit[1] : AD_LIB;
-        var pf = /인스타/.test(parts[0]) ? '인스타그램' : /페이스북/.test(parts[0]) ? '페이스북' : (parts[0] || '');
-        return '<span class="adc2" title="' + esc(a) + '"><a href="' + esc(url) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">' + esc(title) + ' <i>↗</i></a><em>' + esc(pf) + (set ? ' · ' + set + '세트' : '') + '</em></span>';
+        var p0 = /인스타|페이스북|메신저|오디언스|instagram|facebook/i.test(parts[0] || '') ? 1 : 0;
+        var fi = -1; parts.forEach(function (x, i) { if (fi < 0 && /^양식 /.test(x)) fi = i; });
+        var mid = parts.slice(p0, fi < 0 ? parts.length : fi);
+        var camp = mid.length >= 2 ? mid[0] : '', adn = mid.length ? mid[mid.length - 1] : '';
+        var url = (camp && AD_MAP[camp + ' · ' + adn]) || AD_LIB;
+        var pf = p0 ? (/인스타/.test(parts[0]) ? '인스타그램' : /페이스북/.test(parts[0]) ? '페이스북' : parts[0]) : '';
+        var sub = [pf, camp].filter(Boolean).join(' · ');
+        return '<span class="adc2" title="' + esc(a) + '"><a href="' + esc(url) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">' + esc(adn || '광고 정보 없음') + ' <i>↗</i></a><em>' + esc(sub) + '</em></span>';
       }
       function memoCell(c) {
         var cs = (c.calls || []).filter(function (k) { return k && k.note && k.note !== ST_NOTE && k.note !== '목록에서 예약'; });
@@ -4610,7 +4614,6 @@ window.UNDAdv = (function(){
   }
   // ---- TM 문자 3종(관심 · 예약 · 부재) — 고객 카드에서 바로 보냄, 보내기 전 확인 (2026-12-01 사용자 요청)
   var TM_LINK = {};
-  var TM_REPLY = '정미영 이사(010-5472-6641)';
   var TM_SMS = [];
   function tmList() { var o = OVR.tmsms; return Array.isArray(o) && o.length ? o : TM_SMS; }
   function tmSmsText(c, t) { return t.body.replace(/\{고객명\}/g, c.name || '고객'); }
@@ -4627,7 +4630,7 @@ window.UNDAdv = (function(){
   function pct(x) { return (Math.round(x * 1000) / 10).toFixed(1) + '%'; }
   function repRange() {
     var t = today();
-    if (!S.rep) S.rep = { a: t.slice(0, 8) + '01', b: t, to: '가치차림 담당자님' };
+    if (!S.rep) S.rep = { a: t.slice(0, 8) + '01', b: t, to: 'UND 담당자님' };
     return S.rep;
   }
   function repBizBack(d, n) { var x = d; for (var i = 0; i < n; i++) x = cal.workday(x, -1); return x; }
@@ -4820,7 +4823,7 @@ window.UNDAdv = (function(){
         '<span class="tspre">' + esc(txt) + '</span>',
       yes: '보내기', onYes: function () {
         if (!canSend()) { toast('연습 모드에서는 실제로 보내지 않습니다'); return; }
-        SMS[t.code] = SMS[t.code] || { code: t.code, name: '케닷', kind: '정보성' };
+        SMS[t.code] = SMS[t.code] || { code: t.code, name: 'UND', kind: '정보성' };
         smsSend(c, t.code, txt).then(function (r) { if (!r.ok) toast('보내기 실패 — ' + r.msg); });
       } });
   };
