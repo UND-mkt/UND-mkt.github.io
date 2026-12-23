@@ -5708,7 +5708,7 @@ window.UNDAdv = (function(){
   }
   function bdLiveFit() {
     var box = $('#bd-frame'), f = box && box.firstChild; if (!f) return;
-    var w = box.clientWidth, m = S.bd.size === 'm' || w < 600, fw = m ? Math.min(390, w) : 1280, k = m ? 1 : Math.min(1, w / fw), h = 780;
+    var w = box.clientWidth, m = S.bd.size === 'm' || w < 600, fw = m ? Math.min(390, w) : Math.max(w, 1000), k = m ? 1 : w / fw, h = Math.max(720, window.innerHeight - 110);
     box.classList.toggle('m', m); box.style.height = h + 'px';
     f.style.width = fw + 'px'; f.style.height = Math.round(h / k) + 'px'; f.style.transform = k < 1 ? 'scale(' + k + ')' : '';
   }
