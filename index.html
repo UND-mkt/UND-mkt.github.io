@@ -5698,13 +5698,13 @@ window.UNDAdv = (function(){
       (p.text ? '<div class="bd-text">' + esc(p.text) + '</div>' : '') + (p.html ? '<div class="bd-doc" id="bd-doc"></div>' : '') + bdLive(p) + '</article>' +
       (nx || pv ? '<nav class="bd-card bd-nav" aria-label="이전 글 다음 글">' + nav('다음 글', nx) + nav('이전 글', pv) + '</nav>' : '');
   }
-  // 시안 페이지(p.live = 이 사이트 안의 폴더 이름)를 직접 눌러볼 수 있게 표시. 로그인 정보에 닿지 못하도록 분리된 틀(allow-scripts만)에서 실행
+  // 시안 페이지(p.live = 이 사이트 안의 폴더 이름)를 직접 눌러볼 수 있게 표시. 로그인 정보에 닿지 못하도록 분리된 틀(allow-same-origin 없음)에서 실행. allow-forms가 없으면 예약 버튼이 막힘
   function bdLive(p) {
     if (!/^[\w-]+$/.test(p.live || '')) return '';
     var u = p.live + '/index.html';
     return '<section class="bd-live"><div class="bd-lbar"><b>직접 눌러보기</b><div class="seg" role="group" aria-label="화면 크기">' +
       [['', 'PC'], ['m', '휴대폰']].map(function (x) { return '<button type="button" data-act="bd-size" data-v="' + x[0] + '" aria-pressed="' + ((S.bd.size || '') === x[0]) + '">' + x[1] + '</button>'; }).join('') +
-      '</div><a class="btn" href="' + u + '" target="_blank" rel="noopener">새 창에서 보기</a></div><div class="bd-frame" id="bd-frame"><iframe sandbox="allow-scripts" src="' + u + '" title="' + esc(p.title || '시안') + '"></iframe></div></section>';
+      '</div><a class="btn" href="' + u + '" target="_blank" rel="noopener">새 창에서 보기</a></div><div class="bd-frame" id="bd-frame"><iframe sandbox="allow-scripts allow-forms" src="' + u + '" title="' + esc(p.title || '시안') + '"></iframe></div></section>';
   }
   function bdLiveFit() {
     var box = $('#bd-frame'), f = box && box.firstChild; if (!f) return;
