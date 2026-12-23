@@ -1653,12 +1653,65 @@ html:not(.role-ready) .app,html:not(.role-ready) .tabbar{visibility:hidden}
   .hb-cr{grid-template-columns:18px minmax(0,1fr) 70px 70px}.hb-cr>.bar,.hb-cr.hd2>div:nth-child(3){display:none}
   .hb-sr{grid-template-columns:100px minmax(0,1fr) 34px}
 }
+/* 왼쪽 메뉴 로고 — UND LIFE STYLE 흰 로고 (2026-12-22) */
+.rail .brand{gap:10px;padding:8px 14px 20px 8px}.rail .brand .blogo{height:27px;width:auto;display:block;flex:none}.rail .brand .bt b{font-size:14px;line-height:27px}
+.hb-cr .cpa .zero{color:var(--h-red);font-size:13px;font-family:'Pretendard Variable','Pretendard',sans-serif}
+@media (max-width:760px){.hb .sf .sf-s{flex-wrap:wrap;gap:1px 8px;height:auto}.hb .sf .sf-x{white-space:normal}}
+</style>
+<style id="und-board">
+/* ===== 운영현황 게시판 (2026-12-23) ===== */
+.bd{max-width:1120px}
+.bd-bar{min-height:38px}
+.bd-cnt{font-size:13px;color:#5F6878}.bd-cnt b{color:#0B1220}
+.bd-card{background:#fff;border:1px solid #E6EAF0;border-radius:14px;overflow:hidden}
+.bd-list{list-style:none;margin:0;padding:0}
+.bd-list li+li{border-top:1px solid #EEF1F5}
+.bd-row{display:grid;grid-template-columns:56px 92px minmax(0,1fr) 116px 112px;gap:12px;align-items:center;width:100%;padding:0 20px;min-height:52px;border:0;background:none;font:inherit;font-size:14px;color:#0B1220;text-align:left}
+button.bd-row{cursor:pointer}
+button.bd-row:hover{background:#F6F8FB}
+button.bd-row:hover .tt{text-decoration:underline;text-underline-offset:3px}
+button.bd-row:focus-visible,.bd-nav button:focus-visible{outline:2px solid #0955F9;outline-offset:-2px}
+.bd-row .n,.bd-row .ct,.bd-row .by,.bd-row .dt{font-size:13px;color:#5F6878}
+.bd-row .n,.bd-row .dt{text-align:center}
+.bd-row .tt{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd-head{min-height:42px;background:#F8F9FB;border-bottom:1px solid #E6EAF0}
+.bd-head span,.bd-head .tt{font-size:12.5px;font-weight:600;color:#5F6878}
+.bd-empty{padding:72px 20px}
+.bd-post>header{padding:24px 28px 18px;border-bottom:1px solid #EEF1F5}
+.bd-post h2{margin:0 0 8px;font-size:21px;line-height:1.4;letter-spacing:-.02em;color:#0B1220;word-break:keep-all;overflow-wrap:anywhere}
+.bd-post header p{margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#5F6878}
+.bd-text{padding:24px 28px;font-size:15px;line-height:1.75;color:#1C2430;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.bd-text+.bd-doc{border-top:1px solid #EEF1F5}
+.bd-doc{overflow:hidden;min-height:120px}
+.bd-doc iframe{display:block;border:0;width:100%;transform-origin:0 0}
+.bd-live{border-top:1px solid #EEF1F5}
+.bd-lbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:16px 28px}
+.bd-lbar b{font-size:15px;color:#0B1220}.bd-lbar .btn{margin-left:auto;text-decoration:none}
+.bd-frame{position:relative;overflow:hidden;border-top:1px solid #EEF1F5;background:#fff}
+.bd-frame iframe{display:block;border:0;transform-origin:0 0;background:#fff}
+.bd-frame.m{background:#EEF1F5}.bd-frame.m iframe{margin:0 auto}
+.bd-nav{margin-top:12px}
+.bd-nav button{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:48px;padding:0 20px;border:0;background:none;font:inherit;font-size:14px;text-align:left;cursor:pointer;color:#0B1220}
+.bd-nav button+button{border-top:1px solid #EEF1F5}
+.bd-nav button:hover{background:#F6F8FB}
+.bd-nav span,.bd-nav i{font-size:13px;font-style:normal;color:#5F6878}
+.bd-nav b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:480px){.tabbar{padding-left:6px;padding-right:6px}.tabbar button{min-width:0;font-size:10px;letter-spacing:-.05em}.tabbar button span:not(.dotn){white-space:nowrap}}
+@media (max-width:760px){
+  .bd-head{display:none}
+  .bd-row{grid-template-columns:auto auto minmax(0,1fr);gap:3px 12px;padding:13px 16px;min-height:64px}
+  .bd-row .n{display:none}
+  .bd-row .tt{grid-column:1/-1;grid-row:1;white-space:normal;line-height:1.45;word-break:keep-all}
+  .bd-row .ct,.bd-row .by,.bd-row .dt{grid-row:2;text-align:left}
+  .bd-post>header{padding:18px 16px 14px}.bd-post h2{font-size:18px}.bd-text{padding:18px 16px}
+  .bd-nav button{grid-template-columns:60px minmax(0,1fr);padding:10px 16px}.bd-nav i{display:none}
+}
 </style>
 </head>
 <body>
 <div class="app">
   <aside class="rail" aria-label="메뉴">
-    <div class="brand"><span class="mk"><i></i><i></i></span><span class="bt"><b>UND <span>CRM</span></b><small>남양주 쇼룸</small></span></div>
+    <div class="brand"><img class="blogo" alt="UND LIFE STYLE" width="93" height="27" src="data:image/png;base64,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"><span class="bt"><b><span>CRM</span></b></span></div>
     <nav class="nav" id="nav"></nav>
     <div class="rail-foot">
       <label><span>작업자(나)</span><select id="op" aria-label="작업자"></select></label>
@@ -1820,6 +1873,9 @@ window.UNDAdv = (function(){
     };
     var cpl=o.leads?o.spend/o.leads:0, cpv=o.crm.rsv?o.spend/o.crm.rsv:0, cpc2=o.crm.con?o.spend/o.crm.con:0;
     var mShare=o.spend?o.meta.spend/o.spend*100:0;
+    // 광고 지표 = 문의당 비용 (2026-12-22 사용자 지정). 낮을수록 좋음 → 내려가면 초록, 올라가면 빨강
+    var pcpl=p.leads&&p.spend?p.spend/p.leads:0;
+    function dlc(cur,prev){if(!cur||!prev)return '<span class="n" style="margin:0">이전 기간 기록 없음</span>';var c=Math.round((cur/prev-1)*100);return '<span class="'+(c<=0?'pos':'neg')+'">'+(c<=0?'▼':'▲')+' '+Math.abs(c)+'%</span><span class="n">이전 '+nD+'일 대비</span>'}
 
     // 머리
     var dd='<div class="hb-dd"><button type="button" class="dbtn" data-hbdd aria-haspopup="true" aria-expanded="false">'+IC.cal+'<span>'+PN[PER]+'</span><b>'+md2(r.s)+' – '+md2(r.e)+'</b><i>▾</i></button><div class="hb-pop" role="menu">'
@@ -1833,17 +1889,18 @@ window.UNDAdv = (function(){
     // ① KPI
     var sp=man(o.spend);
     h+='<div class="hb-kpis">'
-      +'<div class="hb-kpi main" data-pop="k-inq" role="button" tabindex="0"><span class="ic">'+IC.users+'</span><div class="lb">문의 DB · '+PN[PER]+'</div><div class="v">'+n0(o.leads)+'<u>건</u></div><div class="d">'+dl(o.leads,p.leads)+'</div><div class="s">문의 1건에 <b>'+(o.leads?won(cpl):'—')+'</b> · 메타 '+o.crm.meta+' · 홈페이지 '+o.homeLead+' · 기타 '+o.crm.etc+'</div></div>'
+      +'<div class="hb-kpi main" data-pop="k-inq" role="button" tabindex="0"><span class="ic">'+IC.users+'</span><div class="lb">문의 DB · '+PN[PER]+'</div><div class="v">'+n0(o.leads)+'<u>건</u></div><div class="d">'+dl(o.leads,p.leads)+'</div><div class="s">메타 <b>'+o.crm.meta+'</b> · 홈페이지 '+o.homeLead+' · 기타 '+o.crm.etc+'</div></div>'
       +'<div class="hb-kpi" data-pop="f-rsv" role="button" tabindex="0"><span class="ic">'+IC.calok+'</span><div class="lb">쇼룸 예약</div><div class="v">'+n0(o.crm.rsv)+'<u>건</u></div><div class="d">'+dl(o.crm.rsv,p.crm.rsv)+'</div><div class="s">실제 방문 <b>'+n0(o.crm.rv)+'</b>명 · 문의 대비 <b>'+pct(o.crm.rsv,o.leads,0)+'</b></div></div>'
       +'<div class="hb-kpi" data-pop="k-con" role="button" tabindex="0"><span class="ic">'+IC.doc+'</span><div class="lb">계약</div><div class="v">'+n0(o.crm.con)+'<u>건</u></div><div class="d">'+dl(o.crm.con,p.crm.con)+'</div><div class="s">방문 대비 <b>'+pct(o.crm.con,o.crm.vis,0)+'</b> · 계약 1건에 '+(o.crm.con?won(cpc2):'—')+'</div></div>'
-      +'<div class="hb-kpi" data-pop="k-spend" role="button" tabindex="0"><span class="ic">'+IC.card+'</span><div class="lb">쓴 광고비</div><div class="v">'+sp[0]+'<u>'+sp[1]+'</u></div><div class="d">'+dl(o.spend,p.spend,true)+'</div><div class="s">메타 <b>'+man(o.meta.spend).join('')+'</b> · 네이버 <b>'+man(o.nv.spend).join('')+'</b></div></div>'
+      +'<div class="hb-kpi" data-pop="k-cpl" role="button" tabindex="0"><span class="ic">'+IC.card+'</span><div class="lb">문의당 비용</div><div class="v">'+(cpl?n0(cpl)+'<u>원</u>':'—')+'</div><div class="d">'+dlc(cpl,pcpl)+'</div><div class="s">광고비 <b>'+sp.join('')+'</b> · 메타 '+man(o.meta.spend).join('')+' · 네이버 '+man(o.nv.spend).join('')+'</div></div>'
       +'</div>';
 
     // ② 단계 퍼널 — 광고 노출 → 문의 DB → 쇼룸 예약 → 실제 방문
     //   (2026-12-22 사용자 지정: 클릭·홈페이지 방문은 메타 신청서 광고가 홈페이지를 안 거쳐 전환값이 애매 → 단계에서 뺌, 클릭은 노출 칸 보조 줄로)
-    //   기준이 없는 구간(노출→문의, 예약→방문)은 직전 같은 길이 기간과 비교: 이상=달성 · 80% 이상=적정 · 그 아래=미달
+    //   광고→문의 = 문의당 비용(직전 같은 길이 기간보다 싸면 달성 · 25% 이내 비싸면 적정 · 그 이상 미달)
+    //   예약→방문 = 직전 같은 길이 기간과 비교: 이상=달성 · 80% 이상=적정 · 그 아래=미달
     function rel(c,pc){return c==null||!pc?'':c>=pc?'ok':c>=pc*.8?'mid':'bad'}
-    var r1=o.imp?o.leads/o.imp*1e4:null, pr1=p.imp?p.leads/p.imp*1e4:null, g5=rel(r1,pr1);
+    var r1=cpl||null, pr1=pcpl||null, g5=r1==null||!pr1?'':r1<=pr1?'ok':r1<=pr1*1.25?'mid':'bad';
     var r3=o.crm.due?o.crm.dv/o.crm.due*100:null, pr3=p.crm.due?p.crm.dv/p.crm.due*100:null, g6=rel(r3,pr3);
     var ctr=o.imp?(o.clk/o.imp*100).toFixed(2)+'%':'—', pend=Math.max(0,o.crm.due-o.crm.dv-o.crm.ns);
     var ST=[
@@ -1852,11 +1909,11 @@ window.UNDAdv = (function(){
       {pop:'f-rsv',n:'쇼룸 예약',v:o.crm.rsv,pv:p.crm.rsv,vs:n0(o.crm.rsv),u:'건',goal:1,x:'예약 1건에 '+(o.crm.rsv?won(cpv):'—')},
       {pop:'f-vis',n:'실제 방문',v:o.crm.rv,pv:p.crm.rv,vs:n0(o.crm.rv),u:'명',x:'노쇼 '+o.crm.ns+(pend?' · 결과 미입력 '+pend:'')}];
     var TR=[
-      {c:r1,g:g5,pop:'t-1',f:r1==null?'—':r1.toFixed(1)+'건',goal:pr1,gl:'노출 1만 회당'+(pr1==null?'':' · 이전 '+pr1.toFixed(1)),cmp:pr1==null?'이전 기록 없음':'이전 '+pr1.toFixed(1)+'건'},
+      {c:r1,g:g5,pop:'t-1',low:1,pre:'문의당',f:r1==null?'—':won(r1),goal:pr1,gl:pr1==null?'이전 기록 없음':'이전 '+won(pr1),cmp:pr1==null?'이전 기록 없음':'이전 '+won(pr1)},
       {c:c4,g:g4,pop:'t-2',f:c4==null?'—':c4.toFixed(0)+'%',goal:30,gl:'기준 30%',cmp:'기준 30%'},
       {c:r3,g:g6,pop:'t-3',f:r3==null?'—':r3.toFixed(0)+'%',goal:pr3,gl:'방문일 지난 예약'+(pr3==null?'':' · 이전 '+pr3.toFixed(0)+'%'),cmp:pr3==null?'이전 기록 없음':'이전 '+pr3.toFixed(0)+'%'}];
-    var BN={1:'광고 노출 대비 문의가 이전보다 적습니다. 소재 문구·신청서 문항을 점검할 구간입니다.',2:'문의 후 쇼룸 예약으로 이어지는 비율이 낮습니다. 첫 통화 속도·방문 혜택 안내를 점검할 구간입니다.',3:'예약하고 오지 않는 고객이 이전보다 많습니다. 방문 전날 안내 문자·확인 통화를 점검할 구간입니다.'};
-    var NM={1:'노출 → 문의',2:'문의 → 쇼룸 예약',3:'쇼룸 예약 → 실제 방문'};
+    var BN={1:'문의 1건에 드는 광고비가 이전보다 올랐습니다. 소재 문구·신청서 문항을 점검할 구간입니다.',2:'문의 후 쇼룸 예약으로 이어지는 비율이 낮습니다. 첫 통화 속도·방문 혜택 안내를 점검할 구간입니다.',3:'예약하고 오지 않는 고객이 이전보다 많습니다. 방문 전날 안내 문자·확인 통화를 점검할 구간입니다.'};
+    var NM={1:'광고 → 문의',2:'문의 → 쇼룸 예약',3:'쇼룸 예약 → 실제 방문'};
     var gs=[g5,g4,g6], badI=gs.indexOf('bad'), wi=badI+1||gs.indexOf('mid')+1;
     var boxes=ST.map(function(s,i){
       var t=TR[i], pt=i?TR[i-1]:null;
@@ -1864,8 +1921,8 @@ window.UNDAdv = (function(){
       var kc=s.goal?'goal':t&&t.g==='bad'?'bad'+(i===badI?' neck':''):t&&t.g==='ok'?'good':'';
       var tag=i===badI?'<span class="hf-tag neg">병목</span>':(t&&t.g==='ok'&&!s.goal?'<span class="hf-tag pos">잘됨</span>':'');
       var dm=s.pv>0?'<span class="'+(s.v>=s.pv?'pos':'neg')+'">'+(s.v>=s.pv?'▲':'▼')+' '+Math.abs(Math.round((s.v/s.pv-1)*100))+'%</span> 이전 대비':'이전 기간 기록 없음';
-      var pw=t?(t.c==null||!t.goal?0:Math.min(100,t.c/t.goal*100)):(o.crm.due?Math.min(100,o.crm.dv/o.crm.due*100):0);
-      var ss=t?'<span class="sf-s" data-pop="'+t.pop+'" role="button" tabindex="0" title="'+NM[i+1]+' 계산 보기"><em class="'+(t.g==='bad'?'w':t.g==='ok'?'ok':'')+'">→ 다음 '+t.f+'</em><small>'+t.gl+'</small></span>'
+      var pw=t?(t.c==null||!t.goal?0:Math.min(100,(t.low?t.goal/t.c:t.c/t.goal)*100)):(o.crm.due?Math.min(100,o.crm.dv/o.crm.due*100):0);
+      var ss=t?'<span class="sf-s" data-pop="'+t.pop+'" role="button" tabindex="0" title="'+NM[i+1]+' 계산 보기"><em class="'+(t.g==='bad'?'w':t.g==='ok'?'ok':'')+'">→ '+(t.pre||'다음')+' '+t.f+'</em><small>'+t.gl+'</small></span>'
               :'<span class="sf-s"><em class="ok" style="text-decoration:none">계약 '+o.crm.con+'건</em><small>이 기간 계약</small></span>';
       return (i?'<span class="sf-ar '+ac+'" style="--i:'+i+'" aria-hidden="true">›</span>':'')
         +'<div class="sf-b '+kc+'" data-pop="'+s.pop+'" role="button" tabindex="0" style="--i:'+i+'"><span class="sf-n">'+s.n+(s.goal?' <em>메인 성과</em>':'')+tag+'</span><b class="sf-v">'+s.vs+'<u>'+s.u+'</u></b><span class="sf-x">'+s.x+'</span><span class="sf-m">'+dm+'</span><span class="sf-p"><i style="width:'+pw.toFixed(1)+'%"></i></span>'+ss+'</div>';
@@ -1873,7 +1930,7 @@ window.UNDAdv = (function(){
     var al='';
     if(wi){var tw=TR[wi-1],isBad=gs[wi-1]==='bad';al='<div class="hb-alert '+(isBad?'bad':'warn')+'" data-pop="'+tw.pop+'" role="button" tabindex="0"><span><b>'+(isBad?'병목':'살펴볼 구간')+'</b> · '+NM[wi]+' — '+BN[wi]+'</span><span class="x">'+tw.f+' <span style="opacity:.6">vs '+tw.cmp+'</span></span></div>'}
     else al='<div class="hb-alert ok"><span><b>'+(o.imp?'이상 없음':'집행 없음')+'</b> · '+(o.imp?'모든 전환 구간이 기준·이전 기간 이상입니다.':'이 기간에는 광고 집행 기록이 없습니다.')+'</span></div>';
-    h+='<div class="hb-stack"><div class="hb-card"><div class="hd"><div><h3>광고 노출부터 실제 방문까지 <span class="hb-live"><i></i>LIVE</span></h3><div class="hint">칸을 누르면 세부 데이터 · 「→ 다음」을 누르면 전환율 계산 · 문의·예약·방문은 이 기간에 들어온 문의 기준</div></div>'
+    h+='<div class="hb-stack"><div class="hb-card"><div class="hd"><div><h3>광고 노출부터 실제 방문까지 <span class="hb-live"><i></i>LIVE</span></h3><div class="hint">칸을 누르면 세부 데이터 · 화살표 줄을 누르면 계산 방식 · 문의·예약·방문은 이 기간에 들어온 문의 기준</div></div>'
       +'<div class="lg"><span>문의 <b>'+n0(o.leads)+'</b></span><span>예약 전환 <b>'+pct(o.crm.rsv,o.leads,1)+'</b></span><span>방문 <b>'+n0(o.crm.rv)+'</b></span></div></div>'
       +'<div class="sf">'+boxes+'</div><div class="hb-alerts">'+al+'</div></div>';
 
@@ -1883,10 +1940,11 @@ window.UNDAdv = (function(){
     var rsvRows=[['실제 방문',o.crm.dv],['노쇼',o.crm.ns],['결과 미입력',pend],['방문일 전 · 날짜 미정',Math.max(0,o.crm.rsv-o.crm.due)]];
     POP['f-imp2']={t:'광고 노출',v:n0(o.imp)+'회',sub:'매체별 노출',rows:[['메타',o.meta.imp],['네이버',o.nv.imp]],unit:'회',note:'클릭 '+n0(o.clk)+'번 · 클릭률 '+ctr+'. 메타 신청서 광고는 누르면 홈페이지가 아니라 신청서 창이 열려서 클릭 → 문의는 단계로 따로 재지 않습니다.',src:src2};
     POP['f-inq']={t:'문의 DB',v:n0(o.leads)+'건',sub:'경로별 문의',rows:inqRows,unit:'건',note:'메타 신청서·기타 = CRM 접수 기록(무효 '+o.crm.inv+'건 제외). 홈페이지 = GA4 신청 완료 이벤트와 CRM 홈페이지 접수 중 큰 값.',src:src2};
-    POP['k-inq']={t:'문의 DB',v:n0(o.leads)+'건',calc:'광고비 '+won(o.spend)+' ÷ 문의 '+o.leads,goal:'문의 1건에 '+(o.leads?won(cpl):'—')+' · 직전 기간 '+p.leads+'건',sub:'경로별 문의',rows:inqRows,unit:'건',src:src2};
+    POP['k-inq']={t:'문의 DB',v:n0(o.leads)+'건',calc:'메타 '+o.crm.meta+' + 홈페이지 '+o.homeLead+' + 기타 '+o.crm.etc,goal:'직전 기간 '+p.leads+'건',sub:'경로별 문의',rows:inqRows,unit:'건',src:src2};
+    POP['k-cpl']={t:'문의당 비용',v:cpl?won(cpl):'—',calc:'광고비 '+won(o.spend)+' ÷ 문의 '+o.leads,goal:pcpl?'직전 기간 '+won(pcpl)+' · 낮을수록 좋음':'이전 기간 기록 없음',sub:'광고비 내역',rows:[['메타',Math.round(o.meta.spend)],['네이버',Math.round(o.nv.spend)]],unit:'원',note:'메타·네이버 광고비 합계를 전체 문의(메타 신청서·홈페이지·기타)로 나눈 값입니다.',src:src2};
     POP['f-rsv']={t:'쇼룸 예약',v:n0(o.crm.rsv)+'건',calc:'광고비 '+won(o.spend)+' ÷ 예약 '+o.crm.rsv,goal:'예약 1건에 '+(o.crm.rsv?won(cpv):'—')+' · 직전 기간 '+p.crm.rsv+'건',sub:'예약 고객 지금 상태',rows:rsvRows,unit:'명',note:'이 기간 문의 중 예약이 잡힌 고객. 예약 = 예약 날짜 입력 또는 통화 결과 「예약확정」 또는 TM 태그 「확정」.',src:'CRM'};
     POP['f-vis']={t:'실제 방문',v:n0(o.crm.rv)+'명',sub:'유입 경로별 방문',rows:Object.keys(o.crm.rvBy).map(function(k){return [esc(k),o.crm.rvBy[k]]}).sort(function(a,b){return b[1]-a[1]}),unit:'명',note:'이 기간 문의 고객 중 CRM에 「방문」 표시된 고객'+(vf?'(방문 기록은 '+vf+'부터 집계)':'')+'. 이 기간 계약 '+o.crm.con+'건.',src:'CRM'};
-    POP['t-1']={t:'노출 → 문의',v:r1==null?'—':'1만 회당 '+r1.toFixed(1)+'건',calc:'문의 '+o.leads+' ÷ 노출 '+n0(o.imp)+' × 10,000',goal:pr1==null?'이전 기간 기록 없음':'이전 기간 1만 회당 '+pr1.toFixed(1)+'건 · 이전 이상 달성 · 80% 이상 적정',sub:'노출 1만 회당 문의',rows:[['이번 기간',r1||0],['이전 기간',pr1||0]],unit:'건',dec:1,note:'정해진 기준이 없어 직전 같은 길이 기간과 비교합니다. 클릭 단계는 넣지 않았습니다(메타 신청서 광고는 홈페이지를 거치지 않음).',src:src2};
+    POP['t-1']={t:'광고 → 문의 (문의당 비용)',v:r1==null?'—':won(r1),calc:'광고비 '+won(o.spend)+' ÷ 문의 '+o.leads,goal:pr1==null?'이전 기간 기록 없음':'이전 기간 '+won(pr1)+' · 이전보다 싸면 달성 · 25% 이내로 비싸면 적정',sub:'문의당 비용 비교',rows:[['이번 기간',Math.round(r1||0)],['이전 기간',Math.round(pr1||0)]].concat(o.crm.meta?[['메타만 (메타 광고비 ÷ 메타 문의)',Math.round(o.meta.spend/o.crm.meta)]]:[]),unit:'원',note:'정해진 기준이 없어 직전 같은 길이 기간과 비교합니다. 낮을수록 좋습니다.',src:src2};
     POP['t-2']={t:'문의 → 쇼룸 예약',v:c4==null?'—':c4.toFixed(0)+'%',calc:'예약 '+o.crm.rsv+' ÷ 문의 '+o.leads,goal:'기준 30% 이상 달성 · 15% 이상 적정',sub:'단계별 인원',rows:[['문의',o.leads],['쇼룸 예약',o.crm.rsv],['실제 방문',o.crm.rv],['계약(이 기간)',o.crm.con]],unit:'명',src:'CRM'};
     POP['t-3']={t:'쇼룸 예약 → 실제 방문',v:r3==null?'—':r3.toFixed(0)+'%',calc:'방문 '+o.crm.dv+' ÷ 방문일 지난 예약 '+o.crm.due,goal:pr3==null?'이전 기간 기록 없음':'이전 기간 '+pr3.toFixed(0)+'% · 이전 이상 달성 · 80% 이상 적정',sub:'방문일 지난 예약 결과',rows:rsvRows.slice(0,3),unit:'명',note:'방문 날짜가 오늘 이후이거나 날짜가 없는 예약은 아직 결과가 없어 계산에서 뺐습니다.'+(vf?' 방문 기록은 '+vf+'부터.':''),src:'CRM'};
 
@@ -1900,7 +1958,7 @@ window.UNDAdv = (function(){
       +LR.map(function(x,i){return '<div class="hb-sr'+(x[3]?' mute':'')+'" data-pop="f-inq" role="button" tabindex="0" style="--i:'+i+'"><span class="t"><i style="background:'+x[2]+'"></i>'+x[0]+'</span><span class="bar"><i style="width:'+(x[1]/lmx*100).toFixed(1)+'%;background:'+x[2]+'"></i></span><b>'+x[1]+'</b></div>'}).join('')
       +'</div><div class="hb-sum"><div><span>문의 1건에</span><b>'+(o.leads?man(cpl).join(''):'—')+'</b></div><div><span>예약 1건에</span><b>'+(o.crm.rsv?man(cpv).join(''):'—')+'</b></div><div><span>계약 1건에</span><b>'+(o.crm.con?man(cpc2).join(''):'—')+'</b></div></div></div>';
     var CR=[];
-    function camList(ch,col,src,camps,cvFn){Object.keys(src.byC).forEach(function(k){var b=src.byC[k],c=(camps&&camps[k])||{};if(b.spend>0||b.imp>0)CR.push({ch:ch,col:col,name:c.name||k,on:/ACTIVE|ELIGIBLE/.test(c.st||''),b:b,cv:cvFn(b)})})}
+    function camList(ch,col,src,camps,cvFn){Object.keys(src.byC).forEach(function(k){var b=src.byC[k],c=(camps&&camps[k])||{};if(b.spend>0||b.imp>0)CR.push({ch:ch,col:col,name:c.name||k,on:/ACTIVE|ELIGIBLE/.test(c.st||''),b:b,cv:cvFn(b),inq:ch==='메타'?(b.lead||0)+(b.conv||0):null})})}
     camList('메타','#0955f9',o.meta,meta&&meta.camps,function(b){var s=[];if(b.lead)s.push('신청서 '+b.lead);if(b.conv)s.push('홈페이지 '+b.conv);return s.join(' · ')||'전환 0'});
     camList('네이버','#03c75a',o.nv,nv&&nv.camps,function(b){return b.cv?'전환 '+b.cv+'(장바구니 포함)':'전환 0'});
     CR.sort(function(a,b){return b.b.spend-a.b.spend});
@@ -1913,12 +1971,12 @@ window.UNDAdv = (function(){
         +'<div class="s">'+x.ch+' · 노출 '+n0(b.imp)+' · 클릭 '+n0(b.clk)+' · 클릭당 '+(b.clk?won(b.spend/b.clk):'—')+' · '+x.cv+'</div></div>'
         +'<div class="bar"><i style="width:'+Math.max(2,ctr/cmx*100).toFixed(1)+'%;background:'+bc+'"></i>'+(avgCtr?'<span class="avg" style="left:'+(avgCtr/cmx*100).toFixed(1)+'%"></span>':'')+'</div>'
         +'<div class="cpa">'+(b.imp?(ctr*100).toFixed(2)+'%':'—')+'<small class="'+(dv==null?'':dv<0?'neg':'pos')+'">'+(dv==null?'–':(dv>0?'+':'')+dv+'% vs 평균')+'</small></div>'
-        +'<div class="cpa">'+m[0]+'<u>'+m[1]+'</u><small>'+(o.spend?Math.round(b.spend/o.spend*100):0)+'% 비중</small></div></div>';
+        +'<div class="cpa">'+(x.inq?n0(b.spend/x.inq)+'<u>원</u>':x.inq===0?'<span class="zero">문의 0</span>':'—')+'<small>광고비 '+m.join('')+'</small></div></div>';
     }).join(''):'<div class="hb-emptybox">이 기간에 집행된 광고가 없습니다</div>';
-    var camp='<div class="hb-card"><div class="hd"><div><h3>캠페인별 클릭률 · 광고비</h3><div class="hint">광고비 큰 순 · 검은 세로선 = 전체 평균 클릭률 '+(avgCtr*100).toFixed(2)+'%</div></div>'
+    var camp='<div class="hb-card"><div class="hd"><div><h3>캠페인별 클릭률 · 문의당 비용</h3><div class="hint">광고비 큰 순 · 검은 세로선 = 전체 평균 클릭률 '+(avgCtr*100).toFixed(2)+'%</div></div>'
       +'<div class="lg"><span><i style="background:#12b886"></i>평균 이상</span><span><i style="background:#f0a020"></i>미만</span><span><i style="background:#e8323f"></i>-30%↓</span></div></div>'
-      +'<div class="hb-cr hd2"><div>#</div><div>캠페인</div><div>클릭률 비교</div><div style="text-align:right">클릭률</div><div style="text-align:right">광고비</div></div>'+crRows
-      +'<div class="hb-ft">전환 칸은 광고 매체가 스스로 센 숫자(네이버는 장바구니 담기 포함). 실제 신청·예약·계약은 위쪽 CRM 숫자 기준.</div></div>';
+      +'<div class="hb-cr hd2"><div>#</div><div>캠페인</div><div>클릭률 비교</div><div style="text-align:right">클릭률</div><div style="text-align:right">문의당 비용</div></div>'+crRows
+      +'<div class="hb-ft">전환 칸은 광고 매체가 스스로 센 숫자(네이버는 장바구니 담기 포함). 실제 신청·예약·계약은 위쪽 CRM 숫자 기준. 네이버는 문의만 따로 구분되지 않아 문의당 비용을 비워 둡니다.</div></div>';
     h+='<div class="hb-grid">'+lead+camp+'</div>';
 
     // ⑤ 오늘의 현황 브리핑 — CRM 실시간 + 어제 광고 수치
@@ -1936,12 +1994,11 @@ window.UNDAdv = (function(){
       [unc?'high':'good',unc?'우선':'완료',unc?'방문 여부 미기록 예약 <b>'+unc+'건</b> — 지난 예약의 방문·노쇼를 기록해야 숫자가 맞습니다':'지난 예약의 방문 기록 모두 완료'],
       [tdR?'good':'','방문',tdR?'오늘 쇼룸 방문 예약 <b>'+tdR+'명</b>':'오늘 잡힌 쇼룸 방문 예약 없음'],
       ['','신청',yIn.length?'어제 신규 신청 <b>'+yIn.length+'건</b> — '+Object.keys(yBy).map(function(k){return k+' '+yBy[k]+'건'}).join(' · '):'어제 신규 신청 없음'],
-      ['','광고',hasY?'어제 광고비 <b>'+won(ySp)+'</b> · 클릭 '+n0(yClk)+'번':(AD?'어제 광고 수치는 아직 수집 전 (매일 아침 수집)':'광고 데이터 없음')],
-      [badI>=0?'warn':wi?'':'good','구간',wi?NM[wi]+' '+TR[wi-1].f+' — '+TR[wi-1].gl+' '+(badI>=0?'미달':'근처'):'전환 구간 모두 기준 이상'],
+      ['','광고',hasY?(yIn.length?'어제 문의당 비용 <b>'+won(ySp/yIn.length)+'</b> — 광고비 '+won(ySp)+' ÷ 문의 '+yIn.length+'건':'어제 문의 0건 · 광고비 <b>'+won(ySp)+'</b>'):(AD?'어제 광고 수치는 아직 수집 전 (매일 아침 수집)':'광고 데이터 없음')],
+      [badI>=0?'warn':wi?'':'good','구간',wi?NM[wi]+' '+TR[wi-1].f+' — '+TR[wi-1].gl+(TR[wi-1].low?'보다 비쌈':badI>=0?' 미달':' 근처'):'전환 구간 모두 기준 이상'],
       [wp!=null&&wp<-25?'warn':'','추세',wp==null?'최근 7일 신청 '+wk+'건':'최근 7일 신청 '+wk+'건 — 직전 7일 대비 <b class="'+(wp>=0?'pos':'neg')+'">'+(wp>=0?'▲':'▼')+' '+Math.abs(wp)+'%</b>']];
-    var ysm=man(ySp);
     h+='<div class="hb-card hb-brief"><div class="hd"><div><h3>오늘의 현황 브리핑 <span class="live"><i></i>CRM 실시간</span></h3><div class="hint">'+(dW.getMonth()+1)+'월 '+dW.getDate()+'일 ('+DAYS[dW.getDay()]+') 기준 · 어제 하루와 오늘 할 일</div></div>'
-      +'<div class="hb-ys"><div><span>어제 신청</span><b>'+yIn.length+'</b></div><div><span>어제 광고비</span><b>'+(hasY?ysm[0]+'<small style="font-size:11px;font-weight:600;color:#8a94a6">'+ysm[1]+'</small>':'—')+'</b></div><div><span>오늘 예약</span><b>'+tdR+'</b></div><div><span>방문 미기록</span><b class="'+(unc?'neg':'')+'">'+unc+'</b></div></div></div>'
+      +'<div class="hb-ys"><div><span>어제 신청</span><b>'+yIn.length+'</b></div><div><span>어제 문의당</span><b>'+(hasY&&yIn.length?n0(ySp/yIn.length)+'<small style="font-size:11px;font-weight:600;color:#8a94a6">원</small>':'—')+'</b></div><div><span>오늘 예약</span><b>'+tdR+'</b></div><div><span>방문 미기록</span><b class="'+(unc?'neg':'')+'">'+unc+'</b></div></div></div>'
       +'<ul class="hb-bl">'+BL.map(function(x,i){return '<li style="--i:'+i+'"><em class="'+x[0]+'">'+x[1]+'</em><span>'+x[2]+'</span></li>'}).join('')+'</ul></div>';
     h+='</div></div>';
 
@@ -2463,8 +2520,9 @@ window.UNDAdv = (function(){
 
   var RESULTS = CT0.callResults;
   function isTM() { return window.CADOT_ROLE === 'tm'; }
-  var VIEWS_T = { ads: '광고 성과', today: '오늘', customers: '고객', report: '보고서', tmlog: '작업 로그', calendar: '캘린더', call: '통화', sms: '문자', manual: '매뉴얼', settings: '설정' };
+  var VIEWS_T = { ads: '광고 성과', board: '운영현황', today: '오늘', customers: '고객', report: '보고서', tmlog: '작업 로그', calendar: '캘린더', call: '통화', sms: '문자', manual: '매뉴얼', settings: '설정' };
   var ICON = {
+    board: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9h16M8 13h8M8 16.5h5"/></svg>',
     ads: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg>',
     today: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m15 16 2 2 4-4"/></svg>',
     customers: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.7-3.2 3-5 5.5-5s4.8 1.8 5.5 5"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.4c1.6.6 2.7 2.2 3 4.6"/></svg>',
@@ -2699,6 +2757,7 @@ window.UNDAdv = (function(){
     S.settings = mergeSettings(blob && blob.settings);
     OVR = blob && blob.content && typeof blob.content === 'object' ? blob.content : {};
     OVRM = (blob && blob.contentMeta) || {};
+    S.board = {};
     applyContent(); recal();
     S.mode = 'local'; S.localReason = reason || ''; S.loaded = true;
     if (!S.op) S.op = staff()[0] || '';
@@ -2727,6 +2786,11 @@ window.UNDAdv = (function(){
           else return;
           recal(); if (!S.op) S.op = staff()[0] || ''; scheduleRender();
         }, function (e) { dbErr(e); });
+        if (!isTM()) db.collection('board').onSnapshot(function (snap) {
+          var m = {};
+          snap.docs.forEach(function (d) { var v = d.data(); if (v) { var o = clone(v); o.id = d.id; m[d.id] = o; } });
+          S.board = m; S.boardErr = ''; if (S.view === 'board') VIEW.board.update();
+        }, function (e) { S.boardErr = (e && e.code) || 'err'; if (S.view === 'board') VIEW.board.update(); });
         db.collection('audit').onSnapshot(function (snap) {
           var a = []; snap.docs.forEach(function (d) { var v = d.data(); if (v) { var o = clone(v); o.k = d.id; a.push(o); } });
           S.audit = a; if (S.view === 'calendar') renderAudit();
@@ -5600,6 +5664,95 @@ window.UNDAdv = (function(){
     if (today() !== lastDay) { lastDay = today(); S.calStart = mondayOf(lastDay); scheduleRender(); }
   }, 1000);
   setInterval(function () { if (!S.modal && !S.dragging) scheduleRender(); }, 60000);
+
+  // ---------------------------------------------------------------- 운영현황 게시판 (docs 'board' — 화면은 보기 전용. 글은 포켓컴퍼니가 DB에 직접 등록)
+  var BD_CAT = ['월간 보고', '주간 보고', '광고', '홈페이지', 'TM', '기타'];
+  S.bd = { id: '', cat: '' };
+  function bdAll() {
+    var m = S.board || {};
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) {
+      var x = (a.date || '') + (a.at || ''), y = (b.date || '') + (b.at || ''); return x < y ? 1 : x > y ? -1 : 0;
+    });
+  }
+  function bdDay(s) { return s ? String(s).slice(0, 10).replace(/-/g, '. ') : ''; }
+  function bdList(all) {
+    var cats = BD_CAT.filter(function (c) { return all.some(function (p) { return p.cat === c; }); });
+    if (S.bd.cat && cats.indexOf(S.bd.cat) < 0) S.bd.cat = '';
+    var rows = all.map(function (p, i) { return { p: p, n: all.length - i }; }).filter(function (r) { return !S.bd.cat || r.p.cat === S.bd.cat; });
+    var bar = '<div class="toolbar bd-bar">' + (cats.length > 1 ? '<div class="seg" role="group" aria-label="분류">' + [''].concat(cats).map(function (c) {
+      return '<button type="button" data-act="bd-cat" data-v="' + esc(c) + '" aria-pressed="' + (S.bd.cat === c) + '">' + (c ? esc(c) : '전체') + '</button>'; }).join('') + '</div>' : '') +
+      '<span class="bd-cnt">전체 <b class="num">' + all.length + '</b>건</span>' + '</div>';
+    if (!all.length) return bar + '<div class="bd-card"><div class="empty-state bd-empty"><b>등록된 글이 없습니다</b><span class="small">운영 보고서가 올라오면 이곳에서 눌러 볼 수 있습니다</span></div></div>';
+    return bar + '<div class="bd-card"><div class="bd-row bd-head" aria-hidden="true"><span class="n">번호</span><span class="ct">분류</span><span class="tt">제목</span><span class="by">작성자</span><span class="dt">작성일</span></div><ul class="bd-list">' +
+      rows.map(function (r) {
+        var p = r.p;
+        return '<li><button type="button" class="bd-row" data-act="bd-open" data-id="' + esc(p.id) + '"><span class="n num">' + r.n + '</span><span class="ct">' + esc(p.cat || '') + '</span><span class="tt">' + esc(p.title || '(제목 없음)') +
+          '</span><span class="by">' + esc(p.by || '') + '</span><span class="dt num">' + bdDay(p.date) + '</span></button></li>';
+      }).join('') + '</ul></div>';
+  }
+  function bdView(all, p) {
+    var i = all.indexOf(p), nx = all[i - 1], pv = all[i + 1];
+    var nav = function (lb, q) { return q ? '<button type="button" data-act="bd-open" data-id="' + esc(q.id) + '"><span>' + lb + '</span><b>' + esc(q.title || '(제목 없음)') + '</b><i class="num">' + bdDay(q.date) + '</i></button>' : ''; };
+    return '<div class="toolbar bd-bar"><button type="button" class="btn" data-act="bd-back">목록</button></div>' +
+      '<article class="bd-card bd-post"><header><h2>' + esc(p.title || '(제목 없음)') + '</h2><p><span>' + esc(p.cat || '') + '</span><span>' + esc(p.by || '') + '</span><span class="num">' + bdDay(p.date) + '</span></p></header>' +
+      (p.text ? '<div class="bd-text">' + esc(p.text) + '</div>' : '') + (p.html ? '<div class="bd-doc" id="bd-doc"></div>' : '') + bdLive(p) + '</article>' +
+      (nx || pv ? '<nav class="bd-card bd-nav" aria-label="이전 글 다음 글">' + nav('다음 글', nx) + nav('이전 글', pv) + '</nav>' : '');
+  }
+  // 시안 페이지(p.live = 이 사이트 안의 폴더 이름)를 직접 눌러볼 수 있게 표시. 로그인 정보에 닿지 못하도록 분리된 틀(allow-scripts만)에서 실행
+  function bdLive(p) {
+    if (!/^[\w-]+$/.test(p.live || '')) return '';
+    var u = p.live + '/index.html';
+    return '<section class="bd-live"><div class="bd-lbar"><b>직접 눌러보기</b><div class="seg" role="group" aria-label="화면 크기">' +
+      [['', 'PC'], ['m', '휴대폰']].map(function (x) { return '<button type="button" data-act="bd-size" data-v="' + x[0] + '" aria-pressed="' + ((S.bd.size || '') === x[0]) + '">' + x[1] + '</button>'; }).join('') +
+      '</div><a class="btn" href="' + u + '" target="_blank" rel="noopener">새 창에서 보기</a></div><div class="bd-frame" id="bd-frame"><iframe sandbox="allow-scripts" src="' + u + '" title="' + esc(p.title || '시안') + '"></iframe></div></section>';
+  }
+  function bdLiveFit() {
+    var box = $('#bd-frame'), f = box && box.firstChild; if (!f) return;
+    var w = box.clientWidth, m = S.bd.size === 'm' || w < 600, fw = m ? Math.min(390, w) : 1280, k = m ? 1 : Math.min(1, w / fw), h = 780;
+    box.classList.toggle('m', m); box.style.height = h + 'px';
+    f.style.width = fw + 'px'; f.style.height = Math.round(h / k) + 'px'; f.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+  }
+  ACT['bd-size'] = function (el) {
+    S.bd.size = el.dataset.v; bdLiveFit();
+    document.querySelectorAll('[data-act="bd-size"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === S.bd.size)); });
+  };
+  // 보고서 HTML은 스크립트가 돌지 않는 틀(sandbox) 안에 보여 주고, 폭이 넓으면 화면에 맞춰 줄임
+  function bdFit() {
+    var box = $('#bd-doc'), f = box && box.firstChild, d = null; if (!f) return;
+    try { d = f.contentDocument; } catch (e) { } if (!d || !d.body) return;
+    var w = box.clientWidth; if (!w) return;
+    f.style.transform = ''; f.style.width = w + 'px'; f.style.height = '0px';
+    var sw = Math.max(d.documentElement.scrollWidth, d.body.scrollWidth), k = sw > w + 1 ? w / sw : 1;
+    if (k < 1) f.style.width = sw + 'px';
+    var h = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight);
+    f.style.height = h + 'px'; f.style.transform = k < 1 ? 'scale(' + k + ')' : ''; box.style.height = Math.ceil(h * k) + 'px';
+  }
+  function bdDoc(p) {
+    var box = $('#bd-doc'); if (!box || !p.html) return;
+    var f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-same-origin allow-popups'); f.setAttribute('scrolling', 'no'); f.title = p.title || '보고서';
+    f.onload = function () { bdFit(); setTimeout(bdFit, 700); try { f.contentDocument.fonts.ready.then(bdFit); } catch (e) { } };
+    f.srcdoc = p.html; box.appendChild(f);
+  }
+  window.addEventListener('resize', function () { if (S.view === 'board') { bdFit(); bdLiveFit(); } });
+  VIEW.board = {
+    mount: function () { this.sig = ''; this.update(); },
+    update: function () {
+      var v = $('#view'), all = bdAll(), p = S.bd.id && S.board ? S.board[S.bd.id] : null;
+      if (S.bd.id && S.board && !p) S.bd.id = '';
+      // 바뀐 게 없으면 다시 그리지 않음(1분 자동 새로고침 때 보고서가 깜빡이지 않게)
+      var sig = JSON.stringify([!!S.board, S.boardErr || '', S.bd.id, S.bd.cat, all.map(function (q) { return [q.id, q.updatedAt, q.title, q.cat, q.date, q.by]; })]);
+      if (this.sig === sig && v.querySelector('.bd')) return;
+      this.sig = sig;
+      v.innerHTML = '<div class="bd">' + (!S.board ? '<div class="bd-card"><div class="empty-state bd-empty">' + (S.boardErr ? '<b>글을 불러오지 못했습니다</b><span class="small">인터넷 연결을 확인하고 새로고침해 주세요</span>' : '불러오는 중입니다') + '</div></div>' : p ? bdView(all, p) : bdList(all)) + '</div>';
+      if (p) { bdDoc(p); bdLiveFit(); }
+    }
+  };
+  ACT['bd-open'] = function (el) { S.bd.id = el.dataset.id; VIEW.board.update(); window.scrollTo(0, 0); };
+  ACT['bd-back'] = function () { S.bd.id = ''; VIEW.board.update(); window.scrollTo(0, 0); };
+  ACT['bd-cat'] = function (el) { S.bd.cat = el.dataset.v; VIEW.board.update(); };
+  var navAct = ACT.nav;
+  ACT.nav = function (el) { if (el.dataset.view === 'board') S.bd.id = ''; navAct(el); };   // 메뉴를 다시 누르면 목록으로
 
   VIEW.ads = { mount: function () { window.UNDAdv.mount($('#view')); }, update: function () { window.UNDAdv.update(); } };
 
